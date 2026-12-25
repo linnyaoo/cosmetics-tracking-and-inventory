@@ -221,7 +221,10 @@ let idb;const docs=new Map,urls=new Map,subs=new Set,copy=x=>JSON.parse(JSON.str
 const tx=(stores,fn)=>new Promise((ok,no)=>{let t;try{t=idb.transaction(stores,'readwrite',{durability:'strict'})}catch(e){return no(fault(e))}t.oncomplete=()=>ok();t.onabort=t.onerror=()=>no(fault(t.error));try{fn(...stores.map(s=>t.objectStore(s)))}catch(e){try{t.abort()}catch{}no(fault(e))}});
 const all=s=>new Promise((ok,no)=>{const o=idb.transaction(s).objectStore(s),m=new Map,q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return ok(m);m.set(c.key,c.value);c.continue()};q.onerror=()=>no(q.error)});
 const load=async()=>{for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();docs.clear();for(const[k,v]of await all('docs'))docs.set(k,v);for(const[k,b]of await all('photos'))urls.set(k,URL.createObjectURL(b))};
-const ready=(async()=>{idb=await open();await load();idb.onversionchange=()=>idb.close();navigator.storage?.persist?.().catch(()=>{})})();ready.catch(()=>{});
+/* ready-made lists for someone who starts empty; each can be removed in Settings */
+const START={cats:[...['Base','Eyes','Lip'].map(name=>({kind:'makeup',name})),...['Cleanser','Toner','Serum','Cream','Sunscreen','Sheet Mask','Lip Balm','Hand Cream'].map(name=>({kind:'skincare',name}))],
+  subs:Object.entries({Base:['Foundation','Cushion','Concealer','Powder','Blush','Contour','Highlight','Setting Spray'],Eyes:['Eyebrow','Eyeliner','Eyeshadow','Mascara'],Lip:['Lipstick','Lip Tint','Lip Gloss','Lip Balm']}).flatMap(([cat,s])=>s.map(name=>({cat,name}))),places:['Shopee','Lazada'].map(name=>({name}))};
+const ready=(async()=>{idb=await open();await load();if(!docs.size)await save('settings/lists',START).catch(()=>docs.set('settings/lists',START));idb.onversionchange=()=>idb.close();navigator.storage?.persist?.().catch(()=>{})})();ready.catch(()=>{});
 const meta={fromCache:false,hasPendingWrites:false};
 const one=p=>({id:p.split('/')[1],exists:docs.has(p),data:()=>docs.get(p),metadata:meta});
 const many=c=>{const d=[...docs.keys()].filter(k=>k.startsWith(c+'/')).sort().map(one);return{docs:d,size:d.length,empty:!d.length,metadata:meta}};
@@ -249,6 +252,8 @@ window.backup={
     return{d,p,made:j.made,items:d.filter(z=>z[0].startsWith('items/')).length,wishes:d.filter(z=>z[0].startsWith('wishes/')).length}},
   /* all or nothing: if anything fails, what was there stays */
   put:async r=>{await ready;await tx(['docs','photos'],(a,b)=>{a.clear();b.clear();r.d.forEach(([k,v])=>a.put(v,k));r.p.forEach(([k,v])=>b.put(v,k))})},
+  wipe:async()=>{await ready;await tx(['docs','photos'],(a,b)=>{a.clear();b.clear()});try{Object.keys(localStorage).filter(k=>k.startsWith('cosmetics-')).forEach(k=>localStorage.removeItem(k))}catch{}},
+  wishes:()=>[...docs.keys()].filter(k=>k.startsWith('wishes/')).length,photos:async()=>(await all('photos')).size,
   count:()=>[...docs.keys()].filter(k=>k.startsWith('items/')).length};
 }
 </script>
@@ -292,6 +297,8 @@ window.backup={
 <button class="btn main" id="bksave" style="width:100%;margin-top:14px">Save a backup file</button><button class="btn" id="bkopen" style="width:100%;margin-top:10px">Bring back a backup file</button><input type="file" id="bkfile" accept=".json,application/json" hidden aria-label="Choose a backup file">
 <div id="bkask" role="alert" hidden style="margin-top:14px;padding:14px;border:1.5px solid var(--red);border-radius:12px"><p id="bkmsg"></p><div class="acts" style="margin-top:12px"><button class="btn main" id="bkyes">Yes, replace</button><button class="btn" id="bkno">Cancel</button></div></div><p id="bkerr" role="alert" hidden style="margin-top:12px;color:var(--red);font-weight:700"></p></div>
 <div class="set"><h2>Reset</h2><p class="soft">Puts these settings back to how they were. Your products, wishlist, categories and purchase places stay as they are.</p><button class="btn" id="creset" style="margin-top:12px">Reset settings</button></div>
+<div class="set"><h2>Delete all data</h2><p class="soft">Makes the app empty and clean, as it is for a new person. Only this phone is affected. You do not need this before sharing the link: everyone starts with their own empty app and cannot see yours.</p><button class="btn" id="wpopen" style="margin-top:12px">Delete all data</button>
+<div id="wpask" role="alert" hidden style="margin-top:14px;padding:14px;border:1.5px solid var(--red);border-radius:12px"><p id="wpmsg" style="font-weight:700"></p><button class="btn" id="wpbk" style="width:100%;margin-top:12px">Save a backup file first</button><label style="display:flex;gap:10px;align-items:center;margin-top:14px;min-height:44px"><input type="checkbox" id="wpok"> I understand it cannot be undone</label><div class="acts" style="margin-top:8px"><button class="btn main" id="wpyes" disabled>Delete everything</button><button class="btn" id="wpno">Cancel</button></div><p id="wperr" hidden style="margin-top:10px;color:var(--red);font-weight:700">Nothing was deleted. Please try again.</p></div></div>
 </div></section>
 <section id="v-finished" hidden><header class="plain"><div class="in"><h1>Manage</h1><p id="finmsg"></p></div></header><div class="in"><div class="tabs three" id="ftabs"></div><div id="finlist"></div></div></section>
 </main>
@@ -1079,6 +1086,10 @@ el('bkfile').onchange=async()=>{const f=el('bkfile').files[0];if(!f)return;el('b
   catch{got=null;say('This is not a backup file from this app. Nothing was changed.')}};
 el('bkno').onclick=()=>{got=null;el('bkask').hidden=true};
 el('bkyes').onclick=async()=>{if(!got)return;el('bkyes').disabled=true;try{await backup.put(got);location.hash='dashboard';location.reload()}catch{say('It could not be brought in, so nothing was changed. The phone may be out of space.')}finally{el('bkyes').disabled=false}};
+const armed=()=>el('wpyes').disabled=!el('wpok').checked;
+el('wpopen').onclick=async()=>{el('wperr').hidden=true;el('wpmsg').textContent=`This deletes all ${backup.count()} products, ${backup.wishes()} on the wishlist, ${await backup.photos()} photos and your settings from this phone. It cannot be undone.`;el('wpok').checked=false;armed();el('wpask').hidden=false;el('wpask').scrollIntoView({block:'center'})};
+el('wpok').onchange=armed;el('wpno').onclick=()=>el('wpask').hidden=true;el('wpbk').onclick=()=>el('bksave').click();
+el('wpyes').onclick=async()=>{if(!el('wpok').checked)return;el('wpyes').disabled=true;try{await backup.wipe();location.hash='dashboard';location.reload()}catch{el('wperr').hidden=false;armed()}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
