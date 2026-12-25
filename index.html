@@ -104,7 +104,13 @@ textarea{min-height:76px;resize:vertical;display:block}
 .fonts b{font:600 calc(21px*var(--f))/1.1 var(--fh)}
 .cat{padding:14px 0;border-bottom:1px solid var(--line)}.cat h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.cat h3 small{font-weight:400;color:var(--soft)}
 .tg{display:flex;flex-wrap:wrap;gap:8px}.tg>*{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:22px;background:var(--tile);font-size:calc(14px*var(--f));overflow-wrap:anywhere}.tg small{color:var(--soft)}.tg .new{background:none;border:1.5px dashed var(--shelf);font-weight:600;color:var(--red)}.tg .own,.cat h3 .own{padding-right:4px}.rm{width:40px;height:40px;min-height:0;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--soft)}
-.set{padding-block:22px;border-bottom:1px solid var(--line)}.set:last-child{border:0}.set>h2+p{margin-top:4px}
+.set{padding-block:20px}
+.sl{list-style:none;margin:22px 0 0;padding:0;background:var(--tile);border-radius:14px;overflow:hidden}
+.sl a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px 8px 12px;color:inherit;text-decoration:none;position:relative}.sl a:active{background:var(--line)}.sl a:focus-visible{outline-offset:-3px}
+.sl li+li a::before{content:"";position:absolute;top:0;right:0;left:54px;border-top:1px solid var(--line)}
+.sl .si{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff}.sl .si svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sl b{font-weight:600;flex:0 1 auto;line-height:1.25}.sl .sv{flex:1 0 auto;text-align:end;color:var(--soft);white-space:nowrap}
+.sl .ch{flex:none;width:9px;height:9px;border:solid var(--soft);border-width:2px 2px 0 0;rotate:45deg;margin-right:3px}
 .back{min-height:46px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .stars{display:flex;gap:2px;margin:4px 0 14px -8px}
 .stars button{width:48px;height:48px;display:grid;place-items:center}
@@ -284,20 +290,21 @@ window.backup={
 <div class="chips" id="spby" role="group" aria-label="Show spending by"></div>
 <div id="sp"></div>
 </div></section>
-<section id="v-settings" hidden><header class="plain"><div class="in"><h1>Settings</h1><p>Changes are saved as you tap</p></div></header><div class="in" style="max-width:640px">
-<div class="set"><h2>Theme</h2><div class="opt" id="c-look" role="group" aria-label="Theme"></div><div class="seg" id="c-mode" role="group" aria-label="Light or dark" style="margin:14px 0 0"></div><p class="soft" id="modenow" role="status" style="margin-top:8px"></p></div>
-<div class="set"><h2>Font size</h2><div class="opt" id="c-size" role="group" aria-label="Font size"></div></div>
-<div class="set"><h2>Font style</h2><div class="fonts" id="c-font" role="group" aria-label="Font style"></div></div>
-<div class="set"><h2>Reminders and start</h2>
-<label class="f" style="margin-top:12px">Count as “expiring soon” when it expires within<select id="c-soon"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="6">6 months</option></select></label>
-<label class="f" style="margin-top:14px">Open the app on<select id="c-start"><option value="dashboard">Dashboard</option><option value="products">Products</option><option value="wishlist">Wishlist</option><option value="spending">Spending</option><option value="finished">Manage</option></select></label></div>
-<div class="set"><h2>Categories</h2><p class="soft">What you add here appears in the lists when you add a product or a wishlist item.</p><div class="seg" id="catkind" role="group" aria-label="Makeup or skincare" style="margin:14px 0 0"></div><div id="cats"></div><button class="btn main" id="catadd" style="width:100%;margin-top:14px">Add a category</button></div>
-<div class="set"><h2>Purchase places</h2><p class="soft">The shops you can choose from when you add a product or record a purchase.</p><div class="tg" id="places" style="margin-top:14px"></div><button class="btn main" id="placeadd" style="width:100%;margin-top:14px">Add a purchase place</button></div>
-<div class="set" id="bkset"><h2>Backup</h2><p class="soft">Your products and photos are kept only on this phone. Save a backup file now and then, somewhere safe such as Google Drive, iCloud or your email, so you can bring everything back on a new phone.</p><p id="bklast" style="margin-top:10px;font-weight:700"></p>
+<section id="v-settings" hidden><header class="plain"><div class="in"><a class="back" id="sback" href="#settings" style="color:inherit;text-decoration:none" hidden><span aria-hidden="true">←</span> Settings</a><h1 id="sh">Settings</h1></div></header><div class="in" style="max-width:640px">
+<div id="slist"></div>
+<div class="set" data-set="theme" hidden><div class="opt" id="c-look" role="group" aria-label="Theme"></div></div>
+<div class="set" data-set="mode" hidden><div class="seg" id="c-mode" role="group" aria-label="Light or dark" style="margin:0"></div><p class="soft" id="modenow" role="status" style="margin-top:8px"></p></div>
+<div class="set" data-set="size" hidden><div class="opt" id="c-size" role="group" aria-label="Font size"></div></div>
+<div class="set" data-set="font" hidden><div class="fonts" id="c-font" role="group" aria-label="Font style"></div></div>
+<div class="set" data-set="soon" hidden><label class="f">Count as “expiring soon” when it expires within<select id="c-soon"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="6">6 months</option></select></label></div>
+<div class="set" data-set="start" hidden><label class="f">Open the app on<select id="c-start"><option value="dashboard">Dashboard</option><option value="products">Products</option><option value="wishlist">Wishlist</option><option value="spending">Spending</option><option value="finished">Manage</option></select></label></div>
+<div class="set" data-set="cats" hidden><p class="soft">What you add here appears in the lists when you add a product or a wishlist item.</p><div class="seg" id="catkind" role="group" aria-label="Makeup or skincare" style="margin:14px 0 0"></div><div id="cats"></div><button class="btn main" id="catadd" style="width:100%;margin-top:14px">Add a category</button></div>
+<div class="set" data-set="places" hidden><p class="soft">The shops you can choose from when you add a product or record a purchase.</p><div class="tg" id="places" style="margin-top:14px"></div><button class="btn main" id="placeadd" style="width:100%;margin-top:14px">Add a purchase place</button></div>
+<div class="set" data-set="backup" hidden><p class="soft">Your products and photos are kept only on this phone. Save a backup file now and then, somewhere safe such as Google Drive, iCloud or your email, so you can bring everything back on a new phone.</p><p id="bklast" style="margin-top:10px;font-weight:700"></p>
 <button class="btn main" id="bksave" style="width:100%;margin-top:14px">Save a backup file</button><button class="btn" id="bkopen" style="width:100%;margin-top:10px">Bring back a backup file</button><input type="file" id="bkfile" accept=".json,application/json" hidden aria-label="Choose a backup file">
 <div id="bkask" role="alert" hidden style="margin-top:14px;padding:14px;border:1.5px solid var(--red);border-radius:12px"><p id="bkmsg"></p><div class="acts" style="margin-top:12px"><button class="btn main" id="bkyes">Yes, replace</button><button class="btn" id="bkno">Cancel</button></div></div><p id="bkerr" role="alert" hidden style="margin-top:12px;color:var(--red);font-weight:700"></p></div>
-<div class="set"><h2>Reset</h2><p class="soft">Puts these settings back to how they were. Your products, wishlist, categories and purchase places stay as they are.</p><button class="btn" id="creset" style="margin-top:12px">Reset settings</button></div>
-<div class="set"><h2>Delete all data</h2><p class="soft">Makes the app empty and clean, as it is for a new person. Only this phone is affected. You do not need this before sharing the link: everyone starts with their own empty app and cannot see yours.</p><button class="btn" id="wpopen" style="margin-top:12px">Delete all data</button>
+<div class="set" data-set="reset" hidden><p class="soft">Puts these settings back to how they were. Your products, wishlist, categories and purchase places stay as they are.</p><button class="btn" id="creset" style="margin-top:12px">Reset settings</button></div>
+<div class="set" data-set="wipe" hidden><p class="soft">Makes the app empty and clean, as it is for a new person. Only this phone is affected. You do not need this before sharing the link: everyone starts with their own empty app and cannot see yours.</p><button class="btn" id="wpopen" style="margin-top:12px">Delete all data</button>
 <div id="wpask" role="alert" hidden style="margin-top:14px;padding:14px;border:1.5px solid var(--red);border-radius:12px"><p id="wpmsg" style="font-weight:700"></p><button class="btn" id="wpbk" style="width:100%;margin-top:12px">Save a backup file first</button><label style="display:flex;gap:10px;align-items:center;margin-top:14px;min-height:44px"><input type="checkbox" id="wpok"> I understand it cannot be undone</label><div class="acts" style="margin-top:8px"><button class="btn main" id="wpyes" disabled>Delete everything</button><button class="btn" id="wpno">Cancel</button></div><p id="wperr" hidden style="margin-top:10px;color:var(--red);font-weight:700">Nothing was deleted. Please try again.</p></div></div>
 </div></section>
 <section id="v-finished" hidden><header class="plain"><div class="in"><h1>Manage</h1><p id="finmsg"></p></div></header><div class="in"><div class="tabs three" id="ftabs"></div><div id="finlist"></div></div></section>
@@ -660,6 +667,23 @@ const catList=()=>{
 const nightly=matchMedia('(prefers-color-scheme: dark)');
 const modeNow=()=>$('modenow').textContent=cfg.mode==='auto'?`Following your phone, which is set to ${nightly.matches?'dark':'light'} now.`:`Always ${cfg.mode}, whatever your phone is set to.`;
 nightly.addEventListener?.('change',modeNow);
+/* Settings is a list of lines; each opens its own page. A line shows only when this version of the app has that page */
+let spage='';
+const SET=[
+ [['theme','Theme','#8f5a55','<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.500.3-3 2-3H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/>'],['mode','Light or dark','#5d6a7c','<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>'],['size','Font size','#6b7a5c','<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>'],['font','Font style','#7a6488','<path d="M5 7V5h14v2M12 5v14M9 19h6"/>']],
+ [['soon','Expiring soon','#94702f','<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>'],['start','Start page','#5b7378','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>']],
+ [['cats','Categories','#96635a','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'],['places','Purchase places','#66785f','<path d="M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0"/>']],
+ [['backup','Backup','#5a6f86','<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>']],
+ [['reset','Reset settings','#76706b','<path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4"/>'],['wipe','Delete all data','#a03e38','<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>']]];
+const setVal=k=>{const n=(k,v)=>CO[k].find(o=>o[0]===v)?.[1]||'';
+  if(k==='theme')return n('look',cfg.look);if(k==='mode'||k==='size'||k==='font')return n(k,cfg[k]);
+  if(k==='soon'||k==='start'){const s=$('c-'+k);return s.selectedOptions[0]?.textContent||''}
+  if(k==='places')return loaded?String(places().length):'';
+  if(k==='backup'){let t=0;try{t=+localStorage.getItem('cosmetics-backup')}catch{}if(!t)return'Not saved yet';const d=Math.round((day(today())-day(iso(new Date(t))))/864e5);return d<1?'Today':d===1?'Yesterday':d+' days ago'}
+  return''};
+const setPages=()=>{const all=SET.flat(),p=all.find(s=>s[0]===spage);
+  document.querySelectorAll('[data-set]').forEach(d=>d.hidden=!p||d.dataset.set!==spage);$('slist').hidden=!!p;$('sback').hidden=!p;$('sh').textContent=p?p[1]:'Settings';
+  if(!p)setHtml('slist',SET.map(g=>g.filter(s=>document.querySelector(`[data-set=${s[0]}]`))).filter(g=>g.length).map(g=>`<ul class="sl">${g.map(([k,t,c,i])=>`<li><a href="#settings-${k}"><span class="si" style="background:${c}" aria-hidden="true"><svg viewBox="0 0 24 24">${i}</svg></span><b>${t}</b><span class="sv">${esc(setVal(k))}</span><span class="ch" aria-hidden="true"></span></a></li>`).join('')}</ul>`).join(''))};
 const settings=()=>{
   catList();
   setHtml('c-look',CO.look.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.look}"><span class="sw" data-look="${v}"></span>${l}</button>`).join(''));
@@ -667,18 +691,19 @@ const settings=()=>{
   setHtml('c-size',CO.size.map(([v,l],i)=>`<button data-v="${v}" aria-pressed="${v===cfg.size}"><span aria-hidden="true" style="font:600 ${[15,18,21,25,29][i]}px/1 var(--fb)">Aa</span>${l}</button>`).join(''));
   setHtml('c-font',CO.font.map(([v,l])=>`<button data-font="${v}" data-v="${v}" aria-pressed="${v===cfg.font}"><b>${l}</b><span>Rose Lip Tint, RM 29.90</span></button>`).join(''));
   $('c-soon').value=cfg.soon;$('c-start').value=cfg.start;
+  setPages();
 };
 const V={dashboard,products,item,wishlist,wish,spending,finished,settings};
 const render=()=>V[view]();
 const pos={};let moving=false;
-addEventListener('scroll',()=>{if(!moving)pos[view]=scrollY},{passive:true});
+addEventListener('scroll',()=>{if(!moving&&!spage)pos[view]=scrollY},{passive:true});
 const route=()=>{
-  let v=location.hash.slice(1)||cfg.start;const m=/^(item|wish)-(.+)$/.exec(v);
+  let v=location.hash.slice(1)||cfg.start;const sp=/^settings-(\w+)$/.exec(v);spage=sp&&document.querySelector(`[data-set=${sp[1]}]`)?sp[1]:'';if(sp)v='settings';const m=/^(item|wish)-(.+)$/.exec(v);
   if(m){if(view!=='item'&&view!=='wish')from=view;let id='';try{id=decodeURIComponent(m[2])}catch{}v=m[1];if(v==='item')openId=id;else{if(wid!==id)dot=null;wid=id}}else if(!V[v]||v==='item'||v==='wish')v='dashboard';
   view=v;for(const k in V)$('v-'+k).hidden=k!==view;
   $('add').hidden=view==='item'||view==='wish'||view==='settings';$('add').setAttribute('aria-label',view==='wishlist'?'Add to wishlist':'Add a product');
   const tab=view==='item'?from:view==='wish'?'wishlist':view;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const y=view==='item'||view==='wish'?0:pos[view]||0;moving=true;render();scrollTo(0,y);requestAnimationFrame(()=>requestAnimationFrame(()=>moving=false));
+  const y=view==='item'||view==='wish'||spage?0:pos[view]||0;moving=true;render();scrollTo(0,y);requestAnimationFrame(()=>requestAnimationFrame(()=>moving=false));
 };
 
 /* saving */
@@ -1072,7 +1097,7 @@ hot?.ready?hot.ready(begin):begin(hot?.data);
 const el=i=>document.getElementById(i),K='cosmetics-backup';let got=null;
 const say=m=>{el('bkerr').textContent=m||'';el('bkerr').hidden=!m};
 const last=()=>{let t;try{t=+localStorage.getItem(K)}catch{}const n=t?Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5+.1):-1;el('bklast').textContent=n<0?'No backup saved from this phone yet.':n===0?'Last backup: today':n===1?'Last backup: yesterday':`Last backup: ${n} days ago`};
-last();addEventListener('hashchange',last);document.addEventListener('visibilitychange',last);
+last();addEventListener('hashchange',()=>{last();got=null;el('bkask').hidden=el('wpask').hidden=true;say()});document.addEventListener('visibilitychange',last);
 el('bksave').onclick=async()=>{say();const b=el('bksave');b.disabled=true;
   try{const d=new Date,f=new File([await backup.make()],`cosmetics-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,{type:'application/json'});
     let shared=false;
