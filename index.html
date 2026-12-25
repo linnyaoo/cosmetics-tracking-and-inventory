@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Cosmetics tracking and inventory</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest-1.webmanifest"><link rel="icon" href="icon-1-192.png"><link rel="apple-touch-icon" href="icon-1-180.png">
 <meta name="theme-color" content="#d3bdb7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cosmetics">
+<script>
+/* The home screen icon: runs while the page is still loading, so the phone finds the chosen icon when the app is added.
+   A link ending in ?icon=3 brings its choice along once; a choice made later in Settings wins after that. */
+window.appIcon=(()=>{const N=['Lipstick','Compact','Serum','Cream','Brush'],K='cosmetics-icon',ok=v=>/^[1-5]$/.test(v||''),get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let mem='1';const from=new URLSearchParams(location.search).get('icon');if(ok(from)){mem=from;if(from!==get(K+'-link')){put(K+'-link',from);put(K,from)}}
+const cur=()=>{const v=get(K);return ok(v)?v:mem},apply=()=>{const n=cur(),s=(q,v)=>document.head.querySelector(q).setAttribute('href',v);s('link[rel=manifest]',`manifest-${n}.webmanifest`);s('link[rel=icon]',`icon-${n}-192.png`);s('link[rel=apple-touch-icon]',`icon-${n}-180.png`)};
+apply();return{names:N,cur,name:()=>N[cur()-1],set:n=>{mem=String(n);put(K,mem);apply()},link:()=>location.origin+location.pathname+'?icon='+cur()}})();
+</script>
+<style>.ics button{padding:8px 4px}.ics img{border-radius:23%;display:block;width:min(52px,100%);height:auto}.steps{margin:14px 0 0;padding-left:24px;display:grid;gap:16px}.steps li{padding-left:4px}.steps li::marker{font-weight:700}</style>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Figtree:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -296,6 +305,7 @@ window.backup={
 <div class="set" data-set="mode" hidden><div class="seg" id="c-mode" role="group" aria-label="Light or dark" style="margin:0"></div><p class="soft" id="modenow" role="status" style="margin-top:8px"></p></div>
 <div class="set" data-set="size" hidden><div class="opt" id="c-size" role="group" aria-label="Font size"></div></div>
 <div class="set" data-set="font" hidden><div class="fonts" id="c-font" role="group" aria-label="Font style"></div></div>
+<div class="set" data-set="icon" hidden><p class="soft">This is the picture on your phone’s home screen.</p><div class="opt ics" id="icpick" role="group" aria-label="App icon"></div><div id="ichow" style="margin-top:22px"></div></div>
 <div class="set" data-set="soon" hidden><label class="f">Count as “expiring soon” when it expires within<select id="c-soon"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="6">6 months</option></select></label></div>
 <div class="set" data-set="start" hidden><label class="f">Open the app on<select id="c-start"><option value="dashboard">Dashboard</option><option value="products">Products</option><option value="wishlist">Wishlist</option><option value="spending">Spending</option><option value="finished">Manage</option></select></label></div>
 <div class="set" data-set="cats" hidden><p class="soft">What you add here appears in the lists when you add a product or a wishlist item.</p><div class="seg" id="catkind" role="group" aria-label="Makeup or skincare" style="margin:14px 0 0"></div><div id="cats"></div><button class="btn main" id="catadd" style="width:100%;margin-top:14px">Add a category</button></div>
@@ -670,7 +680,7 @@ nightly.addEventListener?.('change',modeNow);
 /* Settings is a list of lines; each opens its own page. A line shows only when this version of the app has that page */
 let spage='';
 const SET=[
- [['theme','Theme','#8f5a55','<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.500.3-3 2-3H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/>'],['mode','Light or dark','#5d6a7c','<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>'],['size','Font size','#6b7a5c','<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>'],['font','Font style','#7a6488','<path d="M5 7V5h14v2M12 5v14M9 19h6"/>']],
+ [['theme','Theme','#8f5a55','<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.500.3-3 2-3H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/>'],['mode','Light or dark','#5d6a7c','<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>'],['size','Font size','#6b7a5c','<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>'],['font','Font style','#7a6488','<path d="M5 7V5h14v2M12 5v14M9 19h6"/>'],['icon','App icon','#a8615a','<rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M12 15.500 9 12.500a2 2 0 0 1 3-2.600 2 2 0 0 1 3 2.600z"/>']],
  [['soon','Expiring soon','#94702f','<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>'],['start','Start page','#5b7378','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>']],
  [['cats','Categories','#96635a','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'],['places','Purchase places','#66785f','<path d="M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0"/>']],
  [['backup','Backup','#5a6f86','<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>']],
@@ -678,6 +688,7 @@ const SET=[
 const setVal=k=>{const n=(k,v)=>CO[k].find(o=>o[0]===v)?.[1]||'';
   if(k==='theme')return n('look',cfg.look);if(k==='mode'||k==='size'||k==='font')return n(k,cfg[k]);
   if(k==='soon'||k==='start'){const s=$('c-'+k);return s.selectedOptions[0]?.textContent||''}
+  if(k==='icon')return window.appIcon?.name()||'';
   if(k==='places')return loaded?String(places().length):'';
   if(k==='backup'){let t=0;try{t=+localStorage.getItem('cosmetics-backup')}catch{}if(!t)return'Not saved yet';const d=Math.round((day(today())-day(iso(new Date(t))))/864e5);return d<1?'Today':d===1?'Yesterday':d+' days ago'}
   return''};
@@ -1116,6 +1127,18 @@ el('wpopen').onclick=async()=>{el('wperr').hidden=true;el('wpmsg').textContent=`
 el('wpok').onchange=armed;el('wpno').onclick=()=>el('wpask').hidden=true;el('wpbk').onclick=()=>el('bksave').click();
 el('wpyes').onclick=async()=>{if(!el('wpok').checked)return;el('wpyes').disabled=true;try{await backup.wipe();location.hash='dashboard';location.reload()}catch{el('wperr').hidden=false;armed()}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+{
+const el=i=>document.getElementById(i),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const step=a=>`<ol class="steps">${a.map(s=>`<li>${s}</li>`).join('')}</ol>`,copy='<button class="btn main" id="iccopy" style="width:100%;margin-top:10px">Copy the link</button><p class="soft" id="iclink" style="margin-top:8px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></p>',bk='<a class="btn" href="#settings-backup" style="display:grid;place-items:center;margin-top:10px;text-decoration:none;color:inherit">Open Backup</a>';
+const draw=()=>{const c=appIcon.cur(),n=appIcon.name();
+  el('icpick').innerHTML=appIcon.names.map((t,i)=>`<button data-i="${i+1}" aria-pressed="${String(i+1)===c}"><img src="icon-${i+1}-180.png" alt="" width="52" height="52">${t}</button>`).join('');
+  el('ichow').innerHTML=ios&&home?`<h2>Put the ${n} icon on your iPhone</h2><p class="soft" style="margin-top:6px">iPhone only sets the icon when an app is added to the home screen, so add it once more. The new icon opens an empty app, so bring your products along with a backup.</p>`+step([`Save a backup file to Files.${bk}`,`Copy this link, open <b>Safari</b> and paste it.${copy}`,'In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.','Open the app from the <b>new</b> icon. Go to Settings, Backup, <b>Bring back a backup file</b>.','Check that your products are there. Only then delete the old icon.'])
+  :ios?`<h2>Put the ${n} icon on your iPhone</h2>`+step(['Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.','Check that the picture is the one you chose, then tap <b>Add</b>.'])+'<p class="soft" style="margin-top:12px">Already have this app on your home screen? Save a backup file there first. The new icon opens an empty app, and the backup brings your products in. Delete the old icon only after that.</p>'
+  :`<h2>Put the ${n} icon on your phone</h2>`+step(['Not on your home screen yet? Open your browser’s menu and tap <b>Add to Home screen</b> or <b>Install app</b>.','Already there? The icon may change by itself after a day or so. If it does not, save a backup file first, then remove the app and add it again.'])+bk;
+  if(el('iccopy')){el('iclink').textContent=appIcon.link();el('iccopy').onclick=async()=>{try{await navigator.clipboard.writeText(appIcon.link());el('iccopy').textContent='Copied. Now open Safari'}catch{el('iccopy').textContent='Press and hold the link below to copy it'}}}};
+el('icpick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){appIcon.set(b.dataset.i);draw();el('icpick').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+draw();addEventListener('hashchange',draw);
 }
 </script>
 </body>

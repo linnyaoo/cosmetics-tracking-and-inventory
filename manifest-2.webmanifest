@@ -1,0 +1,28 @@
+{
+ "name": "Cosmetics tracking and inventory",
+ "short_name": "Cosmetics",
+ "start_url": "./?icon=2",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "background_color": "#f2f0ec",
+ "theme_color": "#d3bdb7",
+ "icons": [
+  {
+   "src": "icon-2-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-2-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-2-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

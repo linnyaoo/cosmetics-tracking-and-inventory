@@ -1,5 +1,5 @@
 /* Opens without internet, and picks up a new version of the app whenever there is internet. Never touches your products. */
-const C='cosmetics-app-1',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='cosmetics-app-1',FILES=['./',...[1,2,3,4,5].flatMap(n=>[`manifest-${n}.webmanifest`,`icon-${n}-180.png`,`icon-${n}-192.png`])];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C&&n.startsWith('cosmetics-app-')).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;
