@@ -112,7 +112,7 @@ textarea{min-height:76px;resize:vertical;display:block}
 .fonts button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-family:var(--fb)}
 .fonts b{font:600 calc(21px*var(--f))/1.1 var(--fh)}
 .cat{padding:14px 0;border-bottom:1px solid var(--line)}.cat h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.cat h3 small{font-weight:400;color:var(--soft)}
-.tg{display:flex;flex-wrap:wrap;gap:8px}.tg>*{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:22px;background:var(--tile);font-size:calc(14px*var(--f));overflow-wrap:anywhere}.tg small{color:var(--soft)}.tg .new{background:none;border:1.5px dashed var(--shelf);font-weight:600;color:var(--red)}.tg .own,.cat h3 .own{padding-right:4px}.rm{width:40px;height:40px;min-height:0;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--soft)}
+.tg{display:flex;flex-wrap:wrap;gap:8px}.tg>*{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:22px;background:var(--tile);font-size:calc(14px*var(--f));overflow-wrap:anywhere}.tg small{color:var(--soft)}.pk i{width:26px;height:30px;display:grid;place-items:center}.pk i svg{width:100%;height:100%}.tg .new{background:none;border:1.5px dashed var(--shelf);font-weight:600;color:var(--red)}.tg .own,.cat h3 .own{padding-right:4px}.rm{width:40px;height:40px;min-height:0;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--soft)}
 .set{padding-block:20px}
 .sl{list-style:none;margin:22px 0 0;padding:0;background:var(--tile);border-radius:14px;overflow:hidden}
 .sl a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px 8px 12px;color:inherit;text-decoration:none;position:relative}.sl a:active{background:var(--line)}.sl a:focus-visible{outline-offset:-3px}
@@ -310,6 +310,7 @@ window.backup={
 <div class="set" data-set="start" hidden><label class="f">Open the app on<select id="c-start"><option value="dashboard">Dashboard</option><option value="products">Products</option><option value="wishlist">Wishlist</option><option value="spending">Spending</option><option value="finished">Manage</option></select></label></div>
 <div class="set" data-set="cats" hidden><p class="soft">What you add here appears in the lists when you add a product or a wishlist item.</p><div class="seg" id="catkind" role="group" aria-label="Makeup or skincare" style="margin:14px 0 0"></div><div id="cats"></div><button class="btn main" id="catadd" style="width:100%;margin-top:14px">Add a category</button></div>
 <div class="set" data-set="places" hidden><p class="soft">The shops you can choose from when you add a product or record a purchase.</p><div class="tg" id="places" style="margin-top:14px"></div><button class="btn main" id="placeadd" style="width:100%;margin-top:14px">Add a purchase place</button></div>
+<div class="set" data-set="packs" hidden><p class="soft">What a product comes in. Products without a photo show the picture of their packaging.</p><div class="tg pk" id="packs" style="margin-top:14px"></div><button class="btn main" id="packadd" style="width:100%;margin-top:14px">Add a packaging type</button></div>
 <div class="set" data-set="backup" hidden><p class="soft">Your products and photos are kept only on this phone. Save a backup file now and then, somewhere safe such as Google Drive, iCloud or your email, so you can bring everything back on a new phone.</p><p id="bklast" style="margin-top:10px;font-weight:700"></p>
 <button class="btn main" id="bksave" style="width:100%;margin-top:14px">Save a backup file</button><button class="btn" id="bkopen" style="width:100%;margin-top:10px">Bring back a backup file</button><input type="file" id="bkfile" accept=".json,application/json" hidden aria-label="Choose a backup file">
 <div id="bkask" role="alert" hidden style="margin-top:14px;padding:14px;border:1.5px solid var(--red);border-radius:12px"><p id="bkmsg"></p><div class="acts" style="margin-top:12px"><button class="btn main" id="bkyes">Yes, replace</button><button class="btn" id="bkno">Cancel</button></div></div><p id="bkerr" role="alert" hidden style="margin-top:12px;color:var(--red);font-weight:700"></p></div>
@@ -344,6 +345,7 @@ window.backup={
 <div id="subw"><label class="f">Sub-category<select id="c-sub"></select></label><input id="f-sub" aria-label="New sub-category" placeholder="Type it here" autocomplete="off" style="margin-top:8px" hidden></div>
 <p class="w" id="same" hidden><span class="soft">This product is already on your list.</span> <button type="button" class="btn" id="sameb" style="margin-top:8px;width:100%">Record another purchase instead</button></p>
 <p class="w soft" id="have" role="status" hidden></p>
+<div class="w"><label class="f">Packaging type<select id="c-pack"></select></label><input id="f-pack" aria-label="New packaging type" placeholder="Type it here" autocomplete="off" maxlength="40" style="margin-top:8px" hidden></div>
 <label class="f">Price (RM)<input id="f-price" inputmode="decimal" autocomplete="off"></label>
 <label class="f">Net weight<input id="f-size" placeholder="30ml" autocomplete="off"></label>
 <label class="row w" style="min-height:44px"><input type="checkbox" id="f-free"> It was free</label>
@@ -389,7 +391,7 @@ window.backup={
 <label class="f">Date seen<input id="p-date" type="date"></label>
 <p class="err w" id="prerr" role="alert" hidden></p><button class="btn main w" id="prsave">Save price</button><button type="button" class="btn w" id="prdel">Delete this price</button></div></form></dialog>
 <dialog id="icd" aria-labelledby="ict"><div class="top"><h3 id="ict">Choose an icon</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body"><p class="soft" style="margin-bottom:12px">Shown when there is no photo. Automatic picks one from the product type.</p><div class="icons" id="icons"></div></div></dialog>
-<dialog id="catd" aria-labelledby="catt"><form id="catform" novalidate><div class="top"><h3 id="catt">Add a category</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body"><label class="f w"><span id="catl">Category name</span><input id="catname" autocomplete="off" maxlength="40"></label><p class="err w" id="caterr" role="alert" hidden></p><button class="btn main w" id="catsave">Save</button></div></form></dialog>
+<dialog id="catd" aria-labelledby="catt"><form id="catform" novalidate><div class="top"><h3 id="catt">Add a category</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body"><label class="f w"><span id="catl">Category name</span><input id="catname" autocomplete="off" maxlength="40"></label><label class="f w" id="catpicw" hidden>Picture to show<select id="catpic"></select></label><p class="err w" id="caterr" role="alert" hidden></p><button class="btn main w" id="catsave">Save</button></div></form></dialog>
 <dialog id="phd" aria-labelledby="pht"><div class="top"><h3 id="pht">Photo</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body">
 <div id="phmenu" class="pm"><button type="button" id="phcam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a picture</button><button type="button" id="phlib"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.2"/></svg>Choose from my phone</button><button type="button" id="phcrop"><svg viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15"/></svg>Crop photo</button><button type="button" id="phdel"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete photo</button></div>
 <div id="phsure" hidden><p style="margin-bottom:14px">Delete this photo? You can’t get it back in the app. The product stays, and shows its icon instead.</p><div class="acts"><button type="button" class="btn" id="phkeep">Keep photo</button><button type="button" class="btn main" id="phyes">Delete photo</button></div></div>
@@ -458,8 +460,9 @@ const words=[['blue','#a9c8e4'],['green','#a8cfae'],['purple|lavender','#c5b0dd'
 const byType={Lipstick:'#b83c4c','Lip Tint':'#cc5560','Lip Gloss':'#dc8078','Lip Balm':'#de8b84',Blush:'#ea9390',Contour:'#a97f66',Highlight:'#f0d6c0',Eyeliner:'#5c3a33',Eyebrow:'#85695c',Eyelashes:'#46302f',Sunscreen:'#f3bf62',Toner:'#b9dbe4',Mist:'#b9dbe4',Serum:'#e8b875','Cleansing Oil':'#e6c868','Clay Mask':'#a9b698'};
 const col=x=>{if(/^#[0-9a-f]{6}$/i.test(x.color||''))return x.color;const s=(x.shade||'').toLowerCase();for(const[w,c]of words)if(new RegExp(w).test(s))return c;return byType[typ(x)]||(x.kind==='skincare'?'#f0b8ae':'#e4bb9c')};
 const ICONS={bottle:'Bottle',dropper:'Dropper',tube:'Tube',spray:'Spray',jar:'Jar',sachet:'Sachet',lipstick:'Lipstick',wand:'Wand',pencil:'Pencil',palette:'Palette',compact:'Compact'};
-/* the icon the person chose, else one that suits the product type */
-const shape=x=>{if(Object.hasOwn(ICONS,x.icon||''))return x.icon;const t=(typ(x)+' '+(x.category||'')).toLowerCase(),h=(...w)=>w.some(k=>t.includes(k));
+/* the icon the person chose, else the one of its packaging, else one that suits the product type */
+const packShape=p=>{p=low(p);if(!p)return'';const k=Object.keys(ICONS).find(k=>low(ICONS[k])===p)||own.packs.find(z=>low(z.name)===p)?.icon||'';return Object.hasOwn(ICONS,k)?k:''};
+const shape=x=>{if(Object.hasOwn(ICONS,x.icon||''))return x.icon;const ps=packShape(x.pack);if(ps)return ps;const t=(typ(x)+' '+(x.category||'')).toLowerCase(),h=(...w)=>w.some(k=>t.includes(k));
 return h('sheet mask','patch','pad')?'sachet':h('lip mask','clay','cleansing balm','cream blush')?'jar':h('lipstick','lip balm')?'lipstick':h('tint','gloss','concealer','lash','mascara','nail')?'wand':h('liner','brow','pencil')?'pencil':h('shadow','palette')?'palette':h('cushion','powder','blush','highlight','contour')?'compact':h('spray','mist','tonic')?'spray':h('serum')?'dropper':h('cream','sunscreen','eye','gel','cleanser','deodorant','foam')?(h('oil')?'bottle':'tube'):'bottle'};
 const cap='var(--cap)',pale='#fff5f2',sh='fill="#3a0d20" opacity=".16"',hi='fill="#fff" opacity=".5"';
 /* soften every product colour towards a warm grey */
@@ -613,7 +616,7 @@ const item=()=>{
   if(!loaded)return;const x=items.find(i=>i.id===openId);if(!x){location.replace('#products');return}
   const on=(x.status||'active')==='active',o=x.opened&&x.pao>0?addM(x.opened,+x.pao):'',no='—',B=buys(x),L=last(x),spent=B.reduce((s,p)=>s+(p.free?0:+p.price||0),0),S=stock(x);
   setHtml('hero',hero(x));
-  const f=[['Category',x.category],...(x.kind==='makeup'?[['Sub-category',x.sub]]:[]),['Brand',x.brand],[x.kind==='makeup'?'Shade':'Shade or scent',x.shade],...(B.length>1?[['Total spent',rm(spent)],['Net weight',x.size],['Last bought',nice(L.bought)||UT],['Purchase place',L.place],['Next expiry date',nice(live(x).map(p=>p.expiry).filter(day).sort()[0])||UT]]:[['Price',cost(x)],['Net weight',x.size],['Purchase date',nice(x.bought)||(x.free?no:UT)],['Purchase place',x.place],['Expiry date',nice(x.expiry)||UT]]),['Remarks',x.notes],['Finished',on?'No':ended(x)],['Travel size',mini(x)?'Yes':'No'],['In stock',on?stock(x):0],['Opened',nice(x.opened)],['Use within',x.pao?pl(+x.pao,'month')+(o?', by '+nice(o):''):'']];
+  const f=[['Category',x.category],...(x.kind==='makeup'?[['Sub-category',x.sub]]:[]),['Brand',x.brand],[x.kind==='makeup'?'Shade':'Shade or scent',x.shade],...(B.length>1?[['Total spent',rm(spent)],['Packaging type',x.pack],['Net weight',x.size],['Last bought',nice(L.bought)||UT],['Purchase place',L.place],['Next expiry date',nice(live(x).map(p=>p.expiry).filter(day).sort()[0])||UT]]:[['Price',cost(x)],['Packaging type',x.pack],['Net weight',x.size],['Purchase date',nice(x.bought)||(x.free?no:UT)],['Purchase place',x.place],['Expiry date',nice(x.expiry)||UT]]),['Remarks',x.notes],['Finished',on?'No':ended(x)],['Travel size',mini(x)?'Yes':'No'],['In stock',on?stock(x):0],['Opened',nice(x.opened)],['Use within',x.pao?pl(+x.pao,'month')+(o?', by '+nice(o):''):'']];
   setHtml('item',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}${dr(x)?`<div style="margin-top:8px">${drt(x)}${missing(x).length?`<p class="soft" style="font-size:calc(15px*var(--f));margin-top:2px">Still to add: ${missing(x).join(', ')}.</p>`:''}</div>`:''}${on&&raw(x)?'':`<p class="tag ${tone(x)}" style="font-size:calc(17px*var(--f));margin-top:8px">${esc(on?when(x):ended(x))}</p>`}
 <dl>${f.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b||no)}</dd>`).join('')}</dl>${dr(x)?`<div class="acts" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)"><button class="btn main" data-a="edit">Add the details</button>${x.name?'<button class="btn" data-a="done">That’s all I know</button>':''}</div>`:''}<div class="acts">${on?`<button class="btn ${dr(x)?'':'main'}" data-a="finish">${S>1?'Finished one':'Finished'}</button><button class="btn" data-a="discard">${S>1?'Threw all away':'Threw away'}</button><button class="btn" data-a="travel">${mini(x)?'Mark as full size':'Mark as travel size'}</button><label class="btn od">Opened date${x.opened?`<small>${nice(x.opened)}</small>`:''}<input type="date" id="odate" aria-label="Opened date" max="${today()}" value="${esc(x.opened||'')}"></label>`:'<button class="btn main" data-a="restore" style="grid-column:1/-1">Back to shelf</button>'}</div><div class="acts" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn" data-a="edit">Edit</button><button class="btn" data-a="delete">Delete</button></div>`);
   setHtml('buys',`<div class="gh" style="margin-top:0"><h2>Purchases</h2><span>${B.length===1?'Bought once':'Bought '+B.length+' times'}</span></div>${B.map((p,i)=>({p,i})).sort((a,b)=>(b.p.bought||'').localeCompare(a.p.bought||'')||b.i-a.i).map(({p})=>`<button class="buy" data-p="${esc(p.id)}"><span><b>${nice(p.bought)||(p.free?'Free gift':'Date untraceable')}</b><small>${esc([p.place,p.qty>1?p.qty+' pieces':'',nice(p.expiry)?'expires '+nice(p.expiry):'expiry untraceable',B.length>1&&on?(p.left>0?p.left+' left':'finished'):''].filter(Boolean).join(' · '))}</small></span><b>${p.free?'Free':typeof p.price==='number'?rm(p.price):'No price'}</b></button>`).join('')}<button class="btn" data-p="+" style="margin-top:14px">Record another purchase</button>`);
@@ -658,17 +661,19 @@ ${l?`<p class="big" style="font-size:calc(36px*var(--f));margin-top:14px">${rm(l
   setHtml('whist',`<div class="gh" style="margin-top:0"><h2>Price history</h2><span>${pl(n,'price')}</span></div>${n?line(P):''}${n?P.map((p,i)=>({p,q:P[i-1]})).reverse().map(({p,q})=>{const m=q&&move(p,q);return`<button class="buy" data-pp="${esc(p.id)}"><span><b>${nice(p.date)||'No date'}</b>${p===lo?'<small class="tag st-ok" style="color:var(--c)">Lowest price</small>':''}</span><span style="text-align:end"><b>${rm(p.price)}</b>${m?`<small class="tag nodot ${m[0]}" style="color:var(--c)">${m[1]}</small>`:'<small>First price</small>'}</span></button>`}).join(''):'<p class="soft" style="margin-top:8px">Record the price each time you notice it change.</p>'}`);
 };
 /* categories the person added in Settings: {cats:[{kind,name}], subs:[{cat,name}], places:[{name}]}; sub-categories belong to makeup */
-let own={cats:[],subs:[],places:[]},ownBusy=0,ownReady=false,catk='makeup',cf=null;
+let own={cats:[],subs:[],places:[],packs:[]},ownBusy=0,ownReady=false,catk='makeup',cf=null;
 const low=s=>String(s||'').trim().toLowerCase();
 const ownCats=k=>own.cats.filter(c=>c.kind===k).map(c=>c.name),ownSubs=c=>own.subs.filter(s=>!c||low(s.cat)===low(c)).map(s=>s.name);
 const uniq=a=>[...new Map(a.filter(Boolean).map(v=>[low(v),v])).values()].sort((a,b)=>a.localeCompare(b));
-const useOwn=d=>{const s=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.name==='string'&&x.name):[];own={cats:s(d?.cats),subs:s(d?.subs),places:s(d?.places)}};
+const useOwn=d=>{const s=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.name==='string'&&x.name):[];own={cats:s(d?.cats),subs:s(d?.subs),places:s(d?.places),packs:s(d?.packs)}};
+const packs=()=>uniq([...Object.values(ICONS),...own.packs.map(p=>p.name),...items.map(x=>String(x.pack||'').trim())]);
 /* always offered, used or not */
 const PLACES=['Physical store'];
 const places=()=>uniq([...PLACES,...own.places.map(p=>p.name),...items.flatMap(x=>buys(x).map(b=>String(b.place||'').trim()))]);
 const catList=()=>{
   const np={};items.forEach(x=>buys(x).forEach(b=>{const k=low(b.place);if(k)np[k]=(np[k]||0)+1}));
   setHtml('places',places().map(p=>{const n=np[low(p)]||0,o=!n&&own.places.some(z=>low(z.name)===low(p))&&!PLACES.some(z=>low(z)===low(p));return `<span${o?' class="own"':''}>${esc(p)} ${o?`<button class="rm" data-rp="${esc(p)}" aria-label="Remove ${esc(p)}">×</button>`:`<small>${n}</small>`}</span>`}).join(''));
+  setHtml('packs',packs().map(p=>{const n=items.filter(x=>low(x.pack)===low(p)).length,mine=own.packs.some(z=>low(z.name)===low(p)),k=packShape(p);return `<span${mine&&!n?' class="own"':''}>${k?`<i aria-hidden="true">${draw({kind:'makeup',icon:k})}</i>`:''}${esc(p)} ${mine&&!n?`<button class="rm" data-rk="${esc(p)}" aria-label="Remove ${esc(p)}">×</button>`:`<small>${n}</small>`}</span>`}).join(''));
   seg('catkind',catk,K.slice(1));
   const kin=items.filter(x=>x.kind===catk),cs=uniq([...ownCats(catk),...kin.map(x=>x.category)]),mine=(a,n)=>a.some(v=>low(v)===low(n)),x=(c,s,l)=>`<button class="rm" data-rm="${esc(c)}"${s?` data-s="${esc(s)}"`:''} aria-label="Remove ${esc(l)}">×</button>`;
   setHtml('cats',catk==='makeup'?cs.map(c=>{const a=kin.filter(i=>low(i.category)===low(c)),subs=uniq([...ownSubs(c),...a.map(i=>i.sub)]);
@@ -682,13 +687,14 @@ let spage='';
 const SET=[
  [['theme','Theme','#8f5a55','<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.500.3-3 2-3H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/>'],['mode','Light or dark','#5d6a7c','<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>'],['size','Font size','#6b7a5c','<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>'],['font','Font style','#7a6488','<path d="M5 7V5h14v2M12 5v14M9 19h6"/>'],['icon','App icon','#a8615a','<rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M12 15.500 9 12.500a2 2 0 0 1 3-2.600 2 2 0 0 1 3 2.600z"/>']],
  [['soon','Expiring soon','#94702f','<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>'],['start','Start page','#5b7378','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>']],
- [['cats','Categories','#96635a','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'],['places','Purchase places','#66785f','<path d="M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0"/>']],
+ [['cats','Categories','#96635a','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'],['places','Purchase places','#66785f','<path d="M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0"/>'],['packs','Packaging types','#6f6a86','<path d="M9 3h6v4H9zM7 11a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v10H7zM7 14h10"/>']],
  [['backup','Backup','#5a6f86','<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>']],
  [['reset','Reset settings','#76706b','<path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4"/>'],['wipe','Delete all data','#a03e38','<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>']]];
 const setVal=k=>{const n=(k,v)=>CO[k].find(o=>o[0]===v)?.[1]||'';
   if(k==='theme')return n('look',cfg.look);if(k==='mode'||k==='size'||k==='font')return n(k,cfg[k]);
   if(k==='soon'||k==='start'){const s=$('c-'+k);return s.selectedOptions[0]?.textContent||''}
   if(k==='icon')return window.appIcon?.name()||'';
+  if(k==='packs')return String(packs().length);
   if(k==='places')return loaded?String(places().length):'';
   if(k==='backup'){let t=0;try{t=+localStorage.getItem('cosmetics-backup')}catch{}if(!t)return'Not saved yet';const d=Math.round((day(today())-day(iso(new Date(t))))/864e5);return d<1?'Today':d===1?'Yesterday':d+' days ago'}
   return''};
@@ -755,11 +761,13 @@ let buy=null;
 const settle=(x,d)=>(x.status||'active')==='active'&&stock({...x,...d})<1?{...d,status:'finished',finishedOn:today()}:d;
 const BF=['bought','place','price','qty','left','expiry'];
 /* purchase place: a list of the places used so far, with Other for a new one */
-const placeBox=(s,i)=>{const v=$(i).value.trim(),a=uniq([v,...places()]),m=a.find(t=>low(t)===low(v))||'';
+const placeBox=(s,i,list=places)=>{const v=$(i).value.trim(),a=uniq([v,...list()]),m=a.find(t=>low(t)===low(v))||'';
   $(s).innerHTML='<option value="">Choose one</option>'+a.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')+'<option value="+">Other</option>';$(s).value=$(i).value=m;$(i).hidden=true};
-[['c-place','f-place'],['bs-place','b-place']].forEach(([s,i])=>{
-  $(s).onchange=()=>{const v=$(s).value,o=v==='+';$(i).hidden=!o;$(i).value=o?'':v;if(o)$(i).focus()};
-  $(i).onchange=()=>{const v=low($(i).value),o=[...$(s).options].find(o=>o.value!=='+'&&o.value&&low(o.value)===v);if(o)$(i).value=o.value}});
+/* a newly chosen packaging decides the icon, in place of one picked by hand before */
+const packed=()=>{if(form){form.icon='';fpic()}};
+[['c-place','f-place'],['bs-place','b-place'],['c-pack','f-pack',packed]].forEach(([s,i,then])=>{
+  $(s).onchange=()=>{const v=$(s).value,o=v==='+';$(i).hidden=!o;$(i).value=o?'':v;if(o)$(i).focus();then?.()};
+  $(i).onchange=()=>{const v=low($(i).value),o=[...$(s).options].find(o=>o.value!=='+'&&o.value&&low(o.value)===v);if(o)$(i).value=o.value;then?.()}});
 const openBuy=(x,p,v)=>{
   buy={pid:x.id,id:p?.id||''};const d=v||(p?{...p}:{bought:today(),place:last(x).place,qty:1,left:1});
   BF.forEach(k=>$('b-'+k).value=d[k]??'');$('b-free').checked=!!d.free;$('b-price').disabled=!!d.free;
@@ -850,7 +858,7 @@ $('phkeep').onclick=()=>{$('phmenu').hidden=false;$('phsure').hidden=true};
 $('phyes').onclick=delPhoto;
 
 /* form */
-const F=['name','brand','shade','category','sub','size','bought','place','expiry','opened','notes','price','qty','pao'];
+const F=['name','brand','shade','category','sub','pack','size','bought','place','expiry','opened','notes','price','qty','pao'];
 /* a dropdown of values already in use; "Other" opens the text box that holds the real value */
 const uses=k=>{const kin=items.filter(x=>x.kind===form.kind),c=low($('f-category').value);if(k==='category')return uniq([...ownCats(form.kind),...kin.map(x=>x.category)]);
   const mine=form.kind==='makeup'?ownSubs(c):[],near=c?kin.filter(x=>x.sub&&low(x.category)===c):[],known=mine.length&&c||ownCats(form.kind).some(v=>low(v)===c);
@@ -861,7 +869,7 @@ const combo=k=>{const a=uses(k),v=$('f-'+k).value.trim(),m=a.find(t=>t.toLowerCa
   if(k==='category'&&$('f-sub').hidden){if(!uses('sub').includes($('f-sub').value))$('f-sub').value='';combo('sub')}
   if(o)i.focus();have();fpic()});
 const fkind=()=>{seg('fkind',form.kind,K.slice(1));$('subw').hidden=form.kind!=='makeup';$('shl').textContent=form.kind==='makeup'?'Shade':'Shade or scent';
-  placeBox('c-place','f-place');combo('category');combo('sub');have();fpic()};
+  placeBox('c-place','f-place');placeBox('c-pack','f-pack',packs);combo('category');combo('sub');have();fpic()};
 const have=()=>{const t=(form.kind==='makeup'?$('f-sub').value:$('f-category').value).trim().toLowerCase(),a=t?active().filter(x=>x.kind===form.kind&&typ(x).toLowerCase()===t&&x.id!==form.id):[];$('have').hidden=!a.length||!!form.id;$('have').textContent=`You already have ${a.length} in use of this type: ${a.slice(0,3).map(x=>[full(x),x.shade].filter(Boolean).join(' ')).join(', ')}${a.length>3?' and more':''}.`};
 const known=b=>items.find(x=>(x.brand||'').toLowerCase()===b.toLowerCase())?.brand||b;
 const twin=()=>{const b=$('f-brand').value.trim().toLowerCase(),n=bare($('f-name').value,b).toLowerCase(),s=$('f-shade').value.trim().toLowerCase();return form&&!form.id&&n?items.find(x=>!x.draft&&(b?x.name.toLowerCase()===n&&(x.brand||'').toLowerCase()===b:full(x).toLowerCase()===n)&&(x.shade||'').toLowerCase()===s):null};
@@ -870,7 +878,7 @@ $('f-shade').onchange=()=>fpic();
 $('f-name').oninput=$('f-shade').oninput=$('f-brand').oninput=same;
 $('f-name').onchange=()=>{const n=$('f-name').value.trim();if(!$('f-brand').value.trim()){const b=[...new Set(items.map(x=>x.brand).filter(Boolean))].sort((a,b)=>b.length-a.length).find(b=>bare(n,b)!==n);if(b)$('f-brand').value=b}$('f-name').value=bare(n,$('f-brand').value);same()};
 $('sameb').onclick=()=>{const x=twin();if(!x)return;$('edit').close();location.hash='item-'+encodeURIComponent(x.id);openBuy(x)};
-const fdraw=()=>({kind:form.kind,category:$('f-category').value,sub:form.kind==='makeup'?$('f-sub').value:'',shade:$('f-shade').value,color:form.base.color||'',icon:form.icon});
+const fdraw=()=>({kind:form.kind,category:$('f-category').value,sub:form.kind==='makeup'?$('f-sub').value:'',shade:$('f-shade').value,color:form.base.color||'',pack:$('f-pack').value,icon:form.icon});
 const fpic=()=>{$('photolab').hidden=!assets;if(!assets)$('fhint').hidden=true;const s=form.photoUrl||(/^[\w.-]+$/.test(form.photo||'')?src(form.photo):'');$('ficon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('fpic').replaceChildren(i)}else $('fpic').innerHTML=draw(fdraw());$('photolab').textContent=s?'Edit photo':'Add photo'};
 const openForm=(x,vals)=>{
   form={id:x?.id||null,kind:x?.kind||(fl.kind==='Skincare'?'skincare':'makeup'),photo:x?.photo||'',icon:x?.icon||'',base:x?strip(x):{},blob:null};
@@ -1012,20 +1020,22 @@ $('wicon').onclick=()=>openIcon(wdraw(),k=>{if(wf){wf.icon=k;wpic()}});
 
 /* add or remove a category */
 const setOwn=async o=>{if(!ownReady)return 'Your categories are still loading. Try again in a moment.';const was=own;own=o;catList();ownBusy++;try{await put('settings/lists',r=>r.set(o));return ''}catch(e){own=was;catList();return why(e)}finally{ownBusy--}};
-const openCat=(c,v,place)=>{cf={kind:catk,cat:c,place:!!place};$('catt').textContent=place?'Add a purchase place':c?`Add a sub-category to ${c}`:`Add a ${catk} category`;$('catl').textContent=place?'Name of the shop':c?'Sub-category name':'Category name';$('catname').value=v||'';$('caterr').hidden=true;if(!$('catd').open)$('catd').showModal();$('catname').focus()};
+const openCat=(c,v,what,pic)=>{const place=what===true,pack=what==='pack';cf={kind:catk,cat:c,place,pack};$('catpicw').hidden=!pack;if(pack){$('catpic').innerHTML='<option value="">Automatic, by product type</option>'+Object.entries(ICONS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');$('catpic').value=pic||''}$('catt').textContent=pack?'Add a packaging type':place?'Add a purchase place':c?`Add a sub-category to ${c}`:`Add a ${catk} category`;$('catl').textContent=pack?'Name of the packaging':place?'Name of the shop':c?'Sub-category name':'Category name';$('catname').value=v||'';$('caterr').hidden=true;if(!$('catd').open)$('catd').showModal();$('catname').focus()};
 $('catd').addEventListener('close',()=>{if(!$('catd').open)cf=null});
 $('catkind').onclick=e=>{const v=e.target.dataset.v;if(v){catk=v;catList()}};
 $('catadd').onclick=()=>openCat('');
 $('placeadd').onclick=()=>openCat('','',true);
+$('packadd').onclick=()=>openCat('','','pack');
+$('packs').onclick=async e=>{const p=e.target.closest('[data-rk]')?.dataset.rk;if(!p)return;const was=own,m=await setOwn({...own,packs:own.packs.filter(z=>low(z.name)!==low(p))});toast(m||`${p} removed`,m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
 $('places').onclick=async e=>{const p=e.target.closest('[data-rp]')?.dataset.rp;if(!p)return;const was=own,m=await setOwn({...own,places:own.places.filter(z=>low(z.name)!==low(p))});toast(m||`${p} removed`,m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
 $('cats').onclick=async e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-rm]');if(a)return openCat(a.dataset.add);if(!d)return;
   const was=own,c=low(d.dataset.rm),s=d.dataset.s,k=catk,m=await setOwn(s?{...own,subs:own.subs.filter(z=>!(low(z.cat)===c&&low(z.name)===low(s)))}:{...own,cats:own.cats.filter(z=>!(z.kind===k&&low(z.name)===c)),subs:k==='makeup'?own.subs.filter(z=>low(z.cat)!==c):own.subs});
   toast(m||`${s||d.dataset.rm} removed`,m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
 $('catform').onsubmit=async e=>{e.preventDefault();if($('catsave').disabled)return;const f=cf,n=$('catname').value.trim().replace(/\s+/g,' '),bad=m=>{$('caterr').textContent=m;$('caterr').hidden=false;$('catname').focus()};
   if(!n)return bad('Enter a name.');
-  const kin=items.filter(x=>x.kind===f.kind),there=f.place?places():f.cat?[...ownSubs(f.cat),...kin.filter(x=>low(x.category)===low(f.cat)).map(x=>x.sub)]:[...ownCats(f.kind),...kin.map(x=>x.category)];
+  const kin=items.filter(x=>x.kind===f.kind),there=f.pack?[...Object.values(ICONS),...own.packs.map(p=>p.name)]:f.place?places():f.cat?[...ownSubs(f.cat),...kin.filter(x=>low(x.category)===low(f.cat)).map(x=>x.sub)]:[...ownCats(f.kind),...kin.map(x=>x.category)];
   if(there.some(v=>low(v)===low(n)))return bad(`${n} is already in this list.`);
-  $('catsave').disabled=true;const m=await setOwn(f.place?{...own,places:[...own.places,{name:n}]}:f.cat?{...own,subs:[...own.subs,{cat:f.cat,name:n}]}:{...own,cats:[...own.cats,{kind:f.kind,name:n}]});$('catsave').disabled=false;
+  $('catsave').disabled=true;const m=await setOwn(f.pack?{...own,packs:[...own.packs,{name:n,icon:$('catpic').value}]}:f.place?{...own,places:[...own.places,{name:n}]}:f.cat?{...own,subs:[...own.subs,{cat:f.cat,name:n}]}:{...own,cats:[...own.cats,{kind:f.kind,name:n}]});$('catsave').disabled=false;
   if(m)return bad(m);$('catd').close();toast(`${n} added`)};
 
 /* controls */
@@ -1063,10 +1073,10 @@ const start=h=>{
   route();back=h?.b||null;
   if(h?.form)openForm(h.form.x,h.form.v);
   wback=h?.w||null;
-  if(h?.ct){catk=h.ct.kind;openCat(h.ct.cat,h.ct.v,h.ct.place)}
+  if(h?.ct){catk=h.ct.kind;openCat(h.ct.cat,h.ct.v,h.ct.pack?'pack':h.ct.place,h.ct.pic)}
 };
 const hot=window.claude?.hot;
-const snap=()=>({ct:cf?{...cf,v:$('catname').value}:null,w:wf?{id:wf.id,v:{...Object.fromEntries(WF.map(k=>[k,$('w-'+k).value])),kind:wf.kind,photo:wf.photo,icon:wf.icon}}:pf?{pid:pf.wid,id:pf.id,v:{price:$('p-price').value,date:$('p-date').value}}:null,q:$('q').value,fl,b:buy?{...buy,v:{...Object.fromEntries(BF.map(k=>[k,$('b-'+k).value])),free:$('b-free').checked}}:null,c:cid&&$('comment').value!==cwas?[cid,cwas,$('comment').value]:null,form:form?{x:{...form.base,id:form.id,kind:form.kind,photo:form.photo,icon:form.icon},v:{...Object.fromEntries(F.map(k=>[k,$('f-'+k).value])),kind:form.kind,free:$('f-free').checked,fin:$('f-fin').checked,travel:$('f-travel').checked}}:null});
+const snap=()=>({ct:cf?{...cf,v:$('catname').value,pic:$('catpic').value}:null,w:wf?{id:wf.id,v:{...Object.fromEntries(WF.map(k=>[k,$('w-'+k).value])),kind:wf.kind,photo:wf.photo,icon:wf.icon}}:pf?{pid:pf.wid,id:pf.id,v:{price:$('p-price').value,date:$('p-date').value}}:null,q:$('q').value,fl,b:buy?{...buy,v:{...Object.fromEntries(BF.map(k=>[k,$('b-'+k).value])),free:$('b-free').checked}}:null,c:cid&&$('comment').value!==cwas?[cid,cwas,$('comment').value]:null,form:form?{x:{...form.base,id:form.id,kind:form.kind,photo:form.photo,icon:form.icon},v:{...Object.fromEntries(F.map(k=>[k,$('f-'+k).value])),kind:form.kind,free:$('f-free').checked,fin:$('f-fin').checked,travel:$('f-travel').checked}}:null});
 hot?.snapshot?.(snap);
 /* phones close pages in the background, often while the camera is open, so a form being filled in is kept on this phone until it is saved or closed */
 const FORM='cosmetics-form';let touched=false,keepT;
@@ -1088,7 +1098,7 @@ hot?.ready?hot.ready(begin):begin(hot?.data);
   use('assets').then(a=>{assets=a;render();if(form)fpic();if(wf)wpic()});
   db=await use('db');
   if(!db){clearTimeout(late);$('count').textContent='Your products could not be opened.';return net(solo?'This phone did not let the app open its storage. Close other copies of the app, and do not use a private window.':'Sign in to Claude and open this page again to see your products.')}
-  db.doc('settings/lists').onSnapshot(s=>{ownReady=true;if(ownBusy)return;useOwn(s.exists?s.data():null);if(view==='settings')catList()},()=>{});
+  db.doc('settings/lists').onSnapshot(s=>{ownReady=true;if(ownBusy)return;useOwn(s.exists?s.data():null);if(view==='settings')settings();else if(own.packs.length)render()},()=>{});
   db.doc('settings/app').onSnapshot(s=>{if(!s.exists||cfgBusy)return;const o=JSON.stringify(cfg);useCfg(s.data());if(JSON.stringify(cfg)!==o)render()},()=>{});
   db.collection('wishes').limit(1000).onSnapshot(s=>{
     if(s.metadata.fromCache&&s.empty)return;
