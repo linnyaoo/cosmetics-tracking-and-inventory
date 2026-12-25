@@ -8,7 +8,7 @@
 <script>
 /* The home screen icon: runs while the page is still loading, so the phone finds the chosen icon when the app is added.
    A link ending in ?icon=3 brings its choice along once; a choice made later in Settings wins after that. */
-window.appIcon=(()=>{const N=['Lipstick','Compact','Serum','Cream','Brush'],K='cosmetics-icon',ok=v=>/^[1-5]$/.test(v||''),get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+window.appIcon=(()=>{const N=['Lipstick','Perfume','Serum','Nail polish','Brushes'],K='cosmetics-icon',ok=v=>/^[1-5]$/.test(v||''),get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let mem='1';const from=new URLSearchParams(location.search).get('icon');if(ok(from)){mem=from;if(from!==get(K+'-link')){put(K+'-link',from);put(K,from)}}
 const cur=()=>{const v=get(K);return ok(v)?v:mem},apply=()=>{const n=cur(),s=(q,v)=>document.head.querySelector(q).setAttribute('href',v);s('link[rel=manifest]',`manifest-${n}.webmanifest`);s('link[rel=icon]',`icon-${n}-192.png`);s('link[rel=apple-touch-icon]',`icon-${n}-180.png`)};
 apply();return{names:N,cur,name:()=>N[cur()-1],set:n=>{mem=String(n);put(K,mem);apply()},link:()=>location.origin+location.pathname+'?icon='+cur()}})();
