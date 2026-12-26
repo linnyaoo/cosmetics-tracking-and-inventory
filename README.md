@@ -14,6 +14,7 @@ It is free and needs no account. It also works without internet after the first 
 - **Wishlist:** save things you want to buy and follow their prices over time.
 - **Spending:** see your spending by type, brand, year, shop and category. Prices are in Malaysian ringgit (RM).
 - **Manage:** look back at products you finished or threw away.
+- **Five languages:** English, 简体中文, 繁體中文, 한국어 and ไทย. Choose one under **Settings > Language**.
 - **Settings:** choose the theme, light or dark mode, font, app icon, categories and shops.
 
 ## Put it on your phone

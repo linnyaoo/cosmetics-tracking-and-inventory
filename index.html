@@ -11,7 +11,7 @@
 window.appIcon=(()=>{const N=['Lipstick','Perfume','Serum','Nail polish','Brushes'],K='cosmetics-icon',ok=v=>/^[1-5]$/.test(v||''),get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let mem='1';const from=new URLSearchParams(location.search).get('icon');if(ok(from)){mem=from;if(from!==get(K+'-link')){put(K+'-link',from);put(K,from)}}
 const cur=()=>{const v=get(K);return ok(v)?v:mem},apply=()=>{const n=cur(),s=(q,v)=>document.head.querySelector(q).setAttribute('href',v);s('link[rel=manifest]',`manifest-${n}.webmanifest`);s('link[rel=icon]',`icon-${n}-192.png`);s('link[rel=apple-touch-icon]',`icon-${n}-180.png`)};
-apply();return{names:N,cur,name:()=>N[cur()-1],set:n=>{mem=String(n);put(K,mem);apply()},link:()=>location.origin+location.pathname+'?icon='+cur()}})();
+apply();return{names:N,cur,name:()=>tr(N[cur()-1]+'|icon'),set:n=>{mem=String(n);put(K,mem);apply()},link:()=>location.origin+location.pathname+'?icon='+cur()}})();
 </script>
 <style>.ics button{padding:8px 4px}.ics img{border-radius:23%;display:block;width:min(52px,100%);height:auto}.steps{margin:14px 0 0;padding-left:24px;display:grid;gap:16px}.steps li{padding-left:4px}.steps li::marker{font-weight:700}</style>
 <meta name="robots" content="noindex">
@@ -29,11 +29,21 @@ apply();return{names:N,cur,name:()=>N[cur()-1],set:n=>{mem=String(n);put(K,mem);
 [data-look=mauve]{--bg:light-dark(#f2f0f3,#28262b);--ink:light-dark(#3c3740,#e8e3ec);--soft:light-dark(#625a69,#b2a9ba);--petal:light-dark(#cdc2d3,#483f50);--tile:light-dark(#e5dfe9,#353039);--line:light-dark(#d4ccd9,#4a434f);--red:light-dark(#715b80,#c9b4d8);--onred:light-dark(#fff,#28262b);--shelf:light-dark(#9c8ba6,#746480);--cap:light-dark(#62566b,#b0a2ba)}
 [data-look=sand]{--bg:light-dark(#f4f1ea,#292622);--ink:light-dark(#403a30,#ece5d8);--soft:light-dark(#645c4d,#b9af9c);--petal:light-dark(#d9cbb0,#4b4334);--tile:light-dark(#e8e1d2,#373229);--line:light-dark(#dad1be,#4c4537);--red:light-dark(#7a5e34,#d9bd8c);--onred:light-dark(#fff,#292622);--shelf:light-dark(#ab9770,#7b6c4e);--cap:light-dark(#6a5c44,#baa988)}
 :root[data-size=xs]{--f:.88}:root[data-size=s]{--f:.94}:root[data-size=l]{--f:1.12}:root[data-size=xl]{--f:1.25}
-[data-font=classic]{--fb:Figtree,system-ui,sans-serif;--fh:"Bodoni Moda",Didot,Georgia,serif}
+/* letters and numbers use the style's own font; --x… adds the font for the chosen language */
+:root{--xc:system-ui;--xh:Georgia;--xr:system-ui;--xb:Georgia;--xw:system-ui}
+:root:lang(zh-Hans){--xc:"Noto Sans SC","PingFang SC";--xh:"Noto Serif SC","Songti SC";--xr:"WDXL Lubrifont SC","Chiron GoRound TC","PingFang SC";--xb:"Noto Serif SC","Songti SC";--xw:"Ma Shan Zheng","Kaiti SC","PingFang SC"}
+:root:lang(zh-Hant){--xc:"Noto Sans TC","PingFang TC";--xh:"Noto Serif TC","Songti TC";--xr:"Chiron GoRound TC","PingFang TC";--xb:"Noto Serif TC","Songti TC";--xw:Iansui,"Kaiti TC","PingFang TC"}
+:root:lang(ko){--xc:"Noto Sans KR","Apple SD Gothic Neo";--xh:"Noto Serif KR",AppleMyungjo;--xr:Jua,"Apple SD Gothic Neo";--xb:"Gowun Batang",AppleMyungjo;--xw:Gaegu,"Apple SD Gothic Neo"}
+:root:lang(th){--xc:"Noto Sans Thai",Thonburi;--xh:"Noto Serif Thai",Thonburi;--xr:Mitr,Thonburi;--xb:Trirong,Thonburi;--xw:Mali,Thonburi}
+:root:lang(ko)[data-font=round],:root:lang(ko) [data-font=round]{font-synthesis:none}
+/* Korean handwriting is drawn small, so it gets a larger size */
+:root:lang(ko)[data-font=hand]{--f:1.14}:root:lang(ko)[data-font=hand][data-size=xs]{--f:1}:root:lang(ko)[data-font=hand][data-size=s]{--f:1.07}:root:lang(ko)[data-font=hand][data-size=l]{--f:1.26}:root:lang(ko)[data-font=hand][data-size=xl]{--f:1.38}
+:root:lang(ko) body{word-break:keep-all;overflow-wrap:anywhere}
+[data-font=classic]{--fb:Figtree,var(--xc),system-ui,sans-serif;--fh:"Bodoni Moda",var(--xh),Didot,Georgia,serif}
 [data-font=simple]{--fb:system-ui,-apple-system,Roboto,sans-serif;--fh:var(--fb)}
-[data-font=round]{--fb:Nunito,system-ui,sans-serif;--fh:var(--fb)}
-[data-font=book]{--fb:Lora,Georgia,serif;--fh:var(--fb)}
-[data-font=hand]{--fb:"Patrick Hand","Comic Sans MS",cursive;--fh:var(--fb)}
+[data-font=round]{--fb:Nunito,var(--xr),system-ui,sans-serif;--fh:var(--fb)}
+[data-font=book]{--fb:Lora,var(--xb),Georgia,serif;--fh:var(--fb)}
+[data-font=hand]{--fb:"Patrick Hand",var(--xw),"Comic Sans MS",cursive;--fh:var(--fb)}
 .st-exp{--c:var(--exp)}.st-soon{--c:var(--soon)}.st-ok{--c:var(--ok)}.st-unk{--c:var(--unk)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the choice in Settings wins over the theme of the app around this page */
@@ -47,6 +57,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:start;touch-
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 h1,h2,.big{font-family:var(--fh);font-weight:600;line-height:1.05;font-variation-settings:"opsz" 16}
+:root:lang(zh) :is(h1,h2,.big),:root:lang(ko) :is(h1,h2,.big){line-height:1.25}:root:lang(th) :is(h1,h2,.big,.fonts b){line-height:1.45}
 h1{font-size:calc(clamp(32px,9vw,46px)*var(--f))}h2{font-size:calc(26px*var(--f))}h3{font-size:calc(16px*var(--f));font-weight:700}
 .in{max-width:1080px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 header{background:var(--petal);padding-top:calc(20px + env(safe-area-inset-top,0px))}
@@ -110,6 +121,7 @@ textarea{min-height:76px;resize:vertical;display:block}
 .sw{width:42px;height:42px;border-radius:50%;background:linear-gradient(90deg,var(--petal) 50%,var(--red) 50%);border:1px solid var(--shelf)}
 .fonts{display:grid;gap:8px;margin-top:10px}
 .fonts button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-family:var(--fb)}
+.langs{display:grid;gap:8px;margin-top:14px}.langs button{min-height:54px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:calc(17px*var(--f))}.langs [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .fonts b{font:600 calc(21px*var(--f))/1.1 var(--fh)}
 .cat{padding:14px 0;border-bottom:1px solid var(--line)}.cat h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.cat h3 small{font-weight:400;color:var(--soft)}
 .tg{display:flex;flex-wrap:wrap;gap:8px}.tg>*{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:22px;background:var(--tile);font-size:calc(14px*var(--f));overflow-wrap:anywhere}.tg small{color:var(--soft)}.pk i{width:26px;height:30px;display:grid;place-items:center}.pk i svg{width:100%;height:100%}.tg .new{background:none;border:1.5px dashed var(--shelf);font-weight:600;color:var(--red)}.tg .own,.cat h3 .own{padding-right:4px}.rm{width:40px;height:40px;min-height:0;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--soft)}
@@ -141,6 +153,7 @@ textarea{min-height:76px;resize:vertical;display:block}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:620px;margin:auto;align-items:center}
 nav a,nav button{min-height:64px;letter-spacing:-.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(9.5px,3.1vw,13px);font-weight:600;color:var(--soft);text-decoration:none}
+:root:lang(ko)[data-font=hand] nav a{font-size:clamp(11.5px,3.7vw,15px)}
 nav a[aria-current]{color:var(--red)}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #add{position:fixed;z-index:4;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--red);color:var(--onred);display:grid;place-items:center;box-shadow:0 3px 10px rgb(50 42 38/.3)}
@@ -301,6 +314,7 @@ window.backup={
 </div></section>
 <section id="v-settings" hidden><header class="plain"><div class="in"><a class="back" id="sback" href="#settings" style="color:inherit;text-decoration:none" hidden><span aria-hidden="true">←</span> Settings</a><h1 id="sh">Settings</h1></div></header><div class="in" style="max-width:640px">
 <div id="slist"></div>
+<div class="set" data-set="lang" hidden><p class="soft">Changes the words of the app. What you typed yourself, such as product names and comments, stays as you wrote it.</p><div class="langs" id="c-lang" role="group" aria-label="Language"></div></div>
 <div class="set" data-set="theme" hidden><div class="opt" id="c-look" role="group" aria-label="Theme"></div></div>
 <div class="set" data-set="mode" hidden><div class="seg" id="c-mode" role="group" aria-label="Light or dark" style="margin:0"></div><p class="soft" id="modenow" role="status" style="margin-top:8px"></p></div>
 <div class="set" data-set="size" hidden><div class="opt" id="c-size" role="group" aria-label="Font size"></div></div>
@@ -405,6 +419,573 @@ window.backup={
 <button type="button" class="btn main" id="cruse" style="width:100%;margin-top:12px">Use photo</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
+/* languages. Each line: English, Simplified Chinese, Traditional Chinese, Korean, Thai. What is stored stays in English or as the person typed it; only what is shown is translated.
+   NAMES are ready-made category, type and packaging names. {0} is filled in; the part after | only tells two uses of a word apart. */
+{
+const LANGS=['en','zh-Hans','zh-Hant','ko','th'],LOC=['en-GB','zh-CN','zh-TW','ko-KR','th-TH-u-ca-gregory'];
+const NAMES=[
+["Makeup","彩妆","彩妝","메이크업","เมคอัพ"],
+["Skincare","护肤","保養","스킨케어","สกินแคร์"],
+["Base","底妆","底妝","베이스","งานผิว"],
+["Eyes","眼妆","眼妝","아이 메이크업","แต่งตา"],
+["Lip","唇妆","唇妝","립 메이크업","แต่งปาก"],
+["Foundation","粉底","粉底","파운데이션","รองพื้น"],
+["Cushion","气垫","氣墊","쿠션","คุชชั่น"],
+["Concealer","遮瑕","遮瑕","컨실러","คอนซีลเลอร์"],
+["Powder","粉饼散粉","粉餅蜜粉","파우더","แป้ง"],
+["Blush","腮红","腮紅","블러셔","บลัชออน"],
+["Contour","修容","修容","컨투어","คอนทัวร์"],
+["Highlight","高光","打亮","하이라이터","ไฮไลต์"],
+["Setting Spray","定妆喷雾","定妝噴霧","세팅 스프레이","สเปรย์ล็อกเมคอัพ"],
+["BB Cream","BB霜","BB霜","BB크림","บีบีครีม"],
+["CC Cream","CC霜","CC霜","CC크림","ซีซีครีม"],
+["Primer","妆前乳","妝前乳","프라이머","ไพรเมอร์"],
+["Eyebrow","眉妆","眉彩","아이브로우","เขียนคิ้ว"],
+["Eyeliner","眼线","眼線","아이라이너","อายไลเนอร์"],
+["Eyeshadow","眼影","眼影","아이섀도","อายแชโดว์"],
+["Eyelashes","假睫毛","假睫毛","속눈썹","ขนตาปลอม"],
+["Mascara","睫毛膏","睫毛膏","마스카라","มาสคาร่า"],
+["Lipstick","口红","口紅","립스틱","ลิปสติก"],
+["Lip Tint","染唇液","唇露","립 틴트","ลิปทินต์"],
+["Lip Gloss","唇彩","唇蜜","립글로스","ลิปกลอส"],
+["Lip Balm","润唇膏","護唇膏","립밤","ลิปบาล์ม"],
+["Lip Mask","唇膜","唇膜","립 마스크","ลิปมาสก์"],
+["Cleanser","洁面","洗面乳","클렌저","คลีนเซอร์"],
+["Cleansing Oil","卸妆油","卸妝油","클렌징 오일","คลีนซิ่งออยล์"],
+["Cleansing Balm","卸妆膏","卸妝膏","클렌징 밤","คลีนซิ่งบาล์ม"],
+["Toner","爽肤水","化妝水","토너","โทนเนอร์"],
+["Serum","精华","精華液","세럼","เซรั่ม"],
+["Essence","精华水","精華水","에센스","เอสเซนส์"],
+["Ampoule","安瓶","安瓶","앰플","แอมพูล"],
+["Cream","面霜","乳霜","크림","ครีม"],
+["Lotion","乳液","乳液","로션","โลชั่น"],
+["Moisturiser","保湿霜","保濕霜","수분크림","มอยส์เจอไรเซอร์"],
+["Sunscreen","防晒","防曬","선크림","กันแดด"],
+["Sheet Mask","面膜","面膜","시트 마스크","แผ่นมาสก์หน้า"],
+["Clay Mask","泥膜","泥膜","클레이 마스크","โคลนมาสก์"],
+["Hand Cream","护手霜","護手霜","핸드크림","ครีมทามือ"],
+["Acne Patch","痘痘贴","痘痘貼","여드름 패치","แผ่นแปะสิว"],
+["Gel","凝胶","凝膠","젤","เจล"],
+["Eye","眼部护理","眼部保養","아이 케어","บำรุงรอบดวงตา"],
+["Eye Cream","眼霜","眼霜","아이크림","อายครีม"],
+["Nail Oil","指甲油护理油","指緣油","네일 오일","ออยล์บำรุงเล็บ"],
+["Nail Polish","指甲油","指甲油","매니큐어","ยาทาเล็บ"],
+["Hair Tonic","护发精华","頭皮養髮液","헤어 토닉","แฮร์โทนิค"],
+["Mist","保湿喷雾","保濕噴霧","미스트","สเปรย์น้ำแร่"],
+["Pad","棉片","棉片","패드","แผ่นแพด"],
+["Deodorant","止汗露","體香劑","데오도란트","โรลออน"],
+["Perfume","香水","香水","향수","น้ำหอม"],
+["Other","其他","其他","기타","อื่นๆ"],
+["Physical store","实体店","實體店面","오프라인 매장","หน้าร้าน"],
+["Bottle","瓶装","瓶裝","병","ขวด"],
+["Dropper","滴管瓶","滴管瓶","스포이트","ขวดหยด"],
+["Tube","软管","軟管","튜브","หลอด"],
+["Spray","喷雾瓶","噴霧瓶","스프레이","ขวดสเปรย์"],
+["Jar","罐装","罐裝","단지형 용기","กระปุก"],
+["Sachet","袋装","袋裝","파우치","ซอง"],
+["Wand","刷头管","刷頭管","브러시 봉","แท่งแปรง"],
+["Pencil","笔状","筆狀","펜슬","ดินสอ"],
+["Palette","彩盘","彩盤","팔레트","พาเลตต์"],
+["Compact","粉盒","粉盒","콤팩트","ตลับ"],
+];
+const TEXT=[
+["Cosmetics inventory","化妆品收纳册","化妝品收納冊","화장품 보관함","คลังเครื่องสำอาง"],
+["Cosmetics tracking and inventory","化妆品记录与库存","化妝品記錄與庫存","화장품 기록과 재고 관리","บันทึกและคลังเครื่องสำอาง"],
+["Opening your collection…","正在打开你的收藏…","正在開啟你的收藏…","컬렉션을 여는 중…","กำลังเปิดคอลเลกชันของคุณ…"],
+["Expiring next","即将过期","即將過期","곧 만료되는 제품","ใกล้หมดอายุ"],
+["Products","产品","產品","제품","สินค้า"],
+["Search products","搜索产品","搜尋產品","제품 검색","ค้นหาสินค้า"],
+["Filter","筛选","篩選","필터","ตัวกรอง"],
+["Category","类别","類別","카테고리","หมวดหมู่"],
+["Back","返回","返回","뒤로","กลับ"],
+["Your review","你的评价","你的評價","내 리뷰","รีวิวของคุณ"],
+["Your rating","你的评分","你的評分","내 별점","คะแนนของคุณ"],
+["Comment","评论","評論","코멘트","ความคิดเห็น"],
+["How does it wear, feel or suit your skin?","持妆、触感如何？适合你的皮肤吗？","持妝、觸感如何？適合你的膚質嗎？","지속력과 사용감은 어떤가요? 피부에 잘 맞나요?","ติดทนไหม สัมผัสเป็นอย่างไร เหมาะกับผิวคุณหรือไม่"],
+["Save comment","保存评论","儲存評論","코멘트 저장","บันทึกความคิดเห็น"],
+["Wishlist","心愿单","願望清單","위시리스트","อยากได้"],
+["Spending","支出","支出","지출","ค่าใช้จ่าย"],
+["Show spending by","支出显示方式","支出顯示方式","지출 보기 기준","แสดงค่าใช้จ่ายตาม"],
+["Settings","设置","設定","설정","ตั้งค่า"],
+["Theme","主题","主題","테마","ธีม"],
+["Light or dark","浅色或深色","淺色或深色","라이트/다크 모드","โหมดสว่างหรือมืด"],
+["Font size","字体大小","字體大小","글자 크기","ขนาดตัวอักษร"],
+["Font style","字体样式","字體樣式","글꼴","รูปแบบตัวอักษร"],
+["Language","语言","語言","언어","ภาษา"],
+["Changes the words of the app. What you typed yourself, such as product names and comments, stays as you wrote it.","更改应用的文字。你自己输入的内容（如产品名称和评论）保持原样。","變更應用程式的文字。你自己輸入的內容（如產品名稱和評論）維持原樣。","앱에 표시되는 언어를 바꿉니다. 제품 이름이나 코멘트처럼 직접 입력한 내용은 그대로 유지됩니다.","เปลี่ยนภาษาของแอป ส่วนข้อความที่คุณพิมพ์เอง เช่น ชื่อสินค้าและความคิดเห็น จะคงเดิม"],
+["Count as “expiring soon” when it expires within","在多久内过期算作“即将过期”","在多久內過期算作「即將過期」","‘곧 만료’로 표시할 기간","นับว่า “ใกล้หมดอายุ” เมื่อจะหมดอายุภายใน"],
+["1 month","1 个月","1 個月","1개월","1 เดือน"],
+["2 months","2 个月","2 個月","2개월","2 เดือน"],
+["3 months","3 个月","3 個月","3개월","3 เดือน"],
+["6 months","6 个月","6 個月","6개월","6 เดือน"],
+["Open the app on","打开应用时显示","開啟應用程式時顯示","앱을 열 때 표시할 화면","เปิดแอปที่หน้า"],
+["Dashboard","总览","總覽","대시보드","ภาพรวม"],
+["Manage","管理","管理","관리","จัดการ"],
+["What you add here appears in the lists when you add a product or a wishlist item.","这里添加的内容，会出现在添加产品或心愿单时的选项中。","在這裡新增的內容，會出現在新增產品或願望清單時的選項中。","여기에 추가한 항목은 제품이나 위시리스트를 추가할 때 목록에 나타납니다.","สิ่งที่เพิ่มที่นี่จะแสดงในตัวเลือกเมื่อคุณเพิ่มสินค้าหรือรายการที่อยากได้"],
+["Makeup or skincare","彩妆或护肤","彩妝或保養","메이크업/스킨케어","เมคอัพหรือสกินแคร์"],
+["Add a category","添加类别","新增類別","카테고리 추가","เพิ่มหมวดหมู่"],
+["The shops you can choose from when you add a product or record a purchase.","添加产品或记录购买时可选择的商店。","新增產品或記錄購買時可選擇的商店。","제품을 추가하거나 구매를 기록할 때 선택할 수 있는 상점입니다.","ร้านค้าที่เลือกได้เมื่อเพิ่มสินค้าหรือบันทึกการซื้อ"],
+["Add a purchase place","添加购买地点","新增購買地點","구매처 추가","เพิ่มสถานที่ซื้อ"],
+["What a product comes in. Products without a photo show the picture of their packaging.","产品的包装。没有照片的产品会显示对应包装的图案。","產品的包裝。沒有照片的產品會顯示對應包裝的圖案。","제품이 담긴 용기입니다. 사진이 없는 제품은 용기 그림으로 표시됩니다.","บรรจุภัณฑ์ของสินค้า สินค้าที่ไม่มีรูปถ่ายจะแสดงภาพบรรจุภัณฑ์แทน"],
+["Add a packaging type","添加包装类型","新增包裝類型","용기 종류 추가","เพิ่มประเภทบรรจุภัณฑ์"],
+["Puts these settings back to how they were. Your products, wishlist, categories and purchase places stay as they are.","将这些设置恢复为初始状态。你的语言、产品、心愿单、类别和购买地点不会改变。","將這些設定恢復為初始狀態。你的語言、產品、願望清單、類別和購買地點不會改變。","설정을 처음 상태로 되돌립니다. 언어, 제품, 위시리스트, 카테고리, 구매처는 그대로 유지됩니다.","คืนค่าการตั้งค่าเป็นค่าเริ่มต้น ภาษา สินค้า รายการที่อยากได้ หมวดหมู่ และสถานที่ซื้อจะคงเดิม"],
+["Reset settings","重置设置","重設設定","설정 초기화","รีเซ็ตการตั้งค่า"],
+["Main","主菜单","主選單","메인 메뉴","เมนูหลัก"],
+["Add a product","添加产品","新增產品","제품 추가","เพิ่มสินค้า"],
+["Filter products","筛选产品","篩選產品","제품 필터","กรองสินค้า"],
+["Close","关闭","關閉","닫기","ปิด"],
+["Reset","重置","重設","초기화","รีเซ็ต"],
+["Show","显示","顯示","보기","แสดง"],
+["Save draft","存为草稿","存為草稿","임시 저장","บันทึกร่าง"],
+["Add photo","添加照片","新增照片","사진 추가","เพิ่มรูปถ่าย"],
+["Edit photo","编辑照片","編輯照片","사진 편집","แก้ไขรูปถ่าย"],
+["Choose icon","选择图标","選擇圖示","아이콘 선택","เลือกไอคอน"],
+["Short of time? Add a photo and tap Save draft. You can fill in the rest later.","没时间？先添加照片，再点“存为草稿”，其余内容以后再填。","沒時間？先新增照片，再點「存為草稿」，其餘內容之後再填。","시간이 없나요? 사진을 추가하고 ‘임시 저장’을 누르세요. 나머지는 나중에 입력할 수 있습니다.","ไม่มีเวลาใช่ไหม เพิ่มรูปถ่ายแล้วแตะ “บันทึกร่าง” ส่วนที่เหลือค่อยกรอกทีหลังได้"],
+["Brand","品牌","品牌","브랜드","แบรนด์"],
+["Shade","色号","色號","색상","เฉดสี"],
+["Shade or scent","色号或香味","色號或香味","색상 또는 향","เฉดสีหรือกลิ่น"],
+["Product name","产品名称","產品名稱","제품명","ชื่อสินค้า"],
+["without the brand","不含品牌","不含品牌","브랜드 제외","ไม่ต้องใส่แบรนด์"],
+["New category","新类别","新類別","새 카테고리","หมวดหมู่ใหม่"],
+["Type it here","在此输入","在此輸入","여기에 입력","พิมพ์ที่นี่"],
+["Sub-category","子类别","子類別","하위 카테고리","หมวดหมู่ย่อย"],
+["New sub-category","新子类别","新子類別","새 하위 카테고리","หมวดหมู่ย่อยใหม่"],
+["This product is already on your list.","这个产品已在你的清单中。","這個產品已在你的清單中。","이미 목록에 있는 제품입니다.","สินค้านี้อยู่ในรายการของคุณแล้ว"],
+["Record another purchase instead","改为记录再次购买","改為記錄再次購買","대신 추가 구매로 기록","บันทึกเป็นการซื้อเพิ่มแทน"],
+["Packaging type","包装类型","包裝類型","용기 종류","ประเภทบรรจุภัณฑ์"],
+["New packaging type","新包装类型","新包裝類型","새 용기 종류","ประเภทบรรจุภัณฑ์ใหม่"],
+["Price (RM)","价格 (RM)","價格 (RM)","가격 (RM)","ราคา (RM)"],
+["Net weight","净含量","淨含量","용량","ปริมาณสุทธิ"],
+["It was free","免费获得","免費獲得","무료로 받음","ได้มาฟรี"],
+["Purchase date","购买日期","購買日期","구매일","วันที่ซื้อ"],
+["blank if untraceable","查不到可留空","查不到可留空","모르면 비워 두세요","เว้นว่างได้หากไม่ทราบ"],
+["Purchase place","购买地点","購買地點","구매처","สถานที่ซื้อ"],
+["New purchase place","新购买地点","新購買地點","새 구매처","สถานที่ซื้อใหม่"],
+["Expiry date","过期日期","到期日","유통기한","วันหมดอายุ"],
+["Quantity","数量","數量","수량","จำนวน"],
+["Opened on","开封日期","開封日期","개봉일","วันที่เปิดใช้"],
+["Use within, months","开封后可用月数","開封後可用月數","개봉 후 사용 기간(개월)","ใช้ภายใน (เดือน)"],
+["“Use within” is the open-jar symbol on the pack, such as 12M. The app counts from the opened date and uses whichever date comes first.","“开封后可用月数”是包装上的开盖罐子标志，例如 12M。应用从开封日期起计算，并以较早的日期为准。","「開封後可用月數」是包裝上的開蓋罐子標誌，例如 12M。應用程式從開封日期起計算，並以較早的日期為準。","‘개봉 후 사용 기간’은 포장에 있는 열린 용기 표시(예: 12M)입니다. 앱이 개봉일부터 계산해 더 빠른 날짜를 기준으로 합니다.","“ใช้ภายใน” คือสัญลักษณ์กระปุกเปิดฝาบนบรรจุภัณฑ์ เช่น 12M แอปจะนับจากวันที่เปิดใช้ และใช้วันที่ถึงก่อน"],
+["Remarks","备注","備註","메모","หมายเหตุ"],
+["Travel, mini or sample size","旅行装、迷你装或小样","旅行組、迷你或試用包","여행용, 미니 또는 샘플","ขนาดพกพา มินิ หรือตัวอย่าง"],
+["Finished","已用完","已用完","다 씀","ใช้หมดแล้ว"],
+["Save product","保存产品","儲存產品","제품 저장","บันทึกสินค้า"],
+["Record a purchase","记录购买","記錄購買","구매 기록","บันทึกการซื้อ"],
+["total paid","实付总额","實付總額","총 결제 금액","ยอดที่จ่ายทั้งหมด"],
+["Still have","还剩","還剩","남은 수량","ยังเหลืออยู่"],
+["Save purchase","保存购买","儲存購買","구매 저장","บันทึกการซื้อนี้"],
+["Delete this purchase","删除这次购买","刪除這次購買","이 구매 삭제","ลบการซื้อนี้"],
+["Add to wishlist","加入心愿单","加入願望清單","위시리스트에 추가","เพิ่มในรายการที่อยากได้"],
+["Product type","产品类型","產品類型","제품 종류","ประเภทสินค้า"],
+["New product type","新产品类型","新產品類型","새 제품 종류","ประเภทสินค้าใหม่"],
+["Price today (RM)","今日价格 (RM)","今日價格 (RM)","오늘 가격 (RM)","ราคาวันนี้ (RM)"],
+["Save to wishlist","保存到心愿单","儲存到願望清單","위시리스트에 저장","บันทึกในรายการที่อยากได้"],
+["Record a price","记录价格","記錄價格","가격 기록","บันทึกราคา"],
+["Date seen","看到的日期","看到的日期","확인한 날짜","วันที่เห็นราคา"],
+["Save price","保存价格","儲存價格","가격 저장","บันทึกราคานี้"],
+["Delete this price","删除这个价格","刪除這個價格","이 가격 삭제","ลบราคานี้"],
+["Choose an icon","选择图标","選擇圖示","아이콘 선택","เลือกไอคอน"],
+["Shown when there is no photo. Automatic picks one from the product type.","没有照片时显示。“自动”会根据产品类型选择。","沒有照片時顯示。「自動」會依產品類型選擇。","사진이 없을 때 표시됩니다. ‘자동’은 제품 종류에 맞춰 선택합니다.","แสดงเมื่อไม่มีรูปถ่าย “อัตโนมัติ” จะเลือกตามประเภทสินค้า"],
+["Category name","类别名称","類別名稱","카테고리 이름","ชื่อหมวดหมู่"],
+["Picture to show","显示的图案","顯示的圖案","표시할 그림","ภาพที่ใช้แสดง"],
+["Save","保存","儲存","저장","บันทึก"],
+["Photo","照片","照片","사진","รูปถ่าย"],
+["Take a picture","拍照","拍照","사진 찍기","ถ่ายรูป"],
+["Choose from my phone","从手机中选择","從手機中選擇","휴대폰에서 선택","เลือกจากโทรศัพท์"],
+["Crop photo","裁剪照片","裁切照片","사진 자르기","ครอบตัดรูป"],
+["Delete photo","删除照片","刪除照片","사진 삭제","ลบรูปถ่าย"],
+["Delete this photo? You can’t get it back in the app. The product stays, and shows its icon instead.","删除这张照片？删除后无法在应用中恢复。产品会保留，并改为显示图标。","刪除這張照片？刪除後無法在應用程式中復原。產品會保留，並改為顯示圖示。","이 사진을 삭제할까요? 앱에서 되돌릴 수 없습니다. 제품은 그대로 남고 아이콘으로 표시됩니다.","ลบรูปนี้ไหม เมื่อลบแล้วจะกู้คืนในแอปไม่ได้ สินค้าจะยังอยู่และแสดงไอคอนแทน"],
+["Keep photo","保留照片","保留照片","사진 유지","เก็บรูปไว้"],
+["Choose a photo","选择照片","選擇照片","사진 선택","เลือกรูปถ่าย"],
+["Close without saving","不保存并关闭","不儲存並關閉","저장하지 않고 닫기","ปิดโดยไม่บันทึก"],
+["Drag a corner to crop, or drag the middle to move the frame.","拖动边角进行裁剪，拖动中间可移动裁剪框。","拖曳邊角進行裁切，拖曳中間可移動裁切框。","모서리를 끌어 자르거나 가운데를 끌어 틀을 옮기세요.","ลากมุมเพื่อครอบตัด หรือลากตรงกลางเพื่อย้ายกรอบ"],
+["Crop frame. Arrow keys move it.","裁剪框，可用方向键移动。","裁切框，可用方向鍵移動。","자르기 틀. 방향키로 옮길 수 있습니다.","กรอบครอบตัด ใช้ปุ่มลูกศรเพื่อเลื่อน"],
+["Top left corner","左上角","左上角","왼쪽 위 모서리","มุมซ้ายบน"],
+["Top right corner","右上角","右上角","오른쪽 위 모서리","มุมขวาบน"],
+["Bottom left corner","左下角","左下角","왼쪽 아래 모서리","มุมซ้ายล่าง"],
+["Bottom right corner","右下角","右下角","오른쪽 아래 모서리","มุมขวาล่าง"],
+["Square","正方形","正方形","정사각형","สี่เหลี่ยมจัตุรัส"],
+["Rotate","旋转","旋轉","회전","หมุน"],
+["Whole photo","整张照片","整張照片","전체 사진","ทั้งรูป"],
+["Use photo","使用照片","使用照片","사진 사용","ใช้รูปนี้"],
+["Rose","玫瑰","玫瑰","로즈","กุหลาบ"],
+["Sage","鼠尾草绿","鼠尾草綠","세이지","เขียวเสจ"],
+["Mist|theme","雾蓝","霧藍","안개 블루","ฟ้าหมอก"],
+["Mauve","藕紫","藕紫","모브","ม่วงหม่น"],
+["Sand","沙色","沙色","샌드","ทราย"],
+["Match phone","跟随手机","跟隨手機","휴대폰 설정","ตามโทรศัพท์"],
+["Light","浅色","淺色","라이트","สว่าง"],
+["Dark","深色","深色","다크","มืด"],
+["Smallest","最小","最小","아주 작게","เล็กสุด"],
+["Small","小","小","작게","เล็ก"],
+["Normal","标准","標準","보통","ปกติ"],
+["Large","大","大","크게","ใหญ่"],
+["Largest","最大","最大","아주 크게","ใหญ่สุด"],
+["Classic","经典","經典","클래식","คลาสสิก"],
+["Simple","简洁","簡潔","심플","เรียบง่าย"],
+["Rounded","圆润","圓潤","둥근 글꼴","โค้งมน"],
+["Storybook","故事书","故事書","동화책","หนังสือนิทาน"],
+["Handwritten","手写","手寫","손글씨","ลายมือ"],
+["Rose Lip Tint, RM 29.90","玫瑰染唇液，RM 29.90","玫瑰唇露，RM 29.90","로즈 립 틴트, RM 29.90","ลิปทินต์สีกุหลาบ RM 29.90"],
+["Unnamed product","未命名产品","未命名產品","이름 없는 제품","สินค้าไม่มีชื่อ"],
+["{0} days","{0} 天","{0} 天","{0}일","{0} วัน"],
+["{0} months","{0} 个月","{0} 個月","{0}개월","{0} เดือน"],
+["{0} years","{0} 年","{0} 年","{0}년","{0} ปี"],
+["{0} products","{0} 件产品","{0} 件產品","제품 {0}개","สินค้า {0} ชิ้น"],
+["{0} stars","{0} 星","{0} 星","별점 {0}점","{0} ดาว"],
+["{0} details","{0} 项信息","{0} 項資訊","정보 {0}개","ข้อมูล {0} รายการ"],
+["{0} purchases","{0} 次购买","{0} 次購買","구매 {0}건","การซื้อ {0} ครั้ง"],
+["{0} prices","{0} 个价格","{0} 個價格","가격 {0}개","{0} ราคา"],
+["Expiry untraceable","过期日期不明","到期日不明","유통기한 확인 불가","ไม่ทราบวันหมดอายุ"],
+["Expired {0} ago","已过期 {0}","已過期 {0}","{0} 전 만료됨","หมดอายุแล้ว {0}"],
+["Expires today","今天过期","今天到期","오늘 만료","หมดอายุวันนี้"],
+["Check the expiry year","请检查过期年份","請檢查到期年份","유통기한 연도 확인 필요","ตรวจสอบปีที่หมดอายุ"],
+["{0} left","剩余 {0}","剩餘 {0}","{0} 남음","เหลือ {0}"],
+["Free","免费","免費","무료","ฟรี"],
+["product name","产品名称","產品名稱","제품명","ชื่อสินค้า"],
+["brand","品牌","品牌","브랜드","แบรนด์"],
+["category","类别","類別","카테고리","หมวดหมู่"],
+["sub-category","子类别","子類別","하위 카테고리","หมวดหมู่ย่อย"],
+["shade","色号","色號","색상","เฉดสี"],
+["net weight","净含量","淨含量","용량","ปริมาณสุทธิ"],
+["price","价格","價格","가격","ราคา"],
+["purchase date","购买日期","購買日期","구매일","วันที่ซื้อ"],
+["purchase place","购买地点","購買地點","구매처","สถานที่ซื้อ"],
+["expiry date","过期日期","到期日","유통기한","วันหมดอายุ"],
+["Draft","草稿","草稿","임시 저장됨","ฉบับร่าง"],
+["Draft, {0} missing","草稿，缺 {0}","草稿，缺 {0}","임시 저장됨, {0} 누락","ฉบับร่าง ขาด{0}"],
+["Add a photo of {0}","为 {0} 添加照片","為 {0} 新增照片","{0} 사진 추가","เพิ่มรูปถ่ายของ {0}"],
+["Travel size","旅行装","旅行組","여행용","ขนาดพกพา"],
+["All","全部","全部","전체","ทั้งหมด"],
+["Not recorded","未记录","未記錄","기록 없음","ไม่ได้บันทึก"],
+["Untraceable","无法追溯","無法追溯","확인 불가","ไม่ทราบ"],
+["Under RM 20","RM 20 以下","RM 20 以下","RM 20 미만","ต่ำกว่า RM 20"],
+["RM 20 to 49.99","RM 20 至 49.99","RM 20 至 49.99","RM 20~49.99","RM 20 ถึง 49.99"],
+["RM 50 to 99.99","RM 50 至 99.99","RM 50 至 99.99","RM 50~99.99","RM 50 ถึง 99.99"],
+["RM 100 or more","RM 100 及以上","RM 100 以上","RM 100 이상","RM 100 ขึ้นไป"],
+["Expired","已过期","已過期","만료됨","หมดอายุแล้ว"],
+["Expiring soon","即将过期","即將過期","곧 만료","ใกล้หมดอายุ"],
+["Later, within 12 months","稍后，12 个月内","稍後，12 個月內","이후 12개월 이내","หลังจากนั้น ภายใน 12 เดือน"],
+["More than 12 months","超过 12 个月","超過 12 個月","12개월 이후","มากกว่า 12 เดือน"],
+["Price","价格","價格","가격","ราคา"],
+["Purchase year","购买年份","購買年份","구매 연도","ปีที่ซื้อ"],
+["Free gift","赠品","贈品","사은품","ของแถม"],
+["Status","状态","狀態","상태","สถานะ"],
+["Thrown away","已丢弃","已丟棄","버림","ทิ้งแล้ว"],
+["In use","使用中","使用中","사용 중","กำลังใช้"],
+["Rating","评分","評分","별점","คะแนน"],
+["Not rated","未评分","未評分","평가 안 함","ยังไม่ให้คะแนน"],
+["Full size","正装","正裝","정품 용량","ขนาดปกติ"],
+["Drafts","草稿","草稿","임시 저장","ฉบับร่าง"],
+["{0} shown","显示 {0}","顯示 {0}","{0} 표시","แสดง{0}"],
+["Remove filter {0}","移除筛选 {0}","移除篩選 {0}","필터 {0} 제거","ลบตัวกรอง {0}"],
+["No matches","没有匹配结果","沒有符合的結果","일치하는 제품 없음","ไม่พบรายการที่ตรงกัน"],
+["Try another word, or remove a filter.","试试其他词，或移除一个筛选条件。","試試其他詞，或移除一個篩選條件。","다른 단어로 검색하거나 필터를 제거해 보세요.","ลองใช้คำอื่น หรือลบตัวกรองออก"],
+["Your shelf is empty","你的架子是空的","你的架子是空的","선반이 비어 있습니다","ชั้นวางของคุณว่างเปล่า"],
+["Tap + to add a product.","点 + 添加产品。","點 + 新增產品。","+를 눌러 제품을 추가하세요.","แตะ + เพื่อเพิ่มสินค้า"],
+["Expiring first","最先过期","最先到期","만료 임박순","หมดอายุก่อน"],
+["Newest first","最新购买","最新購買","최신순","ใหม่สุดก่อน"],
+["Name","名称","名稱","이름","ชื่อ"],
+["Highest price","价格最高","價格最高","높은 가격순","ราคาสูงสุด"],
+["Highest rating","评分最高","評分最高","높은 별점순","คะแนนสูงสุด"],
+["Sort by","排序方式","排序方式","정렬 기준","เรียงตาม"],
+["Show less","收起","收合","접기","แสดงน้อยลง"],
+["Show all {0}","显示全部 {0} 项","顯示全部 {0} 項","전체 {0}개 보기","แสดงทั้งหมด {0} รายการ"],
+["Show {0}","显示 {0}","顯示 {0}","{0} 보기","แสดง{0}"],
+["{0} makeup and {1} skincare products in use","使用中：彩妆 {0} 件，护肤 {1} 件","使用中：彩妝 {0} 件，保養 {1} 件","사용 중: 메이크업 {0}개, 스킨케어 {1}개","กำลังใช้: เมคอัพ {0} ชิ้น สกินแคร์ {1} ชิ้น"],
+["Nothing here yet. Tap + to add your first product.","这里还没有内容。点 + 添加第一件产品。","這裡還沒有內容。點 + 新增第一件產品。","아직 아무것도 없습니다. +를 눌러 첫 제품을 추가하세요.","ยังไม่มีอะไรที่นี่ แตะ + เพื่อเพิ่มสินค้าชิ้นแรก"],
+["expired","已过期","已過期","만료됨","หมดอายุแล้ว"],
+["expiring soon","即将过期","即將過期","곧 만료","ใกล้หมดอายุ"],
+["not yet expired","未过期","未過期","사용 가능","ยังไม่หมดอายุ"],
+["untraceable","无法追溯","無法追溯","확인 불가","ไม่ทราบวันที่"],
+["Expiry date and purchase date untraceable","过期日期和购买日期不明","到期日和購買日期不明","유통기한과 구매일 확인 불가","ไม่ทราบวันหมดอายุและวันที่ซื้อ"],
+["Expiry date untraceable","过期日期不明","到期日不明","유통기한 확인 불가","ไม่ทราบวันหมดอายุ"],
+["Purchase date untraceable","购买日期不明","購買日期不明","구매일 확인 불가","ไม่ทราบวันที่ซื้อ"],
+["All clear","一切正常","一切正常","문제없음","เรียบร้อยดี"],
+["Nothing has expired.","没有过期的产品。","沒有過期的產品。","만료된 제품이 없습니다.","ไม่มีสินค้าหมดอายุ"],
+["Nothing expires in the next {0}.","未来 {0} 内没有产品过期。","未來 {0} 內沒有產品到期。","앞으로 {0} 안에 만료되는 제품이 없습니다.","ไม่มีสินค้าหมดอายุใน {0} ข้างหน้า"],
+["No other products with a date.","没有其他带日期的产品。","沒有其他有日期的產品。","날짜가 있는 다른 제품이 없습니다.","ไม่มีสินค้าอื่นที่มีวันที่"],
+["Every product has its dates.","每件产品都有日期。","每件產品都有日期。","모든 제품에 날짜가 있습니다.","สินค้าทุกชิ้นมีวันที่ครบแล้ว"],
+["Type","类型","類型","종류","ประเภท"],
+["Year","年份","年份","연도","ปี"],
+["Shop","商店","商店","상점","ร้านค้า"],
+["By type","按类型","依類型","종류별","ตามประเภท"],
+["By brand","按品牌","依品牌","브랜드별","ตามแบรนด์"],
+["By year bought","按购买年份","依購買年份","구매 연도별","ตามปีที่ซื้อ"],
+["By shop","按商店","依商店","상점별","ตามร้านค้า"],
+["By category","按类别","依類別","카테고리별","ตามหมวดหมู่"],
+["By price","按价格","依價格","가격별","ตามราคา"],
+["{0} others","其他 {0} 项","其他 {0} 項","기타 {0}개","อื่นๆ {0} รายการ"],
+["{0} bought","购买 {0} 次","購買 {0} 次","{0}회 구매","ซื้อ {0} ครั้ง"],
+["{0} no price","{0} 次无价格","{0} 次無價格","{0}건 가격 없음","ไม่มีราคา {0} ครั้ง"],
+["No price","无价格","無價格","가격 없음","ไม่มีราคา"],
+["Spending pie chart: {0}. The amounts are listed next to it.","支出饼图：{0}。金额列在旁边。","支出圓餅圖：{0}。金額列在旁邊。","지출 원형 차트: {0}. 금액은 옆에 표시됩니다.","แผนภูมิวงกลมค่าใช้จ่าย: {0} ดูจำนวนเงินได้ด้านข้าง"],
+["Tap a slice to see its amount","点一块扇形查看金额","點一塊扇形查看金額","조각을 누르면 금액이 표시됩니다","แตะแต่ละส่วนเพื่อดูจำนวนเงิน"],
+["Everything","全部","全部","전체","ทั้งหมด"],
+["on {0}","共 {0}","共 {0}","{0} 합계","จาก{0}"],
+["{0} with a price","{0} 次有价格","{0} 次有價格","가격 있음 {0}건","มีราคา {0} ครั้ง"],
+["{0} each on average","平均每次 {0}","平均每次 {0}","평균 {0}","เฉลี่ยครั้งละ {0}"],
+["{0} without a price","{0} 次没有价格","{0} 次沒有價格","가격 없음 {0}건","ไม่มีราคา {0} ครั้ง"],
+["{0} free","{0} 次免费","{0} 次免費","무료 {0}건","ฟรี {0} ครั้ง"],
+["Without a price","没有价格","沒有價格","가격 없는 구매","ไม่มีราคา"],
+["This purchase is counted above, but adds no money to the total. Open a product and tap Edit to add its price.","这次购买已计入上方次数，但不增加总金额。打开产品并点“编辑”即可添加价格。","這次購買已計入上方次數，但不增加總金額。開啟產品並點「編輯」即可新增價格。","이 구매는 위 건수에 포함되지만 총액에는 더해지지 않습니다. 제품을 열고 ‘편집’을 눌러 가격을 추가하세요.","การซื้อนี้นับรวมในจำนวนครั้งด้านบน แต่ไม่เพิ่มยอดเงินรวม เปิดสินค้าแล้วแตะ “แก้ไข” เพื่อเพิ่มราคา"],
+["These purchases are counted above, but add no money to the total. Open a product and tap Edit to add its price.","这些购买已计入上方次数，但不增加总金额。打开产品并点“编辑”即可添加价格。","這些購買已計入上方次數，但不增加總金額。開啟產品並點「編輯」即可新增價格。","이 구매들은 위 건수에 포함되지만 총액에는 더해지지 않습니다. 제품을 열고 ‘편집’을 눌러 가격을 추가하세요.","การซื้อเหล่านี้นับรวมในจำนวนครั้งด้านบน แต่ไม่เพิ่มยอดเงินรวม เปิดสินค้าแล้วแตะ “แก้ไข” เพื่อเพิ่มราคา"],
+["Most expensive","最贵","最貴","가장 비싼 제품","แพงที่สุด"],
+["can travel","可带去旅行","可帶去旅行","여행용","พกเดินทางได้"],
+["finished","已用完","已用完","다 씀","ใช้หมดแล้ว"],
+["thrown away","已丢弃","已丟棄","버림","ทิ้งแล้ว"],
+["Mini, sample and travel sizes you can bring on a trip","旅行时可携带的迷你装、小样和旅行装","旅行時可攜帶的迷你、試用包和旅行組","여행에 가져갈 수 있는 미니, 샘플, 여행용 제품","ขนาดมินิ ตัวอย่าง และพกพาที่นำไปเที่ยวได้"],
+["Products you finished","你用完的产品","你用完的產品","다 쓴 제품","สินค้าที่คุณใช้หมดแล้ว"],
+["Products you threw away","你丢弃的产品","你丟棄的產品","버린 제품","สินค้าที่คุณทิ้งแล้ว"],
+["No travel sizes yet","还没有旅行装","還沒有旅行組","아직 여행용 제품이 없습니다","ยังไม่มีขนาดพกพา"],
+["Open a product and tap Mark as travel size.","打开产品，点“标为旅行装”。","開啟產品，點「標為旅行組」。","제품을 열고 ‘여행용으로 표시’를 누르세요.","เปิดสินค้าแล้วแตะ “ตั้งเป็นขนาดพกพา”"],
+["Nothing finished yet","还没有用完的产品","還沒有用完的產品","아직 다 쓴 제품이 없습니다","ยังไม่มีสินค้าที่ใช้หมด"],
+["Open a product and tap Finished when you finish it.","用完后，打开产品并点“已用完”。","用完後，開啟產品並點「已用完」。","다 쓰면 제품을 열고 ‘다 씀’을 누르세요.","เมื่อใช้หมด เปิดสินค้าแล้วแตะ “ใช้หมดแล้ว”"],
+["Nothing thrown away","没有丢弃的产品","沒有丟棄的產品","버린 제품이 없습니다","ไม่มีสินค้าที่ทิ้ง"],
+["Open a product and tap Threw away when you bin it.","丢弃后，打开产品并点“已丢弃”。","丟棄後，開啟產品並點「已丟棄」。","버리면 제품을 열고 ‘버림’을 누르세요.","เมื่อทิ้ง เปิดสินค้าแล้วแตะ “ทิ้งแล้ว”"],
+["Expired, don’t bring","已过期，不要携带","已過期，不要攜帶","만료됨, 가져가지 마세요","หมดอายุแล้ว อย่านำไป"],
+["Total spent","总花费","總花費","총 지출","ใช้จ่ายรวม"],
+["Last bought","最近购买","最近購買","최근 구매일","ซื้อล่าสุด"],
+["Next expiry date","最近的过期日期","最近的到期日","가장 빠른 유통기한","วันหมดอายุที่ใกล้สุด"],
+["No","否","否","아니요","ไม่"],
+["Yes","是","是","예","ใช่"],
+["In stock","库存","庫存","재고","คงเหลือ"],
+["Opened","开封日期","開封日期","개봉일","วันที่เปิดใช้"],
+["Use within","开封后可用","開封後可用","개봉 후 사용 기간","ใช้ภายใน"],
+["{0}, by {1}","{0}，至 {1}","{0}，至 {1}","{0}, {1}까지","{0} ถึง {1}"],
+["Still to add: {0}.","还需填写：{0}。","還需填寫：{0}。","추가할 정보: {0}.","ยังต้องเพิ่ม: {0}"],
+["Add the details","补充信息","補充資訊","정보 추가","เพิ่มข้อมูล"],
+["That’s all I know","我只知道这些","我只知道這些","아는 정보는 이게 전부","ทราบเท่านี้"],
+["Finished one","用完一件","用完一件","1개 다 씀","ใช้หมดหนึ่งชิ้น"],
+["Threw all away","全部丢弃","全部丟棄","모두 버림","ทิ้งทั้งหมด"],
+["Threw away","已丢弃","已丟棄","버림","ทิ้งแล้ว"],
+["Mark as full size","标为正装","標為正裝","정품 용량으로 표시","ตั้งเป็นขนาดปกติ"],
+["Mark as travel size","标为旅行装","標為旅行組","여행용으로 표시","ตั้งเป็นขนาดพกพา"],
+["Opened date","开封日期","開封日期","개봉일","วันที่เปิดใช้"],
+["Back to shelf","放回架子","放回架子","선반으로 되돌리기","นำกลับขึ้นชั้น"],
+["Edit","编辑","編輯","편집","แก้ไข"],
+["Delete","删除","刪除","삭제","ลบ"],
+["Purchases","购买记录","購買記錄","구매 내역","ประวัติการซื้อ"],
+["Bought once","买过 1 次","買過 1 次","1회 구매","ซื้อ 1 ครั้ง"],
+["Bought {0} times","买过 {0} 次","買過 {0} 次","{0}회 구매","ซื้อ {0} ครั้ง"],
+["Date untraceable","日期不明","日期不明","날짜 확인 불가","ไม่ทราบวันที่"],
+["{0} pieces","{0} 件","{0} 件","{0}개","{0} ชิ้น"],
+["expires {0}","{0} 过期","{0} 到期","{0} 만료","หมดอายุ {0}"],
+["expiry untraceable","过期日期不明","到期日不明","유통기한 확인 불가","ไม่ทราบวันหมดอายุ"],
+["Record another purchase","记录再次购买","記錄再次購買","추가 구매 기록","บันทึกการซื้อเพิ่ม"],
+["Cleanse","清洁","清潔","클렌징","ทำความสะอาด"],
+["Tone and treat","调理与护理","調理與護理","토너와 트리트먼트","ปรับสภาพและบำรุง"],
+["Moisturise","保湿","保濕","보습","เพิ่มความชุ่มชื้น"],
+["Sun protection","防晒","防曬","자외선 차단","กันแดด"],
+["Masks and patches","面膜与贴片","面膜與貼片","마스크와 패치","มาสก์และแผ่นแปะ"],
+["Base makeup","底妆","底妝","베이스 메이크업","รองพื้นและงานผิว"],
+["Powder and setting","定妆","定妝","파우더와 세팅","แป้งและเซ็ตเมคอัพ"],
+["Cheeks and contour","腮红与修容","腮紅與修容","치크와 컨투어","แก้มและคอนทัวร์"],
+["Eyes and brows","眼妆与眉妆","眼妝與眉彩","아이와 브로우","ตาและคิ้ว"],
+["Lips","唇部","唇部","립","ริมฝีปาก"],
+["Body, hair and hands","身体、头发与手部","身體、頭髮與手部","바디, 헤어, 핸드","ผิวกาย ผม และมือ"],
+["Other|option","其他","其他","직접 입력","อื่นๆ"],
+["↓ {0} cheaper","↓ 便宜 {0}","↓ 便宜 {0}","↓ {0} 저렴해짐","↓ ถูกลง {0}"],
+["↑ {0} more expensive","↑ 贵 {0}","↑ 貴 {0}","↑ {0} 비싸짐","↑ แพงขึ้น {0}"],
+["Same price","价格不变","價格不變","같은 가격","ราคาเท่าเดิม"],
+["↓ {0} cheaper than last time","↓ 比上次便宜 {0}","↓ 比上次便宜 {0}","↓ 지난번보다 {0} 저렴","↓ ถูกกว่าครั้งก่อน {0}"],
+["↑ {0} more expensive than last time","↑ 比上次贵 {0}","↑ 比上次貴 {0}","↑ 지난번보다 {0} 비쌈","↑ แพงกว่าครั้งก่อน {0}"],
+["Same price as last time","与上次价格相同","與上次價格相同","지난번과 같은 가격","ราคาเท่าครั้งก่อน"],
+["No price yet","还没有价格","還沒有價格","아직 가격 없음","ยังไม่มีราคา"],
+["First price, {0}","首次价格，{0}","首次價格，{0}","첫 가격, {0}","ราคาแรก {0}"],
+["Lowest {0}, {1}","最低 {0}，{1}","最低 {0}，{1}","최저 {0}, {1}","ต่ำสุด {0}, {1}"],
+["Record new price","记录新价格","記錄新價格","새 가격 기록","บันทึกราคาใหม่"],
+["Add a price","添加价格","新增價格","가격 추가","เพิ่มราคา"],
+["Opening your wishlist…","正在打开你的心愿单…","正在開啟你的願望清單…","위시리스트를 여는 중…","กำลังเปิดรายการที่อยากได้…"],
+["{0} at the latest prices","按最新价格共 {0}","依最新價格共 {0}","최신 가격 기준 {0}","รวม {0} ตามราคาล่าสุด"],
+["{0} cheaper than last time","{0} 件比上次便宜","{0} 件比上次便宜","{0}개가 지난번보다 저렴","ถูกกว่าครั้งก่อน {0} ชิ้น"],
+["Things you want but haven’t bought","想买但还没买的东西","想買但還沒買的東西","사고 싶지만 아직 사지 않은 것","สิ่งที่อยากได้แต่ยังไม่ได้ซื้อ"],
+["Nothing on your wishlist","心愿单是空的","願望清單是空的","위시리스트가 비어 있습니다","ยังไม่มีรายการที่อยากได้"],
+["Tap + to add something you want.","点 + 添加想要的东西。","點 + 新增想要的東西。","+를 눌러 원하는 것을 추가하세요.","แตะ + เพื่อเพิ่มสิ่งที่อยากได้"],
+["on {0}|date","{0}","{0}","{0}","เมื่อ {0}"],
+["Tap a point to see its price.","点一个点查看价格。","點一個點查看價格。","점을 누르면 가격이 표시됩니다.","แตะจุดเพื่อดูราคา"],
+["Price over time, from {0} to {1}, lowest {2}.","价格走势，从 {0} 到 {1}，最低 {2}。","價格走勢，從 {0} 到 {1}，最低 {2}。","가격 변화: {0}에서 {1}, 최저 {2}.","ราคาตามเวลา จาก {0} ถึง {1} ต่ำสุด {2}"],
+["Lowest price","最低价格","最低價格","최저 가격","ราคาต่ำสุด"],
+["Highest price|row","最高价格","最高價格","최고 가격","ราคาสูงสุด"],
+["I bought it","我买了","我買了","구매했어요","ซื้อแล้ว"],
+["Price history","价格记录","價格記錄","가격 기록","ประวัติราคา"],
+["No date","没有日期","沒有日期","날짜 없음","ไม่มีวันที่"],
+["First price","首次价格","首次價格","첫 가격","ราคาแรก"],
+["Record the price each time you notice it change.","每次发现价格变化时记录下来。","每次發現價格變化時記錄下來。","가격이 바뀔 때마다 기록하세요.","บันทึกราคาทุกครั้งที่เห็นว่าราคาเปลี่ยน"],
+["Remove {0}","移除 {0}","移除 {0}","{0} 제거","ลบ {0}"],
+["+ Sub-category","+ 子类别","+ 子類別","+ 하위 카테고리","+ หมวดหมู่ย่อย"],
+["Following your phone, which is set to dark now.","跟随手机，手机目前为深色。","跟隨手機，手機目前為深色。","휴대폰 설정을 따릅니다. 지금은 다크 모드입니다.","ตามโทรศัพท์ ซึ่งตอนนี้เป็นโหมดมืด"],
+["Following your phone, which is set to light now.","跟随手机，手机目前为浅色。","跟隨手機，手機目前為淺色。","휴대폰 설정을 따릅니다. 지금은 라이트 모드입니다.","ตามโทรศัพท์ ซึ่งตอนนี้เป็นโหมดสว่าง"],
+["Always light, whatever your phone is set to.","始终为浅色，不受手机设置影响。","始終為淺色，不受手機設定影響。","휴대폰 설정과 관계없이 항상 라이트 모드입니다.","สว่างเสมอ ไม่ว่าโทรศัพท์จะตั้งค่าไว้อย่างไร"],
+["Always dark, whatever your phone is set to.","始终为深色，不受手机设置影响。","始終為深色，不受手機設定影響。","휴대폰 설정과 관계없이 항상 다크 모드입니다.","มืดเสมอ ไม่ว่าโทรศัพท์จะตั้งค่าไว้อย่างไร"],
+["App icon","应用图标","應用程式圖示","앱 아이콘","ไอคอนแอป"],
+["Start page","起始页面","起始頁面","시작 화면","หน้าเริ่มต้น"],
+["Categories","类别","類別","카테고리","หมวดหมู่"],
+["Purchase places","购买地点","購買地點","구매처","สถานที่ซื้อ"],
+["Packaging types","包装类型","包裝類型","용기 종류","ประเภทบรรจุภัณฑ์"],
+["Backup","备份","備份","백업","สำรองข้อมูล"],
+["Delete all data","删除所有数据","刪除所有資料","모든 데이터 삭제","ลบข้อมูลทั้งหมด"],
+["Not saved yet","尚未备份","尚未備份","아직 백업 안 함","ยังไม่ได้สำรอง"],
+["Today","今天","今天","오늘","วันนี้"],
+["Yesterday","昨天","昨天","어제","เมื่อวาน"],
+["{0} days ago","{0} 天前","{0} 天前","{0}일 전","{0} วันก่อน"],
+["Undo","撤销","復原","실행 취소","เลิกทำ"],
+["Storage is full. Delete some products first.","存储空间已满，请先删除一些产品。","儲存空間已滿，請先刪除一些產品。","저장 공간이 가득 찼습니다. 먼저 제품을 일부 삭제하세요.","พื้นที่จัดเก็บเต็ม กรุณาลบสินค้าบางรายการก่อน"],
+["You don’t have permission to change this list.","你没有权限更改此清单。","你沒有權限變更此清單。","이 목록을 변경할 권한이 없습니다.","คุณไม่มีสิทธิ์แก้ไขรายการนี้"],
+["Not saved. Check your connection and try again.","未保存。请检查网络后重试。","未儲存。請檢查網路後再試一次。","저장되지 않았습니다. 연결을 확인하고 다시 시도하세요.","ยังไม่ได้บันทึก ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"],
+["Still saving. Your connection is slow, so keep this page open.","仍在保存。网络较慢，请不要关闭此页面。","仍在儲存。網路較慢，請不要關閉此頁面。","아직 저장 중입니다. 연결이 느리니 이 페이지를 닫지 마세요.","ยังบันทึกอยู่ การเชื่อมต่อช้า กรุณาเปิดหน้านี้ไว้"],
+["Marked as complete","已标为完成","已標為完成","완료로 표시했습니다","ทำเครื่องหมายว่าครบแล้ว"],
+["Marked as full size","已标为正装","已標為正裝","정품 용량으로 표시했습니다","ตั้งเป็นขนาดปกติแล้ว"],
+["Added to Can travel in Manage","已加入“管理”中的可带去旅行","已加入「管理」中的可帶去旅行","관리의 여행용에 추가했습니다","เพิ่มใน “พกเดินทางได้” ในหน้าจัดการแล้ว"],
+["Moved to Manage","已移到“管理”","已移到「管理」","관리로 옮겼습니다","ย้ายไปหน้าจัดการแล้ว"],
+["Back on your shelf","已放回架子","已放回架子","선반으로 되돌렸습니다","กลับขึ้นชั้นแล้ว"],
+["Deleted","已删除","已刪除","삭제했습니다","ลบแล้ว"],
+["The opened date is in the future.","开封日期不能晚于今天。","開封日期不能晚於今天。","개봉일이 미래 날짜입니다.","วันที่เปิดใช้เป็นวันในอนาคต"],
+["Opened date saved","已保存开封日期","已儲存開封日期","개봉일을 저장했습니다","บันทึกวันที่เปิดใช้แล้ว"],
+["Opened date removed","已移除开封日期","已移除開封日期","개봉일을 삭제했습니다","ลบวันที่เปิดใช้แล้ว"],
+["One finished, {0} left","用完一件，剩余 {0}","用完一件，剩餘 {0}","1개 다 씀, {0}개 남음","ใช้หมดหนึ่งชิ้น เหลือ {0}"],
+["Choose one","请选择","請選擇","선택하세요","เลือก"],
+["Edit purchase","编辑购买","編輯購買","구매 편집","แก้ไขการซื้อ"],
+["This product was deleted.","此产品已被删除。","此產品已被刪除。","삭제된 제품입니다.","สินค้านี้ถูกลบไปแล้ว"],
+["Enter the price as a number, such as 29.90.","请用数字输入价格，例如 29.90。","請用數字輸入價格，例如 29.90。","가격을 29.90처럼 숫자로 입력하세요.","ใส่ราคาเป็นตัวเลข เช่น 29.90"],
+["Enter the quantity as a whole number.","请输入整数数量。","請輸入整數數量。","수량을 정수로 입력하세요.","ใส่จำนวนเป็นเลขจำนวนเต็ม"],
+["“Still have” can’t be more than the quantity.","“还剩”不能超过数量。","「還剩」不能超過數量。","‘남은 수량’은 수량보다 많을 수 없습니다.","“ยังเหลืออยู่” ต้องไม่มากกว่าจำนวน"],
+["Purchase recorded","已记录购买","已記錄購買","구매를 기록했습니다","บันทึกการซื้อแล้ว"],
+["Changes saved","已保存更改","已儲存變更","변경 사항을 저장했습니다","บันทึกการเปลี่ยนแปลงแล้ว"],
+["Purchase deleted","已删除购买","已刪除購買","구매를 삭제했습니다","ลบการซื้อแล้ว"],
+["Comment saved","已保存评论","已儲存評論","코멘트를 저장했습니다","บันทึกความคิดเห็นแล้ว"],
+["Photos can’t be changed here right now.","目前无法在此更改照片。","目前無法在此變更照片。","지금은 여기에서 사진을 변경할 수 없습니다.","ตอนนี้ยังเปลี่ยนรูปที่นี่ไม่ได้"],
+["Add a photo","添加照片","新增照片","사진 추가","เพิ่มรูปถ่าย"],
+["Choose another from my phone","从手机中另选一张","從手機中另選一張","휴대폰에서 다른 사진 선택","เลือกรูปอื่นจากโทรศัพท์"],
+["Take a new picture","重新拍照","重新拍照","새로 사진 찍기","ถ่ายรูปใหม่"],
+["Photo saved","已保存照片","已儲存照片","사진을 저장했습니다","บันทึกรูปถ่ายแล้ว"],
+["Photo deleted","已删除照片","已刪除照片","사진을 삭제했습니다","ลบรูปถ่ายแล้ว"],
+["Crop or use as it is","裁剪或直接使用","裁切或直接使用","자르거나 그대로 사용","ครอบตัดหรือใช้ตามเดิม"],
+["Save crop","保存裁剪","儲存裁切","자르기 저장","บันทึกการครอบตัด"],
+["Saving…","正在保存…","正在儲存…","저장 중…","กำลังบันทึก…"],
+["That photo could not be opened. Try another one, saved as JPEG or PNG.","无法打开这张照片。请换一张 JPEG 或 PNG 照片。","無法開啟這張照片。請換一張 JPEG 或 PNG 照片。","사진을 열 수 없습니다. JPEG 또는 PNG 형식의 다른 사진을 사용해 보세요.","เปิดรูปนี้ไม่ได้ ลองใช้รูปอื่นที่เป็น JPEG หรือ PNG"],
+["This photo could not be opened for cropping. Check your connection, or choose the photo again and crop it then.","无法打开这张照片进行裁剪。请检查网络，或重新选择照片后再裁剪。","無法開啟這張照片進行裁切。請檢查網路，或重新選擇照片後再裁切。","사진을 자르기용으로 열 수 없습니다. 연결을 확인하거나 사진을 다시 선택한 뒤 잘라 주세요.","เปิดรูปนี้เพื่อครอบตัดไม่ได้ ตรวจสอบการเชื่อมต่อ หรือเลือกรูปใหม่แล้วครอบตัดอีกครั้ง"],
+["You already have {0} in use of this type: {1}.","这个类型你已有 {0} 件在用：{1}。","這個類型你已有 {0} 件在用：{1}。","이 종류로 사용 중인 제품이 이미 {0}개 있습니다: {1}.","คุณมีสินค้าประเภทนี้ที่กำลังใช้อยู่ {0} ชิ้น: {1}"],
+["You already have {0} in use of this type: {1} and more.","这个类型你已有 {0} 件在用：{1} 等。","這個類型你已有 {0} 件在用：{1} 等。","이 종류로 사용 중인 제품이 이미 {0}개 있습니다: {1} 등.","คุณมีสินค้าประเภทนี้ที่กำลังใช้อยู่ {0} ชิ้น: {1} และอื่นๆ"],
+["left from first purchase","首次购买剩余","首次購買剩餘","첫 구매분 중 남은 수량","ที่เหลือจากการซื้อครั้งแรก"],
+["Finish this draft","完成此草稿","完成此草稿","임시 저장 완성하기","กรอกฉบับร่างให้ครบ"],
+["Edit product","编辑产品","編輯產品","제품 편집","แก้ไขสินค้า"],
+["Enter a product name, or tap Save draft to finish later.","请输入产品名称，或点“存为草稿”以后再填。","請輸入產品名稱，或點「存為草稿」之後再填。","제품명을 입력하거나 ‘임시 저장’을 눌러 나중에 완성하세요.","ใส่ชื่อสินค้า หรือแตะ “บันทึกร่าง” เพื่อกรอกต่อทีหลัง"],
+["Enter a product name.","请输入产品名称。","請輸入產品名稱。","제품명을 입력하세요.","ใส่ชื่อสินค้า"],
+["Add a photo, a brand or a name first, so you can recognise this draft.","请先添加照片、品牌或名称，方便以后认出这份草稿。","請先新增照片、品牌或名稱，方便之後認出這份草稿。","나중에 알아볼 수 있도록 사진, 브랜드 또는 이름을 먼저 추가하세요.","เพิ่มรูปถ่าย แบรนด์ หรือชื่อก่อน เพื่อให้จำฉบับร่างนี้ได้"],
+["Enter “use within” as a number of months, such as 12.","请用数字输入开封后可用月数，例如 12。","請用數字輸入開封後可用月數，例如 12。","개봉 후 사용 기간을 12처럼 개월 수로 입력하세요.","ใส่ “ใช้ภายใน” เป็นจำนวนเดือน เช่น 12"],
+["Draft saved in Products","草稿已保存在“产品”中","草稿已儲存在「產品」中","제품에 임시 저장했습니다","บันทึกฉบับร่างในหน้าสินค้าแล้ว"],
+["Saved as a draft, {0} missing","已存为草稿，缺 {0}","已存為草稿，缺 {0}","임시 저장했습니다, {0} 누락","บันทึกเป็นฉบับร่าง ขาด{0}"],
+["Product added","已添加产品","已新增產品","제품을 추가했습니다","เพิ่มสินค้าแล้ว"],
+["Choose a type","选择类型","選擇類型","종류 선택","เลือกประเภท"],
+["Edit wishlist product","编辑心愿单产品","編輯願望清單產品","위시리스트 제품 편집","แก้ไขรายการที่อยากได้"],
+["Save changes","保存更改","儲存變更","변경 사항 저장","บันทึกการเปลี่ยนแปลง"],
+["Enter a product name or add a photo.","请输入产品名称或添加照片。","請輸入產品名稱或新增照片。","제품명을 입력하거나 사진을 추가하세요.","ใส่ชื่อสินค้าหรือเพิ่มรูปถ่าย"],
+["Added to your wishlist","已加入心愿单","已加入願望清單","위시리스트에 추가했습니다","เพิ่มในรายการที่อยากได้แล้ว"],
+["Edit price","编辑价格","編輯價格","가격 편집","แก้ไขราคา"],
+["Last price {0} on {1}.","上次价格 {0}，{1}。","上次價格 {0}，{1}。","지난 가격 {0}, {1}.","ราคาล่าสุด {0} เมื่อ {1}"],
+["Choose the date you saw this price.","请选择看到这个价格的日期。","請選擇看到這個價格的日期。","이 가격을 확인한 날짜를 선택하세요.","เลือกวันที่เห็นราคานี้"],
+["The date is in the future.","日期不能晚于今天。","日期不能晚於今天。","미래 날짜입니다.","วันที่นี้เป็นวันในอนาคต"],
+["Price recorded","已记录价格","已記錄價格","가격을 기록했습니다","บันทึกราคาแล้ว"],
+["Price deleted","已删除价格","已刪除價格","가격을 삭제했습니다","ลบราคาแล้ว"],
+["Moved to Products as another purchase","已移到“产品”，记为再次购买","已移到「產品」，記為再次購買","제품에 추가 구매로 옮겼습니다","ย้ายไปหน้าสินค้าเป็นการซื้อเพิ่มแล้ว"],
+["Moved to Products","已移到“产品”","已移到「產品」","제품으로 옮겼습니다","ย้ายไปหน้าสินค้าแล้ว"],
+["Saved on this device only for now.","暂时只保存在此设备。","暫時只儲存在此裝置。","지금은 이 기기에만 저장되었습니다.","ตอนนี้บันทึกไว้ในอุปกรณ์นี้เท่านั้น"],
+["Settings reset","已重置设置","已重設設定","설정을 초기화했습니다","รีเซ็ตการตั้งค่าแล้ว"],
+["Automatic","自动","自動","자동","อัตโนมัติ"],
+["Icon changed","已更改图标","已變更圖示","아이콘을 변경했습니다","เปลี่ยนไอคอนแล้ว"],
+["Your categories are still loading. Try again in a moment.","类别仍在加载，请稍后再试。","類別仍在載入，請稍後再試。","카테고리를 불러오는 중입니다. 잠시 후 다시 시도하세요.","กำลังโหลดหมวดหมู่ ลองอีกครั้งในอีกสักครู่"],
+["Automatic, by product type","自动，按产品类型","自動，依產品類型","자동 (제품 종류별)","อัตโนมัติ ตามประเภทสินค้า"],
+["Add a sub-category to {0}","为“{0}”添加子类别","為「{0}」新增子類別","‘{0}’에 하위 카테고리 추가","เพิ่มหมวดหมู่ย่อยใน {0}"],
+["Add a makeup category","添加彩妆类别","新增彩妝類別","메이크업 카테고리 추가","เพิ่มหมวดหมู่เมคอัพ"],
+["Add a skincare category","添加护肤类别","新增保養類別","스킨케어 카테고리 추가","เพิ่มหมวดหมู่สกินแคร์"],
+["Name of the packaging","包装名称","包裝名稱","용기 이름","ชื่อบรรจุภัณฑ์"],
+["Name of the shop","商店名称","商店名稱","상점 이름","ชื่อร้านค้า"],
+["Sub-category name","子类别名称","子類別名稱","하위 카테고리 이름","ชื่อหมวดหมู่ย่อย"],
+["{0} removed","已移除 {0}","已移除 {0}","{0} 제거됨","ลบ {0} แล้ว"],
+["Enter a name.","请输入名称。","請輸入名稱。","이름을 입력하세요.","ใส่ชื่อ"],
+["{0} is already in this list.","{0} 已在此列表中。","{0} 已在此清單中。","이미 목록에 있습니다: {0}","{0} อยู่ในรายการนี้แล้ว"],
+["{0} added","已添加 {0}","已新增 {0}","{0} 추가됨","เพิ่ม {0} แล้ว"],
+["This is what you were filling in before the page closed.","这是页面关闭前你正在填写的内容。","這是頁面關閉前你正在填寫的內容。","페이지가 닫히기 전에 입력하던 내용입니다.","นี่คือข้อมูลที่คุณกรอกไว้ก่อนหน้าจะปิด"],
+["Please add the photo again.","请重新添加照片。","請重新新增照片。","사진은 다시 추가해 주세요.","กรุณาเพิ่มรูปถ่ายอีกครั้ง"],
+["Save it, or close it to throw it away.","请保存，或关闭以放弃。","請儲存，或關閉以放棄。","저장하거나, 닫아서 취소하세요.","บันทึก หรือปิดเพื่อยกเลิก"],
+["You are offline. You can look around, but nothing new can be saved until you are connected.","你已离线。可以浏览，但联网前无法保存新内容。","你已離線。可以瀏覽，但連線前無法儲存新內容。","오프라인입니다. 둘러볼 수는 있지만 연결될 때까지 저장할 수 없습니다.","คุณออฟไลน์อยู่ ดูข้อมูลได้ แต่จะบันทึกใหม่ไม่ได้จนกว่าจะเชื่อมต่อ"],
+["Can’t reach your saved products yet. Still trying.","暂时无法读取已保存的产品，仍在尝试。","暫時無法讀取已儲存的產品，仍在嘗試。","아직 저장된 제품을 불러오지 못했습니다. 계속 시도 중입니다.","ยังเข้าถึงสินค้าที่บันทึกไว้ไม่ได้ กำลังลองอยู่"],
+["Your products could not be opened.","无法打开你的产品。","無法開啟你的產品。","제품을 열 수 없습니다.","เปิดสินค้าของคุณไม่ได้"],
+["This phone did not let the app open its storage. Close other copies of the app, and do not use a private window.","手机不允许应用打开存储。请关闭其他打开的本应用，并且不要使用无痕窗口。","手機不允許應用程式開啟儲存空間。請關閉其他開啟的本應用程式，並且不要使用無痕視窗。","휴대폰이 앱의 저장 공간을 열지 못하게 했습니다. 열려 있는 다른 앱 창을 닫고, 비공개 창을 사용하지 마세요.","โทรศัพท์ไม่อนุญาตให้แอปเปิดพื้นที่จัดเก็บ ปิดแอปนี้ที่เปิดซ้ำอยู่ และอย่าใช้หน้าต่างส่วนตัว"],
+["Sign in to Claude and open this page again to see your products.","请登录 Claude 并重新打开此页面以查看产品。","請登入 Claude 並重新開啟此頁面以查看產品。","제품을 보려면 Claude에 로그인한 뒤 이 페이지를 다시 여세요.","เข้าสู่ระบบ Claude แล้วเปิดหน้านี้อีกครั้งเพื่อดูสินค้า"],
+["The connection to your wishlist was lost. Close this page and open it again.","与心愿单的连接已断开。请关闭此页面后重新打开。","與願望清單的連線已中斷。請關閉此頁面後重新開啟。","위시리스트 연결이 끊겼습니다. 페이지를 닫고 다시 여세요.","การเชื่อมต่อกับรายการที่อยากได้ขาดหาย ปิดหน้านี้แล้วเปิดใหม่"],
+["The connection to your products was lost. Close this page and open it again.","与产品的连接已断开。请关闭此页面后重新打开。","與產品的連線已中斷。請關閉此頁面後重新開啟。","제품 연결이 끊겼습니다. 페이지를 닫고 다시 여세요.","การเชื่อมต่อกับสินค้าขาดหาย ปิดหน้านี้แล้วเปิดใหม่"],["Your products and photos are kept only on this phone. Save a backup file now and then, somewhere safe such as Google Drive, iCloud or your email, so you can bring everything back on a new phone.","你的产品和照片只保存在这部手机上。请不时保存一份备份文件到安全的地方，例如 Google Drive、iCloud 或邮箱，这样换新手机时就能恢复全部内容。","你的產品和照片只保存在這支手機上。請不時將備份檔案存到安全的地方，例如 Google Drive、iCloud 或電子信箱，這樣換新手機時就能還原全部內容。","제품과 사진은 이 휴대폰에만 저장됩니다. 가끔 Google Drive, iCloud, 이메일 같은 안전한 곳에 백업 파일을 저장해 두면 새 휴대폰에서 모두 복원할 수 있습니다.","สินค้าและรูปถ่ายของคุณเก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น ควรบันทึกไฟล์สำรองเป็นระยะในที่ปลอดภัย เช่น Google Drive, iCloud หรืออีเมล เพื่อกู้คืนทุกอย่างในโทรศัพท์เครื่องใหม่"],
+["Save a backup file","保存备份文件","儲存備份檔案","백업 파일 저장","บันทึกไฟล์สำรอง"],
+["Bring back a backup file","恢复备份文件","還原備份檔案","백업 파일 복원","กู้คืนจากไฟล์สำรอง"],
+["Choose a backup file","选择备份文件","選擇備份檔案","백업 파일 선택","เลือกไฟล์สำรอง"],
+["Yes, replace","是，替换","是，取代","예, 교체","ใช่ แทนที่"],
+["Yes, bring them in","是，导入","是，匯入","예, 가져오기","ใช่ นำเข้า"],
+["Cancel","取消","取消","취소","ยกเลิก"],
+["No backup saved from this phone yet.","这部手机还没有保存过备份。","這支手機還沒有儲存過備份。","이 휴대폰에서 저장한 백업이 아직 없습니다.","ยังไม่เคยบันทึกไฟล์สำรองจากโทรศัพท์เครื่องนี้"],
+["Last backup: today","上次备份：今天","上次備份：今天","마지막 백업: 오늘","สำรองล่าสุด: วันนี้"],
+["Last backup: yesterday","上次备份：昨天","上次備份：昨天","마지막 백업: 어제","สำรองล่าสุด: เมื่อวาน"],
+["Last backup: {0} days ago","上次备份：{0} 天前","上次備份：{0} 天前","마지막 백업: {0}일 전","สำรองล่าสุด: {0} วันก่อน"],
+["The backup file could not be made. Please try again.","无法生成备份文件，请重试。","無法產生備份檔案，請再試一次。","백업 파일을 만들지 못했습니다. 다시 시도하세요.","สร้างไฟล์สำรองไม่ได้ กรุณาลองอีกครั้ง"],
+["This file has {0} products, {1} on the wishlist and {2} photos, saved on {3}.","此文件包含 {0} 件产品、{1} 件心愿单和 {2} 张照片，保存于 {3}。","此檔案包含 {0} 件產品、{1} 件願望清單和 {2} 張照片，儲存於 {3}。","이 파일에는 제품 {0}개, 위시리스트 {1}개, 사진 {2}장이 있습니다. 저장일: {3}.","ไฟล์นี้มีสินค้า {0} ชิ้น รายการที่อยากได้ {1} ชิ้น และรูปถ่าย {2} รูป บันทึกเมื่อ {3}"],
+["It will replace the {0} products on this phone now.","它将替换这部手机上现有的 {0} 件产品。","它將取代這支手機上現有的 {0} 件產品。","지금 이 휴대폰에 있는 제품 {0}개를 교체합니다.","ไฟล์นี้จะแทนที่สินค้า {0} ชิ้นในโทรศัพท์เครื่องนี้"],
+["Bring them into this phone?","要导入到这部手机吗？","要匯入到這支手機嗎？","이 휴대폰으로 가져올까요?","นำเข้ามาในโทรศัพท์เครื่องนี้ไหม"],
+["This is not a backup file from this app. Nothing was changed.","这不是本应用的备份文件。没有任何更改。","這不是本應用程式的備份檔案。沒有任何變更。","이 앱의 백업 파일이 아닙니다. 변경된 내용은 없습니다.","นี่ไม่ใช่ไฟล์สำรองของแอปนี้ ไม่มีอะไรเปลี่ยนแปลง"],
+["It could not be brought in, so nothing was changed. The phone may be out of space.","无法导入，因此没有任何更改。手机空间可能不足。","無法匯入，因此沒有任何變更。手機空間可能不足。","가져오지 못해 변경된 내용이 없습니다. 휴대폰 저장 공간이 부족할 수 있습니다.","นำเข้าไม่ได้ จึงไม่มีอะไรเปลี่ยนแปลง พื้นที่โทรศัพท์อาจไม่พอ"],
+["Makes the app empty and clean, as it is for a new person. Only this phone is affected. You do not need this before sharing the link: everyone starts with their own empty app and cannot see yours.","将应用清空，恢复成新用户的状态。只影响这部手机。分享链接前不需要这样做：每个人都从自己的空应用开始，看不到你的内容。","將應用程式清空，恢復成新使用者的狀態。只影響這支手機。分享連結前不需要這樣做：每個人都從自己的空應用程式開始，看不到你的內容。","앱을 새 사용자 상태처럼 비웁니다. 이 휴대폰에만 적용됩니다. 링크를 공유하기 전에 할 필요는 없습니다. 누구나 빈 앱에서 시작하며 내 데이터를 볼 수 없습니다.","ล้างแอปให้ว่างเหมือนผู้ใช้ใหม่ มีผลเฉพาะโทรศัพท์เครื่องนี้ ไม่จำเป็นต้องทำก่อนแชร์ลิงก์ เพราะทุกคนเริ่มจากแอปว่างของตัวเองและมองไม่เห็นข้อมูลของคุณ"],
+["Save a backup file first","先保存备份文件","先儲存備份檔案","먼저 백업 파일 저장","บันทึกไฟล์สำรองก่อน"],
+["I understand it cannot be undone","我明白此操作无法撤销","我了解此操作無法復原","되돌릴 수 없음을 이해합니다","ฉันเข้าใจว่าไม่สามารถเลิกทำได้"],
+["Delete everything","全部删除","全部刪除","모두 삭제","ลบทุกอย่าง"],
+["Nothing was deleted. Please try again.","没有删除任何内容，请重试。","沒有刪除任何內容，請再試一次。","삭제된 내용이 없습니다. 다시 시도하세요.","ยังไม่มีอะไรถูกลบ กรุณาลองอีกครั้ง"],
+["This deletes all {0} products, {1} on the wishlist, {2} photos and your settings from this phone. It cannot be undone.","这会从这部手机删除全部 {0} 件产品、{1} 件心愿单、{2} 张照片和你的设置，且无法撤销。","這會從這支手機刪除全部 {0} 件產品、{1} 件願望清單、{2} 張照片和你的設定，且無法復原。","이 휴대폰에서 제품 {0}개, 위시리스트 {1}개, 사진 {2}장과 설정을 모두 삭제합니다. 되돌릴 수 없습니다.","การทำเช่นนี้จะลบสินค้าทั้งหมด {0} ชิ้น รายการที่อยากได้ {1} ชิ้น รูปถ่าย {2} รูป และการตั้งค่าของคุณจากโทรศัพท์เครื่องนี้ และเลิกทำไม่ได้"],
+["This is the picture on your phone’s home screen.","这是手机主屏幕上显示的图片。","這是手機主畫面上顯示的圖片。","휴대폰 홈 화면에 표시되는 그림입니다.","นี่คือภาพบนหน้าจอโฮมของโทรศัพท์"],
+["Lipstick|icon","口红","口紅","립스틱","ลิปสติก"],
+["Perfume|icon","香水","香水","향수","น้ำหอม"],
+["Serum|icon","精华","精華","세럼","เซรั่ม"],
+["Nail polish|icon","指甲油","指甲油","매니큐어","ยาทาเล็บ"],
+["Brushes|icon","化妆刷","化妝刷","브러시","แปรง"],
+["Copy the link","复制链接","複製連結","링크 복사","คัดลอกลิงก์"],
+["Open Backup","打开备份","開啟備份","백업 열기","เปิดหน้าสำรองข้อมูล"],
+["Put the {0} icon on your iPhone","把“{0}”图标放到 iPhone 上","把「{0}」圖示放到 iPhone 上","iPhone에 ‘{0}’ 아이콘 넣기","ใส่ไอคอน “{0}” บน iPhone"],
+["Put the {0} icon on your phone","把“{0}”图标放到手机上","把「{0}」圖示放到手機上","휴대폰에 ‘{0}’ 아이콘 넣기","ใส่ไอคอน “{0}” บนโทรศัพท์"],
+["iPhone only sets the icon when an app is added to the home screen, so add it once more. The new icon opens an empty app, so bring your products along with a backup.","iPhone 只在应用添加到主屏幕时设置图标，因此需要重新添加一次。新图标打开的是空应用，请用备份把产品带过去。","iPhone 只在應用程式加入主畫面時設定圖示，因此需要重新加入一次。新圖示開啟的是空的應用程式，請用備份把產品帶過去。","iPhone은 앱을 홈 화면에 추가할 때만 아이콘을 정하므로 한 번 더 추가해야 합니다. 새 아이콘은 빈 앱을 열기 때문에 백업으로 제품을 옮기세요.","iPhone จะตั้งไอคอนเฉพาะตอนเพิ่มแอปไปยังหน้าจอโฮม จึงต้องเพิ่มใหม่อีกครั้ง ไอคอนใหม่จะเปิดแอปว่าง ให้นำสินค้าไปด้วยไฟล์สำรอง"],
+["Save a backup file to Files.","将备份文件保存到“文件”。","將備份檔案儲存到「檔案」。","백업 파일을 ‘파일’ 앱에 저장하세요.","บันทึกไฟล์สำรองไปยังแอป “ไฟล์”"],
+["Copy this link, open <b>Safari</b> and paste it.","复制此链接，打开 <b>Safari</b> 并粘贴。","複製此連結，開啟 <b>Safari</b> 並貼上。","이 링크를 복사한 뒤 <b>Safari</b>를 열고 붙여넣으세요.","คัดลอกลิงก์นี้ เปิด <b>Safari</b> แล้ววาง"],
+["In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.","在 Safari 中点<b>共享</b>，再点<b>添加到主屏幕</b>。","在 Safari 中點<b>分享</b>，再點<b>加入主畫面</b>。","Safari에서 <b>공유</b>를 누른 다음 <b>홈 화면에 추가</b>를 누르세요.","ใน Safari แตะ <b>แชร์</b> แล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b>"],
+["Open the app from the <b>new</b> icon. Go to Settings, Backup, <b>Bring back a backup file</b>.","从<b>新</b>图标打开应用，进入“设置”>“备份”，点<b>恢复备份文件</b>。","從<b>新</b>圖示開啟應用程式，進入「設定」>「備份」，點<b>還原備份檔案</b>。","<b>새</b> 아이콘으로 앱을 열고 설정 > 백업에서 <b>백업 파일 복원</b>을 누르세요.","เปิดแอปจากไอคอน<b>ใหม่</b> ไปที่ ตั้งค่า > สำรองข้อมูล แล้วแตะ <b>กู้คืนจากไฟล์สำรอง</b>"],
+["Check that your products are there. Only then delete the old icon.","确认产品都在之后，再删除旧图标。","確認產品都在之後，再刪除舊圖示。","제품이 모두 있는지 확인한 뒤에만 이전 아이콘을 삭제하세요.","ตรวจสอบว่าสินค้าอยู่ครบ แล้วจึงลบไอคอนเก่า"],
+["Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.","在 Safari 中点<b>共享</b>，再点<b>添加到主屏幕</b>。","在 Safari 中點<b>分享</b>，再點<b>加入主畫面</b>。","Safari에서 <b>공유</b>를 누른 다음 <b>홈 화면에 추가</b>를 누르세요.","แตะ <b>แชร์</b> ใน Safari แล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b>"],
+["Check that the picture is the one you chose, then tap <b>Add</b>.","确认图片是你选的那张，再点<b>添加</b>。","確認圖片是你選的那張，再點<b>加入</b>。","선택한 그림이 맞는지 확인한 뒤 <b>추가</b>를 누르세요.","ตรวจสอบว่าเป็นภาพที่คุณเลือก แล้วแตะ <b>เพิ่ม</b>"],
+["Already have this app on your home screen? Save a backup file there first. The new icon opens an empty app, and the backup brings your products in. Delete the old icon only after that.","主屏幕上已有此应用？请先在那里保存备份文件。新图标打开的是空应用，用备份可以导入产品。完成后再删除旧图标。","主畫面上已有此應用程式？請先在那裡儲存備份檔案。新圖示開啟的是空的應用程式，用備份可以匯入產品。完成後再刪除舊圖示。","이미 홈 화면에 이 앱이 있나요? 먼저 그 앱에서 백업 파일을 저장하세요. 새 아이콘은 빈 앱을 열며, 백업으로 제품을 가져옵니다. 그런 다음에만 이전 아이콘을 삭제하세요.","มีแอปนี้บนหน้าจอโฮมแล้วใช่ไหม บันทึกไฟล์สำรองจากแอปนั้นก่อน ไอคอนใหม่จะเปิดแอปว่าง และไฟล์สำรองจะนำสินค้าเข้ามา จากนั้นจึงค่อยลบไอคอนเก่า"],
+["Not on your home screen yet? Open your browser’s menu and tap <b>Add to Home screen</b> or <b>Install app</b>.","还没放到主屏幕？打开浏览器菜单，点<b>添加到主屏幕</b>或<b>安装应用</b>。","還沒放到主畫面？開啟瀏覽器選單，點<b>加到主畫面</b>或<b>安裝應用程式</b>。","아직 홈 화면에 없나요? 브라우저 메뉴를 열고 <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.","ยังไม่มีบนหน้าจอโฮมใช่ไหม เปิดเมนูเบราว์เซอร์แล้วแตะ <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b>"],
+["Already there? The icon may change by itself after a day or so. If it does not, save a backup file first, then remove the app and add it again.","已经在主屏幕上？图标可能一天左右后自动更新。如果没有，请先保存备份文件，再移除应用并重新添加。","已經在主畫面上？圖示可能一天左右後自動更新。如果沒有，請先儲存備份檔案，再移除應用程式並重新加入。","이미 있나요? 하루쯤 지나면 아이콘이 저절로 바뀔 수 있습니다. 바뀌지 않으면 먼저 백업 파일을 저장한 뒤 앱을 삭제하고 다시 추가하세요.","มีอยู่แล้วใช่ไหม ไอคอนอาจเปลี่ยนเองภายในหนึ่งวัน หากไม่เปลี่ยน ให้บันทึกไฟล์สำรองก่อน แล้วลบแอปและเพิ่มใหม่"],
+["Copied. Now open Safari","已复制，现在打开 Safari","已複製，現在開啟 Safari","복사했습니다. 이제 Safari를 여세요","คัดลอกแล้ว ตอนนี้เปิด Safari"],
+["Press and hold the link below to copy it","长按下方链接进行复制","長按下方連結進行複製","아래 링크를 길게 눌러 복사하세요","กดค้างที่ลิงก์ด้านล่างเพื่อคัดลอก"],
+];
+/* the fonts of each language for the five font styles; they load only when needed */
+const FONTS={'zh-Hans':{classic:'Noto+Sans+SC:wght@400..700&family=Noto+Serif+SC:wght@600',round:['WDXL+Lubrifont+SC&text='+encodeURIComponent('，。、；：！？'),'Chiron+GoRound+TC:wght@400..700'],book:'Noto+Serif+SC:wght@400..700',hand:'Ma+Shan+Zheng'},
+'zh-Hant':{classic:'Noto+Sans+TC:wght@400..700&family=Noto+Serif+TC:wght@600',round:'Chiron+GoRound+TC:wght@400..700',book:'Noto+Serif+TC:wght@400..700',hand:'Iansui'},
+ko:{classic:'Noto+Sans+KR:wght@400..700&family=Noto+Serif+KR:wght@600',round:'Jua',book:'Gowun+Batang:wght@400;700',hand:'Gaegu:wght@400;700'},
+th:{classic:'Noto+Sans+Thai:wght@400..700&family=Noto+Serif+Thai:wght@600',round:'Mitr:wght@400;500;600',book:'Trirong:wght@400;500;600;700',hand:'Mali:wght@400;500;600;700'}};
+let n=0,words={},names={},back={},still=null;const key=s=>String(s??'').trim().toLowerCase();
+/* a phrase in the chosen language */
+window.tr=(s,...a)=>{if(typeof s!=='string')return s;const t=n&&(words[s]||names[key(s)])||s.replace(/\|\w+$/,'');return t.replace(/\{(\d)\}/g,(m,i)=>a[i]??m)};
+/* a ready-made name in the chosen language; anything else stays as typed. canon goes the other way */
+window.tc=s=>n&&names[key(s)]||s;
+window.canon=s=>back[key(s)]||s;
+window.locale=()=>LOC[n];
+window.langFonts=styles=>{if(n)for(const f of styles)for(const[i,u]of[].concat(FONTS[LANGS[n]][f]||[]).entries()){const id='lf-'+LANGS[n]+'-'+f+i;if(document.getElementById(id))continue;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+u+'&display=swap';document.head.append(l)}};
+window.setLang=(v,font)=>{n=Math.max(0,LANGS.indexOf(v));words={};names={};back={};
+  if(n){for(const w of TEXT)words[w[0]]=w[n];for(const w of NAMES){names[key(w[0])]=w[n];back[key(w[n])]=w[0]}}
+  document.documentElement.lang=LANGS[n];langFonts([font]);
+  /* the page's own words, remembered in English the first time */
+  if(!still){still=[];const w=document.createTreeWalker(document.body,5,{acceptNode:e=>/^(SCRIPT|STYLE)$/.test(e.nodeName)?2:1});
+    for(let e=w.nextNode();e;e=w.nextNode()){if(e.nodeType===3){const s=e.data.trim();if(/[A-Za-z]/.test(s))still.push([e.parentNode.childNodes.length===1?e.parentNode:e,'',s,e.data])}else for(const k of['aria-label','placeholder'])if(e.hasAttribute(k))still.push([e,k,e.getAttribute(k)])}}
+  for(const[e,k,s,all]of still){if(k)e.setAttribute(k,tr(s));else if(e.nodeType===3)e.data=all.replace(s,()=>tr(s));else e.textContent=tr(s)}
+  dispatchEvent(new Event('language'))};
+}
+</script>
+<script>
 {
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -412,10 +993,10 @@ let items=[],wishes=[],loaded=false,wloaded=false,db=null,assets=null;
 let view='dashboard',from='products',sort='type',spk='all',spby='',pick={},more={},dt='expired',ft='travel',openId=null,form=null,fl={status:'In use'};
 
 /* settings: kept with the products so every device matches, and on this device so the page opens in the right look */
-const DEF={look:'rose',mode:'auto',size:'m',font:'classic',soon:3,start:'dashboard'};
-const CO={look:[['rose','Rose'],['sage','Sage'],['blue','Mist'],['mauve','Mauve'],['sand','Sand']],mode:[['auto','Match phone'],['light','Light'],['dark','Dark']],size:[['xs','Smallest'],['s','Small'],['m','Normal'],['l','Large'],['xl','Largest']],font:[['classic','Classic'],['simple','Simple'],['round','Rounded'],['book','Storybook'],['hand','Handwritten']],soon:[[1],[2],[3],[6]],start:[['dashboard'],['products'],['wishlist'],['spending'],['finished']]};
-let cfg={...DEF},cfgBusy=0;
-const useCfg=c=>{cfg={...DEF};for(const k in DEF)if(c&&CO[k].some(o=>o[0]===c[k]))cfg[k]=c[k];const r=document.documentElement;for(const k of['look','mode','size','font'])r.setAttribute('data-'+k,cfg[k]);try{localStorage.setItem('cosmetics-cfg',JSON.stringify(cfg))}catch{}};
+const DEF={look:'rose',mode:'auto',size:'m',font:'classic',lang:'en',soon:3,start:'dashboard'};
+const CO={look:[['rose','Rose'],['sage','Sage'],['blue','Mist|theme'],['mauve','Mauve'],['sand','Sand']],mode:[['auto','Match phone'],['light','Light'],['dark','Dark']],size:[['xs','Smallest'],['s','Small'],['m','Normal'],['l','Large'],['xl','Largest']],font:[['classic','Classic'],['simple','Simple'],['round','Rounded'],['book','Storybook'],['hand','Handwritten']],lang:[['en','English'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ko','한국어'],['th','ไทย']],soon:[[1],[2],[3],[6]],start:[['dashboard'],['products'],['wishlist'],['spending'],['finished']]};
+let cfg={...DEF},cfgBusy=0,said='';
+const useCfg=c=>{cfg={...DEF};for(const k in DEF)if(c&&CO[k].some(o=>o[0]===c[k]))cfg[k]=c[k];const r=document.documentElement;for(const k of['look','mode','size','font'])r.setAttribute('data-'+k,cfg[k]);if(said!==cfg.lang){said=cfg.lang;setLang(cfg.lang,cfg.font)}else langFonts([cfg.font]);try{localStorage.setItem('cosmetics-cfg',JSON.stringify(cfg))}catch{}};
 try{useCfg(JSON.parse(localStorage.getItem('cosmetics-cfg')||'{}'))}catch{useCfg()}
 
 /* dates: local calendar days, kept as YYYY-MM-DD text */
@@ -424,11 +1005,11 @@ const today=()=>iso(new Date());
 /* the independent phone app keeps photos on the phone and hands out their addresses itself */
 const solo=!!window.photoUrl,src=id=>solo?window.photoUrl(id):'/_blob/'+id;
 const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
-const nice=s=>{const d=day(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''};
+const nice=s=>{const d=day(s);return d?d.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'}):''};
 const addM=(s,n)=>{const d=day(s);if(!d)return'';const t=new Date(d.getFullYear(),d.getMonth()+n,1);t.setDate(Math.min(d.getDate(),new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return iso(t)};
 /* the sheet repeats the brand at the start of the product name; show it once */
 const bare=(n,b)=>{n=String(n||'').trim();b=String(b||'').trim();const k=s=>s.toLowerCase().replace(/[’‘]/g,"'");return b&&k(n).startsWith(k(b)+' ')?n.slice(b.length).trim()||n:n};
-const nm=x=>x.name||'Unnamed product';
+const nm=x=>x.name||tr('Unnamed product');
 const full=x=>[x.brand,nm(x)].filter(Boolean).join(' ');
 const isW=id=>String(id).startsWith('wish_');
 const any=id=>(isW(id)?wishes:items).find(i=>i.id===id);
@@ -442,18 +1023,18 @@ const live=x=>{const b=buys(x),l=b.filter(p=>p.left>0);return l.length?l:b};
 const last=x=>buys(x).reduce((a,b)=>(b.bought||'')>=(a.bought||'')?b:a);
 const due=x=>{const o=x.opened&&x.pao>0?addM(x.opened,+x.pao):'';return [...live(x).map(p=>p.expiry),o].filter(s=>day(s)).sort()[0]||''};
 const left=x=>{const d=day(due(x));return d?Math.round((d-day(today()))/864e5):null};
-const span=n=>n<45?n+(n===1?' day':' days'):n<700?Math.round(n/30.44)+' months':(n/365.25).toFixed(1).replace('.0','')+' years';
+const span=n=>n<45?pl(n,'day'):n<700?tr('{0} months',Math.round(n/30.44)):tr('{0} years',(n/365.25).toFixed(1).replace('.0',''));
 /* the four expiry states; "soon" is within the number of calendar months chosen in Settings */
 const state=x=>{const d=due(x),t=today();return !d?'unk':d<t?'exp':d<=addM(t,cfg.soon)?'soon':'ok'};
-const when=x=>{const n=left(x);return n===null?'Expiry untraceable':n<0?'Expired '+span(-n)+' ago':n===0?'Expires today':n>3650?'Check the expiry year':span(n)+' left'};
+const when=x=>{const n=left(x);return n===null?tr('Expiry untraceable'):n<0?tr('Expired {0} ago',span(-n)):n===0?tr('Expires today'):n>3650?tr('Check the expiry year'):tr('{0} left',span(n))};
 const rm=n=>'RM '+Number(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
-const cost=x=>x.free?'Free':typeof x.price==='number'?rm(x.price):'';
+const cost=x=>x.free?tr('Free'):typeof x.price==='number'?rm(x.price):'';
 const typ=x=>x.sub||x.category||'Other';
 /* a product is a draft while details are missing. Rows from the original sheet (ids s1, s2…) are exempt: their blanks mean untraceable. "done" = the person said nothing more is known */
 const missing=x=>[['name','product name'],['brand','brand'],['category','category'],...(x.kind==='makeup'?[['sub','sub-category'],['shade','shade']]:[]),['size','net weight'],...(x.free?[]:[['price','price'],['bought','purchase date'],...(x.kind==='makeup'?[['place','purchase place']]:[])]),['expiry','expiry date']].filter(([k])=>k==='price'?typeof x.price!=='number':!String(x[k]||'').trim()).map(m=>m[1]);
 const dr=x=>(x.status||'active')==='active'&&(!!x.draft||!x.done&&!/^s\d+$/.test(x.id||'')&&missing(x).length>0);
 const active=()=>items.filter(x=>(x.status||'active')==='active');
-const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const pl=(n,w)=>n===1&&cfg.lang==='en'?'1 '+w:tr('{0} '+w+'s',n);
 
 /* drawings */
 const words=[['blue','#a9c8e4'],['green','#a8cfae'],['purple|lavender','#c5b0dd'],['fig|plum','#8c4056'],['grey|gray','#8a7770'],['cocoa|espresso|chocolate','#6b3f30'],['brown|toast|peanut|walnut|amber|nuts','#9a6148'],['coral|pomelo|sunset','#ec7b67'],['apricot|peach','#f3a884'],['terracotta','#bf6246'],['red|posh','#b32236'],['rose|rosy','#cf6f80'],['pink|blush','#ea93a5'],['banana','#f0d684'],['nude|nougat|scotch|bake|macadamia|nucadamia|madeleine','#c98d72'],['beige|sand|custard|ivory|fair|natural|snow|nc\\d','#e6bf9f']];
@@ -488,14 +1069,14 @@ const cam='<i><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circ
 /* the pencil marks a draft that still needs details */
 const pen='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/></svg>';
 const badge=x=>!isW(x.id)&&dr(x)?`<i class="dr">${pen}</i>`:'';
-const drt=x=>{const m=missing(x).length;return dr(x)?`<span class="drt">${pen}Draft${m?`, ${pl(m,'detail')} missing`:''}</span>`:''};
-const thumb=x=>x.photo||!assets?`<a class="pic" href="${link(x)}" tabindex="-1" aria-hidden="true">${pic(x)}${badge(x)}</a>`:`<button class="pic" data-up="${esc(x.id)}" aria-label="Add a photo of ${esc(full(x))}">${pic(x)}${badge(x)}${cam}</button>`;
+const drt=x=>{const m=missing(x).length;return dr(x)?`<span class="drt">${pen}${m?tr('Draft, {0} missing',pl(m,'detail')):tr('Draft')}</span>`:''};
+const thumb=x=>x.photo||!assets?`<a class="pic" href="${link(x)}" tabindex="-1" aria-hidden="true">${pic(x)}${badge(x)}</a>`:`<button class="pic" data-up="${esc(x.id)}" aria-label="${esc(tr('Add a photo of {0}',full(x)))}">${pic(x)}${badge(x)}${cam}</button>`;
 const raw=x=>dr(x)&&!due(x);
 const tone=x=>(x.status||'active')==='active'&&!raw(x)?'st-'+state(x):'';
-const rowHtml=(x,note)=>`<div class="it">${thumb(x)}<a class="t" href="${link(x)}">${x.brand?`<small>${esc(x.brand)}</small>`:''}<b>${esc(nm(x))}</b>${x.shade||mini(x)?`<small>${esc([x.shade,mini(x)?'Travel size':''].filter(Boolean).join(' · '))}</small>`:''}${drt(x)}${raw(x)&&!note?'':`<span class="tag ${tone(x)}">${esc(note||when(x))}</span>`}</a></div>`;
+const rowHtml=(x,note)=>`<div class="it">${thumb(x)}<a class="t" href="${link(x)}">${x.brand?`<small>${esc(x.brand)}</small>`:''}<b>${esc(nm(x))}</b>${x.shade||mini(x)?`<small>${esc([x.shade,mini(x)?tr('Travel size'):''].filter(Boolean).join(' · '))}</small>`:''}${drt(x)}${raw(x)&&!note?'':`<span class="tag ${tone(x)}">${esc(note||when(x))}</span>`}</a></div>`;
 const group=(h,a,note)=>`<div class="gh"><h2>${esc(h)}</h2><span>${a.length}</span></div><div class="list">${a.map(x=>rowHtml(x,note&&note(x))).join('')}</div>`;
-const empty=(h,p)=>`<div class="empty"><h2>${h}</h2><p>${p}</p></div>`;
-const seg=(id,cur,opts)=>$(id).innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
+const empty=(h,p)=>`<div class="empty"><h2>${tr(h)}</h2><p>${tr(p)}</p></div>`;
+const seg=(id,cur,opts)=>$(id).innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${tr(l)}</button>`).join('');
 const K=[['all','All'],['makeup','Makeup'],['skincare','Skincare']];
 const cmp={expiry:(a,b)=>(due(a)||'9').localeCompare(due(b)||'9'),new:(a,b)=>(last(b).bought||'').localeCompare(last(a).bought||''),name:(a,b)=>a.name.localeCompare(b.name),brand:(a,b)=>(a.brand||'').localeCompare(b.brand||'')||a.name.localeCompare(b.name),price:(a,b)=>(last(b).price||0)-(last(a).price||0),rate:(a,b)=>(b.rating||0)-(a.rating||0),order:(a,b)=>(a.order??1e9)-(b.order??1e9)};
 const dfirst=(a,b)=>dr(b)-dr(a);
@@ -510,7 +1091,9 @@ const FL=[
 ['size','Net weight',plain('size')],['bought','Purchase year',x=>buys(x).map(p=>day(p.bought)?p.bought.slice(0,4):p.free?'Free gift':UT)],['place','Purchase place',x=>buys(x).map(p=>String(p.place||'').trim()||NR)],
 ['expiry','Expiry date',x=>{const n=left(x);return n===null?UT:n<0?EX[0]:state(x)==='soon'?EX[1]:n<=365?EX[2]:EX[3]},EX],
 ['notes','Remarks',plain('notes')],['status','Status',x=>x.status==='finished'?'Finished':x.status==='discarded'?'Thrown away':'In use'],
-['rating','Rating',x=>x.rating?pl(x.rating,'star'):'Not rated'],['travel','Travel size',x=>mini(x)?'Travel size':'Full size'],['typ','Product type',x=>dr(x)?[typ(x),'Drafts']:typ(x)]];
+['rating','Rating',x=>x.rating?x.rating+(x.rating===1?' star':' stars'):'Not rated'],['travel','Travel size',x=>mini(x)?'Travel size':'Full size'],['typ','Product type',x=>dr(x)?[typ(x),'Drafts']:typ(x)]];
+/* how a filter value is shown; the value itself stays in English */
+const tv=(k,v)=>k==='rating'&&/^\d/.test(v)?pl(parseInt(v),'star'):['category','sub','typ','place','kind'].includes(k)&&v!=='Drafts'&&v!==NR?tc(v):['brand','shade','size','notes'].includes(k)&&v!==NR?v:tr(v);
 const FM=Object.fromEntries(FL.map(f=>[f[0],f]));
 const vals=(k,x)=>[...new Set([].concat(FM[k][2](x)))];
 /* a filter holds one value or several; a product matches when it has any of them */
@@ -519,22 +1102,22 @@ const picked=k=>[].concat(fl[k]||[]);
 const catOk=x=>{const C=picked('category'),U=picked('sub');if(!C.length&&!U.length)return true;const c=vals('category',x)[0];
   return U.includes(vals('sub',x)[0])||C.includes(c)&&!U.some(u=>items.some(i=>i.sub===u&&vals('category',i)[0]===c))};
 const match=(x,skip)=>(skip==='category'||skip==='sub'||catOk(x))&&Object.keys(fl).every(k=>{if(k==='category'||k==='sub')return true;const p=picked(k);return k===skip||!p.length||vals(k,x).some(v=>p.includes(v))});
-const search=()=>{const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);return x=>q.every(w=>[x.name,x.brand,x.shade,x.category,x.sub,x.notes,x.comment,...buys(x).map(p=>p.place)].join(' ').toLowerCase().includes(w))};
+const search=()=>{const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);return x=>q.every(w=>[x.name,x.brand,x.shade,x.category,x.sub,tc(x.category),tc(x.sub),x.notes,x.comment,...buys(x).map(p=>p.place)].join(' ').toLowerCase().includes(w))};
 const products=()=>{
   seg('kind',fl.kind?fl.kind.toLowerCase():'all',K);
   const f=search(),r=items.filter(x=>match(x)&&f(x));
-  $('shown').textContent=loaded?`${pl(r.length,'product')} shown`:'Opening your collection…';
+  $('shown').textContent=loaded?tr('{0} shown',pl(r.length,'product')):tr('Opening your collection…');
   const on=Object.keys(fl).filter(k=>k!=='kind'&&k!=='typ'&&!(k==='status'&&picked(k).join()==='In use')).flatMap(k=>picked(k).map(v=>[k,v]));
-  $('fopen').textContent=on.length?`Filter (${on.length})`:'Filter';
-  setHtml('picks',on.map(([k,v])=>`<button data-x="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(FM[k][1]+': '+v)}">${esc(FM[k][1])}: ${esc(v)} ×</button>`).join(''));
+  $('fopen').textContent=tr('Filter')+(on.length?` (${on.length})`:'');
+  setHtml('picks',on.map(([k,v])=>`<button data-x="${k}" data-v="${esc(v)}" aria-label="${esc(tr('Remove filter {0}',tr(FM[k][1])+': '+tv(k,v)))}">${esc(tr(FM[k][1]))}: ${esc(tv(k,v))} ×</button>`).join(''));
   const n={},cp=items.filter(x=>match(x,'typ')&&f(x));cp.forEach(x=>vals('typ',x).forEach(t=>n[t]=(n[t]||0)+1));if(fl.typ&&!n[fl.typ])n[fl.typ]=0;
   const ch=$('chips'),sx=ch.scrollLeft;
-  setHtml('chips',loaded?[['','All',cp.length],...Object.entries(n).sort((a,b)=>(b[0]==='Drafts')-(a[0]==='Drafts')||b[1]-a[1]||a[0].localeCompare(b[0])).map(([t,c])=>[t,t,c])].map(([v,l,c])=>`<button data-t="${esc(v)}" aria-pressed="${v===(fl.typ||'')}">${esc(l)} ${c}</button>`).join(''):'');
+  setHtml('chips',loaded?[['',tr('All'),cp.length],...Object.entries(n).sort((a,b)=>(b[0]==='Drafts')-(a[0]==='Drafts')||b[1]-a[1]||a[0].localeCompare(b[0])).map(([t,c])=>[t,tv('typ',t),c])].map(([v,l,c])=>`<button data-t="${esc(v)}" aria-pressed="${v===(fl.typ||'')}">${esc(l)} ${c}</button>`).join(''):'');
   ch.scrollLeft=sx;const cb=ch.querySelector('[aria-pressed=true]');if(cb){const a=cb.getBoundingClientRect(),b=ch.getBoundingClientRect();if(a.left<b.left||a.right>b.right)ch.scrollLeft+=a.left-b.left-16}
   let h='';
   if(!loaded)h='';
   else if(!r.length)h=items.length?empty('No matches','Try another word, or remove a filter.'):empty('Your shelf is empty','Tap + to add a product.');
-  else if(sort==='type'){const g=new Map();r.sort(cmp.order).sort(dfirst).forEach(x=>{const t=dr(x)?'Drafts':typ(x);g.has(t)?g.get(t).push(x):g.set(t,[x])});h=[...g].map(([t,a])=>group(t,a)).join('')}
+  else if(sort==='type'){const g=new Map();r.sort(cmp.order).sort(dfirst).forEach(x=>{const t=dr(x)?'Drafts':typ(x);g.has(t)?g.get(t).push(x):g.set(t,[x])});h=[...g].map(([t,a])=>group(tv('typ',t),a)).join('')}
   else h=`<div class="list" style="margin-top:10px">${r.sort(cmp[sort]).sort(dfirst).map(x=>rowHtml(x)).join('')}</div>`;
   setHtml('list',h);
   if($('filt').open)filters();
@@ -543,31 +1126,31 @@ const SORT=[['type','Product type'],['expiry','Expiring first'],['new','Newest f
 const FO=['kind','status','expiry','category','brand','price','place','bought','rating','travel','shade'],wide={};
 const filters=()=>{
   const q=search(),pool=items.filter(x=>!fl.kind||vals('kind',x).includes(fl.kind)),box=(k,v,l,on,c)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}"${c===0&&!on?' disabled':''}><span>${esc(l)}</span>${c===undefined?'':`<small>${c}</small>`}</button>`;
-  let out=`<section><h4>Sort by</h4><div class="fg">${SORT.map(([v,l])=>box('sort',v,l,v===sort)).join('')}</div></section>`;
+  let out=`<section><h4>${tr('Sort by')}</h4><div class="fg">${SORT.map(([v,l])=>box('sort',v,tr(l),v===sort)).join('')}</div></section>`;
   FO.forEach(k=>{const[,label,,ord]=FM[k],p=picked(k),all={},n={};(k==='kind'?items:pool).forEach(x=>vals(k,x).forEach(v=>all[v]=(all[v]||0)+1));p.forEach(v=>all[v]??=0);
     items.filter(x=>match(x,k)&&q(x)).forEach(x=>vals(k,x).forEach(v=>n[v]=(n[v]||0)+1));
-    const last=v=>v===NR||v===UT||v==='Not rated'?1:0,az=(a,b)=>a.localeCompare(b,undefined,{numeric:true}),by=ord?(a,b)=>ord.indexOf(a)-ord.indexOf(b):k==='bought'||k==='rating'?(a,b)=>last(a)-last(b)||az(b,a):(a,b)=>last(a)-last(b)||!n[a]-!n[b]||all[b]-all[a]||az(a,b);
+    const last=v=>v===NR||v===UT||v==='Not rated'?1:0,az=(a,b)=>tv(k,a).localeCompare(tv(k,b),locale(),{numeric:true}),by=ord?(a,b)=>ord.indexOf(a)-ord.indexOf(b):k==='bought'||k==='rating'?(a,b)=>last(a)-last(b)||az(b,a):(a,b)=>last(a)-last(b)||!n[a]-!n[b]||all[b]-all[a]||az(a,b);
     let e=Object.keys(all).sort(by);if(e.length<2&&!p.length&&k!=='category')return;
     let tree='';
     if(k==='category'){const su=picked('sub'),has=new Map();pool.forEach(x=>{if(!x.sub)return;const c=vals('category',x)[0];if(!has.has(c))has.set(c,new Map());const m=has.get(c),s=vals('sub',x)[0];if(!m.has(s))m.set(s,0);if(match(x,k)&&q(x))m.set(s,m.get(s)+1)});
-      tree=[...has].sort((a,b)=>last(a[0])-last(b[0])||az(a[0],b[0])).map(([c,m])=>`<div class="ft"><div class="fg one">${box(k,c,c,p.includes(c),n[c]||0)}</div><div class="fg">${[...m].sort((a,b)=>az(a[0],b[0])).map(([s,t])=>box('sub',s,s,su.includes(s),t)).join('')}</div></div>`).join('');
+      tree=[...has].sort((a,b)=>last(a[0])-last(b[0])||az(a[0],b[0])).map(([c,m])=>`<div class="ft"><div class="fg one">${box(k,c,tv(k,c),p.includes(c),n[c]||0)}</div><div class="fg">${[...m].sort((a,b)=>az(a[0],b[0])).map(([s,t])=>box('sub',s,tv('sub',s),su.includes(s),t)).join('')}</div></div>`).join('');
       e=e.filter(c=>!has.has(c));if(!e.length&&!tree)return}
     const full=e.length,more=full>8;if(more&&wide[k])e.sort((a,b)=>last(a)-last(b)||az(a,b));else if(more)e=e.filter((v,i)=>i<6||p.includes(v));
-    out+=`<section><h4>${label}</h4>${tree}<div class="fg">${e.map(v=>box(k,v,v,p.includes(v),n[v]||0)).join('')}</div>${more?`<button type="button" class="fm" data-m="${k}">${wide[k]?'Show less':`Show all ${full}`}</button>`:''}</section>`});
+    out+=`<section><h4>${tr(label)}</h4>${tree}<div class="fg">${e.map(v=>box(k,v,tv(k,v),p.includes(v),n[v]||0)).join('')}</div>${more?`<button type="button" class="fm" data-m="${k}">${wide[k]?tr('Show less'):tr('Show all {0}',full)}</button>`:''}</section>`});
   const a=document.activeElement,d=$('fsel').contains(a)?{...a.dataset}:null;setHtml('fsel',out);
   if(d&&!$('fsel').contains(document.activeElement))[...$('fsel').querySelectorAll('button')].find(b=>b.dataset.k===d.k&&b.dataset.v===d.v&&b.dataset.m===d.m)?.focus({preventScroll:true});
-  $('fshow').textContent='Show '+pl(items.filter(x=>match(x)&&q(x)).length,'product');
+  $('fshow').textContent=tr('Show {0}',pl(items.filter(x=>match(x)&&q(x)).length,'product'));
 };
 const gaps=x=>[live(x).some(p=>!day(p.expiry))?'Expiry date':'',buys(x).some(p=>!day(p.bought)&&!p.free)?'Purchase date':''].filter(Boolean);
 const dashboard=()=>{
   const act=active();
-  if(loaded)$('count').textContent=act.length?`${act.filter(x=>x.kind==='makeup').length} makeup and ${act.filter(x=>x.kind!=='makeup').length} skincare products in use`:'Nothing here yet. Tap + to add your first product.';
+  if(loaded)$('count').textContent=act.length?tr('{0} makeup and {1} skincare products in use',act.filter(x=>x.kind==='makeup').length,act.filter(x=>x.kind!=='makeup').length):tr('Nothing here yet. Tap + to add your first product.');
   const by=act.filter(x=>left(x)!==null).sort(cmp.expiry);
-  setHtml('shelf',by.filter(x=>left(x)>=0&&left(x)<3650).sort((a,b)=>cmp.expiry(a,b)||full(a).localeCompare(full(b),undefined,{numeric:true,sensitivity:'base'})).slice(0,10).map(x=>`<a href="${link(x)}"><b class="st-${state(x)}">${left(x)>0?pl(left(x),'day')+' left':when(x)}</b><span>${esc(full(x))}</span>${pic(x)}</a>`).join(''));
-  const T={expired:['expired',by.filter(x=>state(x)==='exp'),x=>`${when(x)}, ${nice(due(x))}`],soon:['expiring soon',by.filter(x=>state(x)==='soon'),x=>`${when(x)}, ${nice(due(x))}`],ok:['not yet expired',by.filter(x=>state(x)==='ok'),x=>`${when(x)}, ${nice(due(x))}`],none:['untraceable',act.filter(x=>!dr(x)&&gaps(x).length).sort(cmp.order),x=>gaps(x).join(' and ').replace('and P','and p')+' untraceable']};
-  $('tabs').innerHTML=loaded?Object.entries(T).map(([k,[l,a]])=>`<button data-d="${k}" class="st-${{expired:'exp',soon:'soon',ok:'ok',none:'unk'}[k]}" aria-pressed="${k===dt}"><span class="big">${a.length}</span>${l}</button>`).join(''):'';
+  setHtml('shelf',by.filter(x=>left(x)>=0&&left(x)<3650).sort((a,b)=>cmp.expiry(a,b)||full(a).localeCompare(full(b),undefined,{numeric:true,sensitivity:'base'})).slice(0,10).map(x=>`<a href="${link(x)}"><b class="st-${state(x)}">${left(x)>0?tr('{0} left',pl(left(x),'day')):when(x)}</b><span>${esc(full(x))}</span>${pic(x)}</a>`).join(''));
+  const T={expired:['expired',by.filter(x=>state(x)==='exp'),x=>`${when(x)}, ${nice(due(x))}`],soon:['expiring soon',by.filter(x=>state(x)==='soon'),x=>`${when(x)}, ${nice(due(x))}`],ok:['not yet expired',by.filter(x=>state(x)==='ok'),x=>`${when(x)}, ${nice(due(x))}`],none:['untraceable',act.filter(x=>!dr(x)&&gaps(x).length).sort(cmp.order),x=>tr(gaps(x).length>1?'Expiry date and purchase date untraceable':gaps(x)[0]+' untraceable')]};
+  $('tabs').innerHTML=loaded?Object.entries(T).map(([k,[l,a]])=>`<button data-d="${k}" class="st-${{expired:'exp',soon:'soon',ok:'ok',none:'unk'}[k]}" aria-pressed="${k===dt}"><span class="big">${a.length}</span>${tr(l)}</button>`).join(''):'';
   const[,a,note]=T[dt];
-  setHtml('dash',!loaded?'':a.length?`<div class="list">${a.map(x=>rowHtml(x,note(x))).join('')}</div>`:empty('All clear',{expired:'Nothing has expired.',soon:`Nothing expires in the next ${pl(cfg.soon,'month')}.`,ok:'No other products with a date.',none:'Every product has its dates.'}[dt]));
+  setHtml('dash',!loaded?'':a.length?`<div class="list">${a.map(x=>rowHtml(x,note(x))).join('')}</div>`:empty('All clear',{expired:'Nothing has expired.',soon:tr('Nothing expires in the next {0}.',pl(cfg.soon,'month')),ok:'No other products with a date.',none:'Every product has its dates.'}[dt]));
 };
 
 /* spending */
@@ -578,48 +1161,48 @@ const noPrice=x=>typeof x.price!=='number'&&!x.free,paid=x=>typeof x.price==='nu
 const pieOf=(k,a,t)=>{
   /* every purchase counts; those without a price or free add no money, so they get a row but no slice */
   const m={},c={},np={};a.forEach(x=>{const v=vals(k,x)[0];m[v]=(m[v]||0)+paid(x);c[v]=(c[v]||0)+1;if(noPrice(x))np[v]=(np[v]||0)+1});
-  const all=Object.entries(m).sort((p,q)=>k==='bought'?q[0].localeCompare(p[0]):q[1]-p[1]||c[q[0]]-c[p[0]]||p[0].localeCompare(q[0])).map(([l,v],i,s)=>({l,v,n:c[l],u:np[l]||0,c:!v?'none':s.length>7&&i>5?REST:PIE[i]}));
-  const o=all.length>7?all.slice(6):[],e=o.length?[...all.slice(0,6),{l:`${o.length} others`,v:o.reduce((s,z)=>s+z.v,0),c:REST}]:all;
+  const all=Object.entries(m).sort((p,q)=>k==='bought'?q[0].localeCompare(p[0]):q[1]-p[1]||c[q[0]]-c[p[0]]||p[0].localeCompare(q[0])).map(([l,v],i,s)=>({l,d:tv(k,l),v,n:c[l],u:np[l]||0,c:!v?'none':s.length>7&&i>5?REST:PIE[i]}));
+  const o=all.length>7?all.slice(6):[],e=o.length?[...all.slice(0,6),{l:'others',d:tr('{0} others',o.length),v:o.reduce((s,z)=>s+z.v,0),c:REST}]:all;
   const pc=v=>v/t<.01?'<1%':Math.round(v/t*100)+'%',pt=(f,R)=>[100+R*Math.sin(f*2*Math.PI),100-R*Math.cos(f*2*Math.PI)].map(n=>n.toFixed(2)).join(' ');
   const cur=e.find(z=>z.l===pick[k]);let s=0;
   const sl=e.filter(z=>z.v>0).map(z=>{const f=z.v/t,a0=s,a1=s+f;s=a1;const at=`data-k="${k}" data-s="${esc(z.l)}" fill="${z.c}" class="${cur&&cur!==z?'dim':''}"`;
-    return(f>.9999?`<circle cx="100" cy="100" r="98" ${at}><title>${esc(z.l)}</title></circle>`:`<path d="M100 100L${pt(a0,98)}A98 98 0 ${f>.5?1:0} 1 ${pt(a1,98)}Z" ${at}><title>${esc(z.l)}, ${rm(z.v)}</title></path>`)}).join('');
-  const row=z=>`<button class="leg" data-k="${k}" data-g="${esc(z.l)}"><i style="background:${z.c}${z.v?'':';border:1.5px solid var(--soft)'}"></i><span style="text-align:start;color:inherit">${esc(z.l)} <small class="soft">${z.n} bought${z.u&&z.v?`, ${z.u} no price`:''}</small></span><b>${z.v?rm(z.v):z.u?'No price':'Free'}</b><span>${z.v?pc(z.v):''}</span></button>`;
-  return`<section class="sec"><h2>${TITLE[k]}</h2><div class="pie"><div><svg viewBox="0 0 200 200" role="img" aria-label="Pie chart, spending ${TITLE[k].toLowerCase()}. The amounts are listed next to it.">${sl}</svg><p class="cap" role="status">${cur?esc(cur.l)+', '+rm(cur.v)+', '+pc(cur.v):'Tap a slice to see its amount'}</p></div><div>${all.slice(0,o.length?6:7).map(row).join('')}${o.length?`<details data-m="${k}" ${more[k]?'open':''}><summary>${o.length} others<span>${rm(o.reduce((s,z)=>s+z.v,0))}</span></summary>${o.map(row).join('')}</details>`:''}</div></div></section>`};
+    return(f>.9999?`<circle cx="100" cy="100" r="98" ${at}><title>${esc(z.d)}</title></circle>`:`<path d="M100 100L${pt(a0,98)}A98 98 0 ${f>.5?1:0} 1 ${pt(a1,98)}Z" ${at}><title>${esc(z.d)}, ${rm(z.v)}</title></path>`)}).join('');
+  const row=z=>`<button class="leg" data-k="${k}" data-g="${esc(z.l)}"><i style="background:${z.c}${z.v?'':';border:1.5px solid var(--soft)'}"></i><span style="text-align:start;color:inherit">${esc(z.d)} <small class="soft">${tr('{0} bought',z.n)}${z.u&&z.v?', '+tr('{0} no price',z.u):''}</small></span><b>${z.v?rm(z.v):z.u?tr('No price'):tr('Free')}</b><span>${z.v?pc(z.v):''}</span></button>`;
+  return`<section class="sec"><h2>${tr(TITLE[k])}</h2><div class="pie"><div><svg viewBox="0 0 200 200" role="img" aria-label="${tr('Spending pie chart: {0}. The amounts are listed next to it.',tr(TITLE[k]))}">${sl}</svg><p class="cap" role="status">${cur?esc(cur.d)+', '+rm(cur.v)+', '+pc(cur.v):tr('Tap a slice to see its amount')}</p></div><div>${all.slice(0,o.length?6:7).map(row).join('')}${o.length?`<details data-m="${k}" ${more[k]?'open':''}><summary>${tr('{0} others',o.length)}<span>${rm(o.reduce((s,z)=>s+z.v,0))}</span></summary>${o.map(row).join('')}</details>`:''}</div></div></section>`};
 const spending=()=>{
   seg('spkind',spk,K);
-  setHtml('spby',[['','Everything'],...BY].map(([k,l])=>`<button data-b="${k}" aria-pressed="${k===spby}">${l}</button>`).join(''));
+  setHtml('spby',[['','Everything'],...BY].map(([k,l])=>`<button data-b="${k}" aria-pressed="${k===spby}">${tr(l)}</button>`).join(''));
   const pool=items.filter(x=>spk==='all'||x.kind===spk).flatMap(x=>buys(x).map(p=>({...x,...p,id:x.id,buys:null}))),a=pool.filter(x=>typeof x.price==='number'&&!x.free),t=a.reduce((s,x)=>s+x.price,0);
   const none=pool.filter(noPrice),free=pool.filter(x=>x.free).length;
-  $('spkey').innerHTML=loaded?`<div><span class="big">${rm(t)}</span>on ${pl(pool.length,'purchase')}<br>${a.length} with a price${a.length?`, ${rm(t/a.length)} each on average`:''}${none.length?`<br>${none.length} without a price`:''}${free?`<br>${free} free`:''}</div>`:'';
+  $('spkey').innerHTML=loaded?`<div><span class="big">${rm(t)}</span>${tr('on {0}',pl(pool.length,'purchase'))}<br>${tr('{0} with a price',a.length)}${a.length?', '+tr('{0} each on average',rm(t/a.length)):''}${none.length?'<br>'+tr('{0} without a price',none.length):''}${free?'<br>'+tr('{0} free',free):''}</div>`:'';
   const top=[...a].sort(cmp.price).slice(0,5);
-  const noList=none.length?`<section class="sec"><h2>Without a price</h2><p class="soft">${none.length===1?'This purchase is':'These purchases are'} counted above, but ${none.length===1?'adds':'add'} no money to the total. Open a product and tap Edit to add its price.</p><details class="np" data-m="np" ${more.np?'open':''}><summary>${pl(none.length,'purchase')}</summary><div class="list">${none.sort((p,q)=>full(p).localeCompare(full(q))).map(x=>rowHtml(x,'No price')).join('')}</div></details></section>`:'';
-  setHtml('sp',(!t?'':BY.filter(b=>!spby||b[0]===spby).map(b=>pieOf(b[0],pool,t)).join('')+(spby?'':`<section class="sec"><h2>Most expensive</h2><div class="list" style="padding-block:10px 24px">${top.map(x=>rowHtml(x,rm(x.price))).join('')}</div></section>`))+(spby?'':noList));
+  const noList=none.length?`<section class="sec"><h2>${tr('Without a price')}</h2><p class="soft">${tr(none.length===1?'This purchase is counted above, but adds no money to the total. Open a product and tap Edit to add its price.':'These purchases are counted above, but add no money to the total. Open a product and tap Edit to add its price.')}</p><details class="np" data-m="np" ${more.np?'open':''}><summary>${pl(none.length,'purchase')}</summary><div class="list">${none.sort((p,q)=>full(p).localeCompare(full(q))).map(x=>rowHtml(x,tr('No price'))).join('')}</div></details></section>`:'';
+  setHtml('sp',(!t?'':BY.filter(b=>!spby||b[0]===spby).map(b=>pieOf(b[0],pool,t)).join('')+(spby?'':`<section class="sec"><h2>${tr('Most expensive')}</h2><div class="list" style="padding-block:10px 24px">${top.map(x=>rowHtml(x,rm(x.price))).join('')}</div></section>`))+(spby?'':noList));
 };
 const finished=()=>{
   const act=active(),sizes=act.filter(mini),bring=sizes.filter(x=>state(x)!=='exp'),late=sizes.filter(x=>state(x)==='exp').sort(cmp.expiry),done=s=>items.filter(x=>x.status===s).sort((p,q)=>(q.finishedOn||'').localeCompare(p.finishedOn||''));
   const T={travel:['can travel',bring,'st-ok'],finished:['finished',done('finished'),'st-unk'],discarded:['thrown away',done('discarded'),'st-exp']},a=T[ft][1];
-  $('finmsg').textContent=loaded?{travel:'Mini, sample and travel sizes you can bring on a trip',finished:'Products you finished',discarded:'Products you threw away'}[ft]:'Opening your collection…';
-  $('ftabs').innerHTML=loaded?Object.entries(T).map(([k,[l,z,c]])=>`<button data-f="${k}" class="${c}" aria-pressed="${k===ft}"><span class="big">${z.length}</span>${l}</button>`).join(''):'';
+  $('finmsg').textContent=tr(loaded?{travel:'Mini, sample and travel sizes you can bring on a trip',finished:'Products you finished',discarded:'Products you threw away'}[ft]:'Opening your collection…');
+  $('ftabs').innerHTML=loaded?Object.entries(T).map(([k,[l,z,c]])=>`<button data-f="${k}" class="${c}" aria-pressed="${k===ft}"><span class="big">${z.length}</span>${tr(l)}</button>`).join(''):'';
   setHtml('finlist',!loaded?'':!a.length&&!(ft==='travel'&&late.length)?empty(...{travel:['No travel sizes yet','Open a product and tap Mark as travel size.'],finished:['Nothing finished yet','Open a product and tap Finished when you finish it.'],discarded:['Nothing thrown away','Open a product and tap Threw away when you bin it.']}[ft])
-    :ft==='travel'?byStep(a).map(([g,z])=>group(g,z)).join('')+(late.length?group('Expired, don’t bring',late):'')
+    :ft==='travel'?byStep(a).map(([g,z])=>group(tr(g),z)).join('')+(late.length?group(tr('Expired, don’t bring'),late):'')
     :`<div class="list" style="margin-top:10px">${a.map(x=>rowHtml(x,ended(x)+(x.rating?' · '+pl(x.rating,'star'):''))).join('')}</div>`);
 };
-const ended=x=>(x.status==='finished'?'Finished':'Thrown away')+(x.finishedOn?' '+nice(x.finishedOn):'');
+const ended=x=>tr(x.status==='finished'?'Finished':'Thrown away')+(x.finishedOn?' '+nice(x.finishedOn):'');
 
 /* one product */
 const table='<svg class="table" viewBox="0 0 360 122" preserveAspectRatio="none" aria-hidden="true"><path class="leg" d="M40 50h17l-4 72H43zM303 50h17l-3 72h-10z"/><path class="top" d="M46 0h268l32 40H14z"/><path class="edge" d="M14 40h332v13H14z"/></svg>';
-const hero=x=>`<div class="hero">${table}<div class="on">${pic(x)}</div><div class="under">${x.photo?'':`<button class="icb" data-ic="${esc(x.id)}">Choose icon</button>`}${assets?`<button class="plus" data-up="${esc(x.id)}" aria-label="${x.photo?'Edit photo':'Add photo'}">${x.photo?cam:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`:''}</div></div>`;
+const hero=x=>`<div class="hero">${table}<div class="on">${pic(x)}</div><div class="under">${x.photo?'':`<button class="icb" data-ic="${esc(x.id)}">${tr('Choose icon')}</button>`}${assets?`<button class="plus" data-up="${esc(x.id)}" aria-label="${tr(x.photo?'Edit photo':'Add photo')}">${x.photo?cam:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`:''}</div></div>`;
 const star='<svg viewBox="0 0 24 24"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>';
 let cid=null,cwas='';
 const item=()=>{
   if(!loaded)return;const x=items.find(i=>i.id===openId);if(!x){location.replace('#products');return}
   const on=(x.status||'active')==='active',o=x.opened&&x.pao>0?addM(x.opened,+x.pao):'',no='—',B=buys(x),L=last(x),spent=B.reduce((s,p)=>s+(p.free?0:+p.price||0),0),S=stock(x);
   setHtml('hero',hero(x));
-  const f=[['Category',x.category],...(x.kind==='makeup'?[['Sub-category',x.sub]]:[]),['Brand',x.brand],[x.kind==='makeup'?'Shade':'Shade or scent',x.shade],...(B.length>1?[['Total spent',rm(spent)],['Packaging type',x.pack],['Net weight',x.size],['Last bought',nice(L.bought)||UT],['Purchase place',L.place],['Next expiry date',nice(live(x).map(p=>p.expiry).filter(day).sort()[0])||UT]]:[['Price',cost(x)],['Packaging type',x.pack],['Net weight',x.size],['Purchase date',nice(x.bought)||(x.free?no:UT)],['Purchase place',x.place],['Expiry date',nice(x.expiry)||UT]]),['Remarks',x.notes],['Finished',on?'No':ended(x)],['Travel size',mini(x)?'Yes':'No'],['In stock',on?stock(x):0],['Opened',nice(x.opened)],['Use within',x.pao?pl(+x.pao,'month')+(o?', by '+nice(o):''):'']];
-  setHtml('item',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}${dr(x)?`<div style="margin-top:8px">${drt(x)}${missing(x).length?`<p class="soft" style="font-size:calc(15px*var(--f));margin-top:2px">Still to add: ${missing(x).join(', ')}.</p>`:''}</div>`:''}${on&&raw(x)?'':`<p class="tag ${tone(x)}" style="font-size:calc(17px*var(--f));margin-top:8px">${esc(on?when(x):ended(x))}</p>`}
-<dl>${f.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b||no)}</dd>`).join('')}</dl>${dr(x)?`<div class="acts" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)"><button class="btn main" data-a="edit">Add the details</button>${x.name?'<button class="btn" data-a="done">That’s all I know</button>':''}</div>`:''}<div class="acts">${on?`<button class="btn ${dr(x)?'':'main'}" data-a="finish">${S>1?'Finished one':'Finished'}</button><button class="btn" data-a="discard">${S>1?'Threw all away':'Threw away'}</button><button class="btn" data-a="travel">${mini(x)?'Mark as full size':'Mark as travel size'}</button><label class="btn od">Opened date${x.opened?`<small>${nice(x.opened)}</small>`:''}<input type="date" id="odate" aria-label="Opened date" max="${today()}" value="${esc(x.opened||'')}"></label>`:'<button class="btn main" data-a="restore" style="grid-column:1/-1">Back to shelf</button>'}</div><div class="acts" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn" data-a="edit">Edit</button><button class="btn" data-a="delete">Delete</button></div>`);
-  setHtml('buys',`<div class="gh" style="margin-top:0"><h2>Purchases</h2><span>${B.length===1?'Bought once':'Bought '+B.length+' times'}</span></div>${B.map((p,i)=>({p,i})).sort((a,b)=>(b.p.bought||'').localeCompare(a.p.bought||'')||b.i-a.i).map(({p})=>`<button class="buy" data-p="${esc(p.id)}"><span><b>${nice(p.bought)||(p.free?'Free gift':'Date untraceable')}</b><small>${esc([p.place,p.qty>1?p.qty+' pieces':'',nice(p.expiry)?'expires '+nice(p.expiry):'expiry untraceable',B.length>1&&on?(p.left>0?p.left+' left':'finished'):''].filter(Boolean).join(' · '))}</small></span><b>${p.free?'Free':typeof p.price==='number'?rm(p.price):'No price'}</b></button>`).join('')}<button class="btn" data-p="+" style="margin-top:14px">Record another purchase</button>`);
+  const f=[['Category',tc(x.category)],...(x.kind==='makeup'?[['Sub-category',tc(x.sub)]]:[]),['Brand',x.brand],[x.kind==='makeup'?'Shade':'Shade or scent',x.shade],...(B.length>1?[['Total spent',rm(spent)],['Packaging type',tc(x.pack)],['Net weight',x.size],['Last bought',nice(L.bought)||tr(UT)],['Purchase place',tc(L.place)],['Next expiry date',nice(live(x).map(p=>p.expiry).filter(day).sort()[0])||tr(UT)]]:[['Price',cost(x)],['Packaging type',tc(x.pack)],['Net weight',x.size],['Purchase date',nice(x.bought)||(x.free?no:tr(UT))],['Purchase place',tc(x.place)],['Expiry date',nice(x.expiry)||tr(UT)]]),['Remarks',x.notes],['Finished',on?tr('No'):ended(x)],['Travel size',mini(x)?tr('Yes'):tr('No')],['In stock',on?stock(x):0],['Opened',nice(x.opened)],['Use within',x.pao?(o?tr('{0}, by {1}',pl(+x.pao,'month'),nice(o)):pl(+x.pao,'month')):'']];
+  setHtml('item',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}${dr(x)?`<div style="margin-top:8px">${drt(x)}${missing(x).length?`<p class="soft" style="font-size:calc(15px*var(--f));margin-top:2px">${tr('Still to add: {0}.',missing(x).map(m=>tr(m)).join(', '))}</p>`:''}</div>`:''}${on&&raw(x)?'':`<p class="tag ${tone(x)}" style="font-size:calc(17px*var(--f));margin-top:8px">${esc(on?when(x):ended(x))}</p>`}
+<dl>${f.map(([a,b])=>`<dt>${tr(a)}</dt><dd>${esc(b||no)}</dd>`).join('')}</dl>${dr(x)?`<div class="acts" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)"><button class="btn main" data-a="edit">${tr('Add the details')}</button>${x.name?`<button class="btn" data-a="done">${tr('That’s all I know')}</button>`:''}</div>`:''}<div class="acts">${on?`<button class="btn ${dr(x)?'':'main'}" data-a="finish">${tr(S>1?'Finished one':'Finished')}</button><button class="btn" data-a="discard">${tr(S>1?'Threw all away':'Threw away')}</button><button class="btn" data-a="travel">${tr(mini(x)?'Mark as full size':'Mark as travel size')}</button><label class="btn od">${tr('Opened date')}${x.opened?`<small>${nice(x.opened)}</small>`:''}<input type="date" id="odate" aria-label="${tr('Opened date')}" max="${today()}" value="${esc(x.opened||'')}"></label>`:`<button class="btn main" data-a="restore" style="grid-column:1/-1">${tr('Back to shelf')}</button>`}</div><div class="acts" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn" data-a="edit">${tr('Edit')}</button><button class="btn" data-a="delete">${tr('Delete')}</button></div>`);
+  setHtml('buys',`<div class="gh" style="margin-top:0"><h2>${tr('Purchases')}</h2><span>${B.length===1?tr('Bought once'):tr('Bought {0} times',B.length)}</span></div>${B.map((p,i)=>({p,i})).sort((a,b)=>(b.p.bought||'').localeCompare(a.p.bought||'')||b.i-a.i).map(({p})=>`<button class="buy" data-p="${esc(p.id)}"><span><b>${nice(p.bought)||(tr(p.free?'Free gift':'Date untraceable'))}</b><small>${esc([tc(p.place),p.qty>1?tr('{0} pieces',p.qty):'',nice(p.expiry)?tr('expires {0}',nice(p.expiry)):tr('expiry untraceable'),B.length>1&&on?(p.left>0?tr('{0} left',p.left):tr('finished')):''].filter(Boolean).join(' · '))}</small></span><b>${p.free?tr('Free'):typeof p.price==='number'?rm(p.price):tr('No price')}</b></button>`).join('')}<button class="btn" data-p="+" style="margin-top:14px">${tr('Record another purchase')}</button>`);
   setHtml('stars',[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n<=(x.rating||0)?'lit':''}" aria-pressed="${n===x.rating}" aria-label="${pl(n,'star')}">${star}</button>`).join(''));
   const c=x.comment||'';if(cid!==x.id||$('comment').value===cwas){if($('comment').value!==c)$('comment').value=c}cid=x.id;cwas=c;
 };
@@ -633,14 +1216,14 @@ const step=x=>{const t=typ(x).toLowerCase();return(GR.find(g=>g[1].test(t))||['O
 
 /* wishlist: prices are [{id,date,price,place}], oldest first */
 const pts=x=>[...(x.prices||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-const move=(p,q)=>{const d=Math.round((p.price-q.price)*100)/100;return d<0?['st-ok',`↓ ${rm(-d)} cheaper`]:d>0?['st-exp',`↑ ${rm(d)} more expensive`]:['st-unk','Same price']};
-const trend=x=>{const P=pts(x),n=P.length;if(!n)return['','No price yet'];if(n===1)return['','First price, '+nice(P[0].date)];const m=move(P[n-1],P[n-2]);return[m[0],m[1]+(m[0]==='st-unk'?' as':' than')+' last time']};
+const move=(p,q,w='')=>{const d=Math.round((p.price-q.price)*100)/100;return d<0?['st-ok',tr('↓ {0} cheaper'+w,rm(-d))]:d>0?['st-exp',tr('↑ {0} more expensive'+w,rm(d))]:['st-unk',tr('Same price'+(w?' as last time':''))]};
+const trend=x=>{const P=pts(x),n=P.length;if(!n)return['',tr('No price yet')];if(n===1)return['',tr('First price, {0}',nice(P[0].date))];return move(P[n-1],P[n-2],' than last time')};
 const wRow=x=>{const P=pts(x),l=P[P.length-1],t=trend(x),L=l&&lowest(P);
   return`<div class="it wi">${thumb(x)}<a class="t" href="${link(x)}">${x.brand?`<small>${esc(x.brand)}</small>`:''}<b>${esc(nm(x))}</b>${x.shade?`<small>${esc(x.shade)}</small>`:''}${l?`<span class="now">${rm(l.price)}</span>`:''}<span class="tag nodot ${t[0]}">${esc(t[1])}</span></a>
-${l?`<a class="wc" href="${link(x)}" tabindex="-1">${line(P,true)}<span class="tag st-ok">Lowest ${rm(L.price)}, ${nice(L.date)}</span></a>`:''}<button class="btn" data-np="${esc(x.id)}">${l?'Record new price':'Add a price'}</button></div>`};
+${l?`<a class="wc" href="${link(x)}" tabindex="-1">${line(P,true)}<span class="tag st-ok">${tr('Lowest {0}, {1}',rm(L.price),nice(L.date))}</span></a>`:''}<button class="btn" data-np="${esc(x.id)}">${tr(l?'Record new price':'Add a price')}</button></div>`};
 const wishlist=()=>{
   const a=wishes.filter(x=>!x.got).sort((p,q)=>(q.order||0)-(p.order||0)),pr=a.map(x=>pts(x).pop()).filter(Boolean),ch=a.filter(x=>trend(x)[0]==='st-ok').length;
-  $('wcount').textContent=!wloaded?'Opening your wishlist…':a.length?`${pl(a.length,'product')}${pr.length?`, ${rm(pr.reduce((s,p)=>s+p.price,0))} at the latest prices`:''}${ch?`\n${ch} cheaper than last time`:''}`:'Things you want but haven’t bought';
+  $('wcount').textContent=!wloaded?tr('Opening your wishlist…'):a.length?pl(a.length,'product')+(pr.length?', '+tr('{0} at the latest prices',rm(pr.reduce((s,p)=>s+p.price,0))):'')+(ch?'\n'+tr('{0} cheaper than last time',ch):''):tr('Things you want but haven’t bought');
   setHtml('wlist',!wloaded?'':a.length?`<div class="list" style="margin-top:10px">${a.map(wRow).join('')}</div>`:empty('Nothing on your wishlist','Tap + to add something you want.'));
 };
 let wid=null,dot=null;
@@ -649,22 +1232,22 @@ const lowest=P=>P.reduce((a,b)=>b.price<=a.price?b:a);
 const line=(P,mini)=>{
   const t=P.map(p=>+day(p.date)||0),v=P.map(p=>p.price),t0=Math.min(...t),t1=Math.max(...t),lo=Math.min(...v),hi=Math.max(...v),n=P.length,L=lowest(P);
   const X=i=>n<2?160:t1>t0?12+(t[i]-t0)/(t1-t0)*296:12+i/(n-1)*296,H=mini?44:80,B=mini?66:112,Y=i=>hi>lo?B-(v[i]-lo)/(hi-lo)*H:B-H/2,sel=P.findIndex(p=>p.id===dot),c=mini||sel<0?n-1:sel,ax=B+12;
-  return`${mini?'':`<p style="margin-top:10px" role="status"><b>${rm(v[c])}</b> <span class="soft">on ${nice(P[c].date)}${n>2?'. Tap a point to see its price.':''}</span></p>`}<svg class="pline" viewBox="0 12 320 ${ax+12}" role="img" aria-label="Price over time, from ${rm(v[0])} to ${rm(v[n-1])}, lowest ${rm(lo)}."><path d="M12 ${ax}H308" stroke="var(--line)"/><path d="${P.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(i).toFixed(1)).join('')}" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/>${P.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(i).toFixed(1)}" r="${i===c&&!mini||p===L?6:4}" fill="var(--${p===L?'ok':'red'})" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text x="${n<2||t1===t0?160:12}" y="${ax+17}" text-anchor="${n<2||t1===t0?'middle':'start'}" style="fill:var(--soft)">${nice(P[0].date)}</text>${t1>t0?`<text x="308" y="${ax+17}" text-anchor="end" style="fill:var(--soft)">${nice(P[n-1].date)}</text>`:''}${mini?'':P.map((p,i)=>`<circle class="hit" data-dot="${esc(p.id)}" cx="${X(i).toFixed(1)}" cy="${Y(i).toFixed(1)}" r="16"><title>${rm(p.price)}, ${nice(p.date)}</title></circle>`).join('')}</svg>`};
+  return`${mini?'':`<p style="margin-top:10px" role="status"><b>${rm(v[c])}</b> <span class="soft">${tr('on {0}|date',nice(P[c].date))}${n>2?'. '+tr('Tap a point to see its price.'):''}</span></p>`}<svg class="pline" viewBox="0 12 320 ${ax+12}" role="img" aria-label="${tr('Price over time, from {0} to {1}, lowest {2}.',rm(v[0]),rm(v[n-1]),rm(lo))}"><path d="M12 ${ax}H308" stroke="var(--line)"/><path d="${P.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(i).toFixed(1)).join('')}" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/>${P.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(i).toFixed(1)}" r="${i===c&&!mini||p===L?6:4}" fill="var(--${p===L?'ok':'red'})" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text x="${n<2||t1===t0?160:12}" y="${ax+17}" text-anchor="${n<2||t1===t0?'middle':'start'}" style="fill:var(--soft)">${nice(P[0].date)}</text>${t1>t0?`<text x="308" y="${ax+17}" text-anchor="end" style="fill:var(--soft)">${nice(P[n-1].date)}</text>`:''}${mini?'':P.map((p,i)=>`<circle class="hit" data-dot="${esc(p.id)}" cx="${X(i).toFixed(1)}" cy="${Y(i).toFixed(1)}" r="16"><title>${rm(p.price)}, ${nice(p.date)}</title></circle>`).join('')}</svg>`};
 const wish=()=>{
   if(!wloaded)return;const x=wishes.find(i=>i.id===wid);if(x?.got&&moved)return;if(!x||x.got){location.replace('#wishlist');return}
   const P=pts(x),n=P.length,l=P[n-1],t=trend(x),lo=n&&lowest(P),hi=n&&P.reduce((a,b)=>b.price>=a.price?b:a),at=p=>`${rm(p.price)}, ${nice(p.date)}`;
   setHtml('whero',hero(x));
   setHtml('wmain',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}
 ${l?`<p class="big" style="font-size:calc(36px*var(--f));margin-top:14px">${rm(l.price)}</p>`:''}<p class="tag nodot ${t[0]}" style="font-size:calc(16px*var(--f));margin-top:4px">${esc(t[1])}</p>
-<dl>${[...(n?[['Lowest price',at(lo)],['Highest price',at(hi)]]:[]),['Product type',x.sub||x.category],['Remarks',x.notes]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b||'—')}</dd>`).join('')}</dl>
-<div class="acts"><button class="btn main" data-np="${esc(x.id)}">${l?'Record new price':'Add a price'}</button><button class="btn" data-w="got">I bought it</button><button class="btn" data-w="edit">Edit</button><button class="btn" data-w="delete">Delete</button></div>`);
-  setHtml('whist',`<div class="gh" style="margin-top:0"><h2>Price history</h2><span>${pl(n,'price')}</span></div>${n?line(P):''}${n?P.map((p,i)=>({p,q:P[i-1]})).reverse().map(({p,q})=>{const m=q&&move(p,q);return`<button class="buy" data-pp="${esc(p.id)}"><span><b>${nice(p.date)||'No date'}</b>${p===lo?'<small class="tag st-ok" style="color:var(--c)">Lowest price</small>':''}</span><span style="text-align:end"><b>${rm(p.price)}</b>${m?`<small class="tag nodot ${m[0]}" style="color:var(--c)">${m[1]}</small>`:'<small>First price</small>'}</span></button>`}).join(''):'<p class="soft" style="margin-top:8px">Record the price each time you notice it change.</p>'}`);
+<dl>${[...(n?[['Lowest price',at(lo)],['Highest price|row',at(hi)]]:[]),['Product type',tc(x.sub||x.category)],['Remarks',x.notes]].map(([a,b])=>`<dt>${tr(a)}</dt><dd>${esc(b||'—')}</dd>`).join('')}</dl>
+<div class="acts"><button class="btn main" data-np="${esc(x.id)}">${tr(l?'Record new price':'Add a price')}</button><button class="btn" data-w="got">${tr('I bought it')}</button><button class="btn" data-w="edit">${tr('Edit')}</button><button class="btn" data-w="delete">${tr('Delete')}</button></div>`);
+  setHtml('whist',`<div class="gh" style="margin-top:0"><h2>${tr('Price history')}</h2><span>${pl(n,'price')}</span></div>${n?line(P):''}${n?P.map((p,i)=>({p,q:P[i-1]})).reverse().map(({p,q})=>{const m=q&&move(p,q);return`<button class="buy" data-pp="${esc(p.id)}"><span><b>${nice(p.date)||tr('No date')}</b>${p===lo?`<small class="tag st-ok" style="color:var(--c)">${tr('Lowest price')}</small>`:''}</span><span style="text-align:end"><b>${rm(p.price)}</b>${m?`<small class="tag nodot ${m[0]}" style="color:var(--c)">${m[1]}</small>`:`<small>${tr('First price')}</small>`}</span></button>`}).join(''):`<p class="soft" style="margin-top:8px">${tr('Record the price each time you notice it change.')}</p>`}`);
 };
 /* categories the person added in Settings: {cats:[{kind,name}], subs:[{cat,name}], places:[{name}]}; sub-categories belong to makeup */
 let own={cats:[],subs:[],places:[],packs:[]},ownBusy=0,ownReady=false,catk='makeup',cf=null;
 const low=s=>String(s||'').trim().toLowerCase();
 const ownCats=k=>own.cats.filter(c=>c.kind===k).map(c=>c.name),ownSubs=c=>own.subs.filter(s=>!c||low(s.cat)===low(c)).map(s=>s.name);
-const uniq=a=>[...new Map(a.filter(Boolean).map(v=>[low(v),v])).values()].sort((a,b)=>a.localeCompare(b));
+const uniq=a=>[...new Map(a.filter(Boolean).map(v=>[low(v),v])).values()].sort((a,b)=>tc(a).localeCompare(tc(b),locale()));
 const useOwn=d=>{const s=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.name==='string'&&x.name):[];own={cats:s(d?.cats),subs:s(d?.subs),places:s(d?.places),packs:s(d?.packs)}};
 const packs=()=>uniq([...Object.values(ICONS),...own.packs.map(p=>p.name),...items.map(x=>String(x.pack||'').trim())]);
 /* always offered, used or not */
@@ -672,41 +1255,42 @@ const PLACES=['Physical store'];
 const places=()=>uniq([...PLACES,...own.places.map(p=>p.name),...items.flatMap(x=>buys(x).map(b=>String(b.place||'').trim()))]);
 const catList=()=>{
   const np={};items.forEach(x=>buys(x).forEach(b=>{const k=low(b.place);if(k)np[k]=(np[k]||0)+1}));
-  setHtml('places',places().map(p=>{const n=np[low(p)]||0,o=!n&&own.places.some(z=>low(z.name)===low(p))&&!PLACES.some(z=>low(z)===low(p));return `<span${o?' class="own"':''}>${esc(p)} ${o?`<button class="rm" data-rp="${esc(p)}" aria-label="Remove ${esc(p)}">×</button>`:`<small>${n}</small>`}</span>`}).join(''));
-  setHtml('packs',packs().map(p=>{const n=items.filter(x=>low(x.pack)===low(p)).length,mine=own.packs.some(z=>low(z.name)===low(p)),k=packShape(p);return `<span${mine&&!n?' class="own"':''}>${k?`<i aria-hidden="true">${draw({kind:'makeup',icon:k})}</i>`:''}${esc(p)} ${mine&&!n?`<button class="rm" data-rk="${esc(p)}" aria-label="Remove ${esc(p)}">×</button>`:`<small>${n}</small>`}</span>`}).join(''));
+  setHtml('places',places().map(p=>{const n=np[low(p)]||0,o=!n&&own.places.some(z=>low(z.name)===low(p))&&!PLACES.some(z=>low(z)===low(p));return `<span${o?' class="own"':''}>${esc(tc(p))} ${o?`<button class="rm" data-rp="${esc(p)}" aria-label="${esc(tr('Remove {0}',tc(p)))}">×</button>`:`<small>${n}</small>`}</span>`}).join(''));
+  setHtml('packs',packs().map(p=>{const n=items.filter(x=>low(x.pack)===low(p)).length,mine=own.packs.some(z=>low(z.name)===low(p)),k=packShape(p);return `<span${mine&&!n?' class="own"':''}>${k?`<i aria-hidden="true">${draw({kind:'makeup',icon:k})}</i>`:''}${esc(tc(p))} ${mine&&!n?`<button class="rm" data-rk="${esc(p)}" aria-label="${esc(tr('Remove {0}',tc(p)))}">×</button>`:`<small>${n}</small>`}</span>`}).join(''));
   seg('catkind',catk,K.slice(1));
-  const kin=items.filter(x=>x.kind===catk),cs=uniq([...ownCats(catk),...kin.map(x=>x.category)]),mine=(a,n)=>a.some(v=>low(v)===low(n)),x=(c,s,l)=>`<button class="rm" data-rm="${esc(c)}"${s?` data-s="${esc(s)}"`:''} aria-label="Remove ${esc(l)}">×</button>`;
+  const kin=items.filter(x=>x.kind===catk),cs=uniq([...ownCats(catk),...kin.map(x=>x.category)]),mine=(a,n)=>a.some(v=>low(v)===low(n)),x=(c,s,l)=>`<button class="rm" data-rm="${esc(c)}"${s?` data-s="${esc(s)}"`:''} aria-label="${esc(tr('Remove {0}',tc(l)))}">×</button>`;
   setHtml('cats',catk==='makeup'?cs.map(c=>{const a=kin.filter(i=>low(i.category)===low(c)),subs=uniq([...ownSubs(c),...a.map(i=>i.sub)]);
-    return `<div class="cat"><h3><span>${esc(c)} <small>${pl(a.length,'product')}</small></span>${!a.length&&mine(ownCats(catk),c)?x(c,'',c):''}</h3><div class="tg">${subs.map(s=>{const n=a.filter(i=>low(i.sub)===low(s)).length,o=!n&&mine(ownSubs(c),s);return `<span${o?' class="own"':''}>${esc(s)} ${o?x(c,s,s):`<small>${n}</small>`}</span>`}).join('')}<button class="new" data-add="${esc(c)}">+ Sub-category</button></div></div>`}).join('')
-  :`<div class="tg" style="margin-top:14px">${cs.map(c=>{const n=kin.filter(i=>low(i.category)===low(c)).length,o=!n&&mine(ownCats(catk),c);return `<span${o?' class="own"':''}>${esc(c)} ${o?x(c,'',c):`<small>${n}</small>`}</span>`}).join('')}</div>`)};
+    return `<div class="cat"><h3><span>${esc(tc(c))} <small>${pl(a.length,'product')}</small></span>${!a.length&&mine(ownCats(catk),c)?x(c,'',c):''}</h3><div class="tg">${subs.map(s=>{const n=a.filter(i=>low(i.sub)===low(s)).length,o=!n&&mine(ownSubs(c),s);return `<span${o?' class="own"':''}>${esc(tc(s))} ${o?x(c,s,s):`<small>${n}</small>`}</span>`}).join('')}<button class="new" data-add="${esc(c)}">${tr('+ Sub-category')}</button></div></div>`}).join('')
+  :`<div class="tg" style="margin-top:14px">${cs.map(c=>{const n=kin.filter(i=>low(i.category)===low(c)).length,o=!n&&mine(ownCats(catk),c);return `<span${o?' class="own"':''}>${esc(tc(c))} ${o?x(c,'',c):`<small>${n}</small>`}</span>`}).join('')}</div>`)};
 const nightly=matchMedia('(prefers-color-scheme: dark)');
-const modeNow=()=>$('modenow').textContent=cfg.mode==='auto'?`Following your phone, which is set to ${nightly.matches?'dark':'light'} now.`:`Always ${cfg.mode}, whatever your phone is set to.`;
+const modeNow=()=>$('modenow').textContent=tr(cfg.mode==='auto'?`Following your phone, which is set to ${nightly.matches?'dark':'light'} now.`:`Always ${cfg.mode}, whatever your phone is set to.`);
 nightly.addEventListener?.('change',modeNow);
 /* Settings is a list of lines; each opens its own page. A line shows only when this version of the app has that page */
 let spage='';
 const SET=[
- [['theme','Theme','#8f5a55','<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.500.3-3 2-3H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/>'],['mode','Light or dark','#5d6a7c','<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>'],['size','Font size','#6b7a5c','<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>'],['font','Font style','#7a6488','<path d="M5 7V5h14v2M12 5v14M9 19h6"/>'],['icon','App icon','#a8615a','<rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M12 15.500 9 12.500a2 2 0 0 1 3-2.600 2 2 0 0 1 3 2.600z"/>']],
+ [['lang','Language','#4f7276','<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c-5 5-5 12 0 17M12 3.500c5 5 5 12 0 17"/>'],['theme','Theme','#8f5a55','<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.500.3-3 2-3H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M10 7.500h.01M15 7.500h.01"/>'],['mode','Light or dark','#5d6a7c','<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>'],['size','Font size','#6b7a5c','<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>'],['font','Font style','#7a6488','<path d="M5 7V5h14v2M12 5v14M9 19h6"/>'],['icon','App icon','#a8615a','<rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M12 15.500 9 12.500a2 2 0 0 1 3-2.600 2 2 0 0 1 3 2.600z"/>']],
  [['soon','Expiring soon','#94702f','<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>'],['start','Start page','#5b7378','<path d="M4 11 12 4l8 7M6 10v10h12V10"/>']],
  [['cats','Categories','#96635a','<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'],['places','Purchase places','#66785f','<path d="M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0"/>'],['packs','Packaging types','#6f6a86','<path d="M9 3h6v4H9zM7 11a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v10H7zM7 14h10"/>']],
  [['backup','Backup','#5a6f86','<path d="M12 4v11M8 11l4 4 4-4M5 20h14"/>']],
  [['reset','Reset settings','#76706b','<path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4"/>'],['wipe','Delete all data','#a03e38','<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>']]];
-const setVal=k=>{const n=(k,v)=>CO[k].find(o=>o[0]===v)?.[1]||'';
-  if(k==='theme')return n('look',cfg.look);if(k==='mode'||k==='size'||k==='font')return n(k,cfg[k]);
+const setVal=k=>{const n=(k,v)=>tr(CO[k].find(o=>o[0]===v)?.[1]||'');
+  if(k==='theme')return n('look',cfg.look);if(k==='mode'||k==='size'||k==='font'||k==='lang')return n(k,cfg[k]);
   if(k==='soon'||k==='start'){const s=$('c-'+k);return s.selectedOptions[0]?.textContent||''}
   if(k==='icon')return window.appIcon?.name()||'';
   if(k==='packs')return String(packs().length);
   if(k==='places')return loaded?String(places().length):'';
-  if(k==='backup'){let t=0;try{t=+localStorage.getItem('cosmetics-backup')}catch{}if(!t)return'Not saved yet';const d=Math.round((day(today())-day(iso(new Date(t))))/864e5);return d<1?'Today':d===1?'Yesterday':d+' days ago'}
+  if(k==='backup'){let t=0;try{t=+localStorage.getItem('cosmetics-backup')}catch{}if(!t)return tr('Not saved yet');const d=Math.round((day(today())-day(iso(new Date(t))))/864e5);return d<1?tr('Today'):d===1?tr('Yesterday'):tr('{0} days ago',d)}
   return''};
 const setPages=()=>{const all=SET.flat(),p=all.find(s=>s[0]===spage);
-  document.querySelectorAll('[data-set]').forEach(d=>d.hidden=!p||d.dataset.set!==spage);$('slist').hidden=!!p;$('sback').hidden=!p;$('sh').textContent=p?p[1]:'Settings';
-  if(!p)setHtml('slist',SET.map(g=>g.filter(s=>document.querySelector(`[data-set=${s[0]}]`))).filter(g=>g.length).map(g=>`<ul class="sl">${g.map(([k,t,c,i])=>`<li><a href="#settings-${k}"><span class="si" style="background:${c}" aria-hidden="true"><svg viewBox="0 0 24 24">${i}</svg></span><b>${t}</b><span class="sv">${esc(setVal(k))}</span><span class="ch" aria-hidden="true"></span></a></li>`).join('')}</ul>`).join(''))};
+  document.querySelectorAll('[data-set]').forEach(d=>d.hidden=!p||d.dataset.set!==spage);$('slist').hidden=!!p;$('sback').hidden=!p;$('sh').textContent=tr(p?p[1]:'Settings');
+  if(!p)setHtml('slist',SET.map(g=>g.filter(s=>document.querySelector(`[data-set=${s[0]}]`))).filter(g=>g.length).map(g=>`<ul class="sl">${g.map(([k,t,c,i])=>`<li><a href="#settings-${k}"><span class="si" style="background:${c}" aria-hidden="true"><svg viewBox="0 0 24 24">${i}</svg></span><b>${tr(t)}</b><span class="sv">${esc(setVal(k))}</span><span class="ch" aria-hidden="true"></span></a></li>`).join('')}</ul>`).join(''))};
 const settings=()=>{
   catList();
-  setHtml('c-look',CO.look.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.look}"><span class="sw" data-look="${v}"></span>${l}</button>`).join(''));
+  setHtml('c-look',CO.look.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.look}"><span class="sw" data-look="${v}"></span>${tr(l)}</button>`).join(''));
   seg('c-mode',cfg.mode,CO.mode);modeNow();
-  setHtml('c-size',CO.size.map(([v,l],i)=>`<button data-v="${v}" aria-pressed="${v===cfg.size}"><span aria-hidden="true" style="font:600 ${[15,18,21,25,29][i]}px/1 var(--fb)">Aa</span>${l}</button>`).join(''));
-  setHtml('c-font',CO.font.map(([v,l])=>`<button data-font="${v}" data-v="${v}" aria-pressed="${v===cfg.font}"><b>${l}</b><span>Rose Lip Tint, RM 29.90</span></button>`).join(''));
+  setHtml('c-size',CO.size.map(([v,l],i)=>`<button data-v="${v}" aria-pressed="${v===cfg.size}"><span aria-hidden="true" style="font:600 ${[15,18,21,25,29][i]}px/1 var(--fb)">Aa</span>${tr(l)}</button>`).join(''));
+  setHtml('c-font',CO.font.map(([v,l])=>`<button data-font="${v}" data-v="${v}" aria-pressed="${v===cfg.font}"><b>${tr(l)}</b><span>${tr('Rose Lip Tint, RM 29.90')}</span></button>`).join(''));if(spage==='font')langFonts(CO.font.map(o=>o[0]));
+  setHtml('c-lang',CO.lang.map(([v,l])=>`<button data-v="${v}" lang="${v}" aria-pressed="${v===cfg.lang}">${l}</button>`).join(''));
   $('c-soon').value=cfg.soon;$('c-start').value=cfg.start;
   setPages();
 };
@@ -718,19 +1302,19 @@ const route=()=>{
   let v=location.hash.slice(1)||cfg.start;const sp=/^settings-(\w+)$/.exec(v);spage=sp&&document.querySelector(`[data-set=${sp[1]}]`)?sp[1]:'';if(sp)v='settings';const m=/^(item|wish)-(.+)$/.exec(v);
   if(m){if(view!=='item'&&view!=='wish')from=view;let id='';try{id=decodeURIComponent(m[2])}catch{}v=m[1];if(v==='item')openId=id;else{if(wid!==id)dot=null;wid=id}}else if(!V[v]||v==='item'||v==='wish')v='dashboard';
   view=v;for(const k in V)$('v-'+k).hidden=k!==view;
-  $('add').hidden=view==='item'||view==='wish'||view==='settings';$('add').setAttribute('aria-label',view==='wishlist'?'Add to wishlist':'Add a product');
+  $('add').hidden=view==='item'||view==='wish'||view==='settings';$('add').setAttribute('aria-label',tr(view==='wishlist'?'Add to wishlist':'Add a product'));
   const tab=view==='item'?from:view==='wish'?'wishlist':view;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const y=view==='item'||view==='wish'||spage?0:pos[view]||0;moving=true;render();scrollTo(0,y);requestAnimationFrame(()=>requestAnimationFrame(()=>moving=false));
 };
 
 /* saving */
 let tt;
-const toast=(m,undo)=>{clearTimeout(tt);const t=$('toast');t.replaceChildren(document.createTextNode(m));if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}else t.append(document.createTextNode('\u00a0'));t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:4000)};
+const toast=(m,undo)=>{clearTimeout(tt);const t=$('toast');t.replaceChildren(document.createTextNode(tr(m)));if(undo){const b=document.createElement('button');b.textContent=tr('Undo');b.onclick=()=>{t.hidden=true;undo()};t.append(b)}else t.append(document.createTextNode('\u00a0'));t.hidden=false;tt=setTimeout(()=>t.hidden=true,undo?8000:4000)};
 const why=e=>e?.code==='quota_exceeded'?'Storage is full. Delete some products first.':e?.code==='invalid_argument'?'You don’t have permission to change this list.':'Not saved. Check your connection and try again.';
 const strip=({id,...d})=>d;
 const queue={};
 /* a weak phone signal: say so when a save takes long, try a dropped one again, and stop at once when offline */
-const slowly=p=>{const t=setTimeout(()=>{const m='Still saving. Your connection is slow, so keep this page open.',e=[['edit','ferr'],['wishd','werr'],['buyd','berr'],['prd','prerr']].find(d=>$(d[0]).open);if(e){$(e[1]).textContent=m;$(e[1]).hidden=false}else toast(m)},9000);return p.finally(()=>clearTimeout(t))};
+const slowly=p=>{const t=setTimeout(()=>{const m=tr('Still saving. Your connection is slow, so keep this page open.'),e=[['edit','ferr'],['wishd','werr'],['buyd','berr'],['prd','prerr']].find(d=>$(d[0]).open);if(e){$(e[1]).textContent=m;$(e[1]).hidden=false}else toast(m)},9000);return p.finally(()=>clearTimeout(t))};
 const once=async fn=>{if(!solo&&navigator.onLine===false)throw{code:'unavailable'};try{return await fn()}catch(e){if(e?.code!=='unavailable'||navigator.onLine===false)throw e;await new Promise(r=>setTimeout(r,700+Math.random()*600));return fn()}};
 const upload=b=>slowly(once(()=>assets.upload(b)));
 const put=(path,fn)=>{const p=(queue[path]||Promise.resolve()).catch(()=>{}).then(()=>{if(!db)throw{code:'unavailable'};return slowly(once(()=>fn(db.doc(path))))});queue[path]=p;return p};
@@ -752,7 +1336,7 @@ $('item').addEventListener('change',e=>{if(e.target.id!=='odate')return;const x=
   change(x,{opened:v},v?'Opened date saved':'Opened date removed')});
 /* use the piece that expires first; the next one starts unopened */
 const useOne=x=>{const p=live(x).sort((a,b)=>(a.expiry||'9').localeCompare(b.expiry||'9'))[0],n=stock(x)-1;
-  change(x,{opened:'',...(p.id?{buys:x.buys.map(b=>b.id===p.id?{...b,left:b.left-1}:b)}:{qty:(x.qty??1)-1})},`One finished, ${n} left`)};
+  change(x,{opened:'',...(p.id?{buys:x.buys.map(b=>b.id===p.id?{...b,left:b.left-1}:b)}:{qty:(x.qty??1)-1})},tr('One finished, {0} left',n))};
 $('buys').onclick=e=>{const b=e.target.closest('[data-p]'),x=items.find(i=>i.id===openId);if(!b||!x)return;const k=b.dataset.p;k==='+'?openBuy(x):k?openBuy(x,x.buys.find(p=>p.id===k)):openForm(x)};
 
 /* purchase form */
@@ -761,24 +1345,25 @@ let buy=null;
 const settle=(x,d)=>(x.status||'active')==='active'&&stock({...x,...d})<1?{...d,status:'finished',finishedOn:today()}:d;
 const BF=['bought','place','price','qty','left','expiry'];
 /* purchase place: a list of the places used so far, with Other for a new one */
+const opts=(h,a)=>`<option value="">${tr(h)}</option>`+a.map(t=>`<option value="${esc(t)}">${esc(tc(t))}</option>`).join('')+`<option value="+">${tr('Other|option')}</option>`;
 const placeBox=(s,i,list=places)=>{const v=$(i).value.trim(),a=uniq([v,...list()]),m=a.find(t=>low(t)===low(v))||'';
-  $(s).innerHTML='<option value="">Choose one</option>'+a.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')+'<option value="+">Other</option>';$(s).value=$(i).value=m;$(i).hidden=true};
+  $(s).innerHTML=opts('Choose one',a);$(s).value=$(i).value=m;$(i).hidden=true};
 /* a newly chosen packaging decides the icon, in place of one picked by hand before */
 const packed=()=>{if(form){form.icon='';fpic()}};
 [['c-place','f-place'],['bs-place','b-place'],['c-pack','f-pack',packed]].forEach(([s,i,then])=>{
   $(s).onchange=()=>{const v=$(s).value,o=v==='+';$(i).hidden=!o;$(i).value=o?'':v;if(o)$(i).focus();then?.()};
-  $(i).onchange=()=>{const v=low($(i).value),o=[...$(s).options].find(o=>o.value!=='+'&&o.value&&low(o.value)===v);if(o)$(i).value=o.value;then?.()}});
+  $(i).onchange=()=>{const v=low($(i).value),o=[...$(s).options].find(o=>o.value!=='+'&&o.value&&(low(o.value)===v||low(o.text)===v));if(o)$(i).value=o.value;then?.()}});
 const openBuy=(x,p,v)=>{
   buy={pid:x.id,id:p?.id||''};const d=v||(p?{...p}:{bought:today(),place:last(x).place,qty:1,left:1});
   BF.forEach(k=>$('b-'+k).value=d[k]??'');$('b-free').checked=!!d.free;$('b-price').disabled=!!d.free;
-  $('leftw').hidden=$('bdel').hidden=!p;$('bt').textContent=p?'Edit purchase':'Record a purchase';$('bname').textContent=[full(x),x.shade].filter(Boolean).join(', ');$('berr').hidden=true;
+  $('leftw').hidden=$('bdel').hidden=!p;$('bt').textContent=tr(p?'Edit purchase':'Record a purchase');$('bname').textContent=[full(x),x.shade].filter(Boolean).join(', ');$('berr').hidden=true;
   placeBox('bs-place','b-place');
   if(!$('buyd').open)$('buyd').showModal();$('buyd').scrollTop=0};
 $('buyd').addEventListener('close',()=>{if(!$('buyd').open)buy=null});
 $('b-free').onchange=()=>$('b-price').disabled=$('b-free').checked;
 let buying=false;
 $('bform').onsubmit=async e=>{e.preventDefault();if(buying)return;
-  const x=items.find(i=>i.id===buy.pid),bad=(m,id)=>{$('berr').textContent=m;$('berr').hidden=false;if(id)$(id).focus()};if(!x)return bad('This product was deleted.');
+  const x=items.find(i=>i.id===buy.pid),bad=(m,id)=>{$('berr').textContent=tr(m);$('berr').hidden=false;if(id)$(id).focus()};if(!x)return bad('This product was deleted.');
   const v={};BF.forEach(k=>v[k]=$('b-'+k).value.trim());const free=$('b-free').checked,price=v.price.replace(/,/g,'').replace(/^RM\s*/i,'');
   if(!free&&price&&!/^\d+(\.\d+)?$/.test(price))return bad('Enter the price as a number, such as 29.90.','b-price');
   if(!/^[1-9]\d{0,3}$/.test(v.qty))return bad('Enter the quantity as a whole number.','b-qty');
@@ -804,9 +1389,9 @@ const dropPhoto=(id,not)=>{if(id&&![...items,...wishes].some(i=>i.id!==not&&i.ph
 /* the photo menu works on a target: {photo:id, url, live(), set(blob), del(), sure} */
 let ph=null,cr=null;
 const PID=/^[\w.-]+$/;
-const pherr=m=>{$('pherr').textContent=m||'';$('pherr').hidden=!m};
+const pherr=m=>{$('pherr').textContent=tr(m||'');$('pherr').hidden=!m};
 const openPhoto=t=>{if(!assets)return toast('Photos can’t be changed here right now.');ph=t;const has=!!(t.url||PID.test(t.photo||''));
-  $('pht').textContent=has?'Edit photo':'Add a photo';$('phlib').lastChild.data=has?'Choose another from my phone':'Choose from my phone';$('phcam').lastChild.data=has?'Take a new picture':'Take a picture';
+  $('pht').textContent=tr(has?'Edit photo':'Add a photo');$('phlib').lastChild.data=tr(has?'Choose another from my phone':'Choose from my phone');$('phcam').lastChild.data=tr(has?'Take a new picture':'Take a picture');
   $('phcrop').hidden=$('phdel').hidden=!has;$('phmenu').hidden=false;$('phsure').hidden=true;pherr();$('phd').showModal()};
 /* a product or wish that is already saved: changes are stored at once */
 const savedPhoto=x=>({photo:x.photo,sure:true,live:()=>!!any(x.id),
@@ -818,7 +1403,7 @@ const formPhoto=(f,k,live,show)=>({photo:f.photo,url:f[k],live,
   del:async()=>{if(f[k])URL.revokeObjectURL(f[k]);f.photo='';f.blob=f[k]=null;show()}});
 /* draws a picture upright on a canvas; throws when it cannot be read */
 const paint=async b=>{const s0=typeof b==='string',u=s0?b:URL.createObjectURL(b);try{const i=new Image;i.src=u;await i.decode();const s=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*s));c.height=Math.max(1,Math.round(i.naturalHeight*s));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);if(s0)g.getImageData(0,0,1,1);return c}finally{if(!s0)URL.revokeObjectURL(u)}};
-const openCrop=(c,t,fresh)=>{cr={c,t,fresh,sq:false,edited:false};$('crt').textContent=fresh?'Crop or use as it is':'Crop photo';$('cruse').textContent=fresh?'Use photo':'Save crop';$('cruse').disabled=false;$('crerr').hidden=true;$('crsq').setAttribute('aria-pressed',false);$('phd').close();$('crd').showModal();whole();$('crd').scrollTop=0};
+const openCrop=(c,t,fresh)=>{cr={c,t,fresh,sq:false,edited:false};$('crt').textContent=tr(fresh?'Crop or use as it is':'Crop photo');$('cruse').textContent=tr(fresh?'Use photo':'Save crop');$('cruse').disabled=false;$('crerr').hidden=true;$('crsq').setAttribute('aria-pressed',false);$('phd').close();$('crd').showModal();whole();$('crd').scrollTop=0};
 const whole=()=>{cr.r={x:0,y:0,w:cr.c.width,h:cr.c.height};fit()};
 const fit=()=>{if(!cr)return;const {c}=cr,W=$('stage').parentElement.clientWidth-56,H=Math.max(180,innerHeight*.94-330);cr.k=Math.min(W/c.width,H/c.height);
   const v=$('crcan'),d=Math.min(2,devicePixelRatio||1);v.width=Math.round(c.width*cr.k*d);v.height=Math.round(c.height*cr.k*d);v.style.width=c.width*cr.k+'px';v.style.height=c.height*cr.k+'px';frame()};
@@ -843,10 +1428,10 @@ addEventListener('resize',()=>{if($('crd').open)fit()});
 $('crd').addEventListener('close',()=>{if(!$('crd').open&&!cr?.busy)cr=null});
 $('cruse').onclick=async()=>{const s=cr;if(!s||s.busy)return;const {c,r,t}=s,all=r.w>=c.width-1&&r.h>=c.height-1;
   if(!s.fresh&&all&&!s.turned)return $('crd').close();
-  s.busy=true;$('cruse').disabled=true;$('cruse').textContent='Saving…';$('crerr').hidden=true;
+  s.busy=true;$('cruse').disabled=true;$('cruse').textContent=tr('Saving…');$('crerr').hidden=true;
   try{const z=Math.min(1,1200/Math.max(r.w,r.h)),n=document.createElement('canvas');n.width=Math.max(1,Math.round(r.w*z));n.height=Math.max(1,Math.round(r.h*z));n.getContext('2d').drawImage(c,r.x,r.y,r.w,r.h,0,0,n.width,n.height);
     const b=await new Promise(f=>n.toBlob(f,'image/jpeg',.85));if(!b)throw 0;if(!t.live())throw 0;await t.set(b);if(cr===s){$('crd').close();cr=null}}
-  catch(e){const m=e?.code?why(e):'Not saved. Check your connection and try again.';if($('crd').open&&cr===s){$('crerr').textContent=m;$('crerr').hidden=false;$('cruse').disabled=false;$('cruse').textContent=s.fresh?'Use photo':'Save crop'}else toast(m)}
+  catch(e){const m=e?.code?why(e):'Not saved. Check your connection and try again.';if($('crd').open&&cr===s){$('crerr').textContent=tr(m);$('crerr').hidden=false;$('cruse').disabled=false;$('cruse').textContent=tr(s.fresh?'Use photo':'Save crop')}else toast(m)}
   finally{s.busy=false}};
 $('phcam').onclick=()=>{$('camfile').value='';$('camfile').click()};
 $('phlib').onclick=()=>{$('libfile').value='';$('libfile').click()};
@@ -864,13 +1449,13 @@ const uses=k=>{const kin=items.filter(x=>x.kind===form.kind),c=low($('f-category
   const mine=form.kind==='makeup'?ownSubs(c):[],near=c?kin.filter(x=>x.sub&&low(x.category)===c):[],known=mine.length&&c||ownCats(form.kind).some(v=>low(v)===c);
   return uniq([...mine,...(near.length?near:known?[]:kin).map(x=>x.sub)])};
 const combo=k=>{const a=uses(k),v=$('f-'+k).value.trim(),m=a.find(t=>t.toLowerCase()===v.toLowerCase())||v;if(m&&!a.includes(m))a.push(m);
-  $('c-'+k).innerHTML='<option value="">Choose one</option>'+a.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')+'<option value="+">Other</option>';$('c-'+k).value=$('f-'+k).value=m;$('f-'+k).hidden=true};
+  $('c-'+k).innerHTML=opts('Choose one',a);$('c-'+k).value=$('f-'+k).value=m;$('f-'+k).hidden=true};
 ['category','sub'].forEach(k=>$('c-'+k).onchange=()=>{const v=$('c-'+k).value,o=v==='+',i=$('f-'+k);i.hidden=!o;i.value=o?'':v;
   if(k==='category'&&$('f-sub').hidden){if(!uses('sub').includes($('f-sub').value))$('f-sub').value='';combo('sub')}
   if(o)i.focus();have();fpic()});
-const fkind=()=>{seg('fkind',form.kind,K.slice(1));$('subw').hidden=form.kind!=='makeup';$('shl').textContent=form.kind==='makeup'?'Shade':'Shade or scent';
+const fkind=()=>{seg('fkind',form.kind,K.slice(1));$('subw').hidden=form.kind!=='makeup';$('shl').textContent=tr(form.kind==='makeup'?'Shade':'Shade or scent');
   placeBox('c-place','f-place');placeBox('c-pack','f-pack',packs);combo('category');combo('sub');have();fpic()};
-const have=()=>{const t=(form.kind==='makeup'?$('f-sub').value:$('f-category').value).trim().toLowerCase(),a=t?active().filter(x=>x.kind===form.kind&&typ(x).toLowerCase()===t&&x.id!==form.id):[];$('have').hidden=!a.length||!!form.id;$('have').textContent=`You already have ${a.length} in use of this type: ${a.slice(0,3).map(x=>[full(x),x.shade].filter(Boolean).join(' ')).join(', ')}${a.length>3?' and more':''}.`};
+const have=()=>{const t=(form.kind==='makeup'?$('f-sub').value:$('f-category').value).trim().toLowerCase(),a=t?active().filter(x=>x.kind===form.kind&&typ(x).toLowerCase()===t&&x.id!==form.id):[];$('have').hidden=!a.length||!!form.id;$('have').textContent=tr('You already have {0} in use of this type: {1}'+(a.length>3?' and more.':'.'),a.length,a.slice(0,3).map(x=>[full(x),x.shade].filter(Boolean).join(' ')).join(', '))};
 const known=b=>items.find(x=>(x.brand||'').toLowerCase()===b.toLowerCase())?.brand||b;
 const twin=()=>{const b=$('f-brand').value.trim().toLowerCase(),n=bare($('f-name').value,b).toLowerCase(),s=$('f-shade').value.trim().toLowerCase();return form&&!form.id&&n?items.find(x=>!x.draft&&(b?x.name.toLowerCase()===n&&(x.brand||'').toLowerCase()===b:full(x).toLowerCase()===n)&&(x.shade||'').toLowerCase()===s):null};
 const same=()=>$('same').hidden=!twin();
@@ -879,13 +1464,13 @@ $('f-name').oninput=$('f-shade').oninput=$('f-brand').oninput=same;
 $('f-name').onchange=()=>{const n=$('f-name').value.trim();if(!$('f-brand').value.trim()){const b=[...new Set(items.map(x=>x.brand).filter(Boolean))].sort((a,b)=>b.length-a.length).find(b=>bare(n,b)!==n);if(b)$('f-brand').value=b}$('f-name').value=bare(n,$('f-brand').value);same()};
 $('sameb').onclick=()=>{const x=twin();if(!x)return;$('edit').close();location.hash='item-'+encodeURIComponent(x.id);openBuy(x)};
 const fdraw=()=>({kind:form.kind,category:$('f-category').value,sub:form.kind==='makeup'?$('f-sub').value:'',shade:$('f-shade').value,color:form.base.color||'',pack:$('f-pack').value,icon:form.icon});
-const fpic=()=>{$('photolab').hidden=!assets;if(!assets)$('fhint').hidden=true;const s=form.photoUrl||(/^[\w.-]+$/.test(form.photo||'')?src(form.photo):'');$('ficon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('fpic').replaceChildren(i)}else $('fpic').innerHTML=draw(fdraw());$('photolab').textContent=s?'Edit photo':'Add photo'};
+const fpic=()=>{$('photolab').hidden=!assets;if(!assets)$('fhint').hidden=true;const s=form.photoUrl||(/^[\w.-]+$/.test(form.photo||'')?src(form.photo):'');$('ficon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('fpic').replaceChildren(i)}else $('fpic').innerHTML=draw(fdraw());$('photolab').textContent=tr(s?'Edit photo':'Add photo')};
 const openForm=(x,vals)=>{
   form={id:x?.id||null,kind:x?.kind||(fl.kind==='Skincare'?'skincare':'makeup'),photo:x?.photo||'',icon:x?.icon||'',base:x?strip(x):{},blob:null};
   F.forEach(k=>$('f-'+k).value=x?.[k]??(k==='qty'?1:''));$('f-free').checked=!!x?.free;$('f-price').disabled=!!x?.free;
   $('f-fin').checked=!!x?.status&&x.status!=='active';$('f-travel').checked=!!x&&mini(x);
   if(vals){F.forEach(k=>$('f-'+k).value=vals[k]??'');$('f-free').checked=vals.free;$('f-price').disabled=vals.free;$('f-fin').checked=vals.fin;$('f-travel').checked=!!vals.travel;form.kind=vals.kind}
-  $('qh').textContent=form.base.buys?.length?'left from first purchase':'';$('edt').textContent=form.id?dr(x)?'Finish this draft':'Edit product':'Add a product';$('fdraft').hidden=!!form.id&&!dr(x);$('fhint').hidden=!!form.id||!assets;$('ferr').hidden=true;fkind();same();fpic();
+  $('qh').textContent=form.base.buys?.length?tr('left from first purchase'):'';$('edt').textContent=tr(form.id?dr(x)?'Finish this draft':'Edit product':'Add a product');$('fdraft').hidden=!!form.id&&!dr(x);$('fhint').hidden=!!form.id||!assets;$('ferr').hidden=true;fkind();same();fpic();
   if(!$('edit').open)$('edit').showModal();$('edit').scrollTop=0;
 };
 $('edit').addEventListener('close',()=>{if($('edit').open)return;if(form?.photoUrl)URL.revokeObjectURL(form.photoUrl);form=null});
@@ -894,13 +1479,13 @@ $('fkind').onclick=e=>{const v=e.target.dataset.v;if(v&&v!==form.kind){form.kind
 $('f-sub').oninput=$('f-category').oninput=have;
 $('f-free').onchange=()=>$('f-price').disabled=$('f-free').checked;
 $('photolab').onclick=()=>{const f=form;openPhoto(formPhoto(f,'photoUrl',()=>form===f,()=>{if(form===f){$('ferr').hidden=true;fpic()}}))};
-const fail=(m,id)=>{$('ferr').textContent=m;$('ferr').hidden=false;if(id)$(id).focus();else $('ferr').scrollIntoView({block:'center'})};
+const fail=(m,id)=>{$('ferr').textContent=tr(m);$('ferr').hidden=false;if(id)$(id).focus();else $('ferr').scrollIntoView({block:'center'})};
 let saving=false;
 $('form').onsubmit=e=>{e.preventDefault();saveForm(false)};
 $('fdraft').onclick=()=>saveForm(true);
 const saveForm=async draft=>{
   if(saving)return;const f=form,v={};F.forEach(k=>v[k]=$('f-'+k).value.trim());
-  v.brand=known(v.brand);v.name=bare(v.name,v.brand);
+  v.brand=known(v.brand);v.name=bare(v.name,v.brand);for(const k of['category','sub','pack','place'])v[k]=canon(v[k]);
   if(!draft&&!v.name)return fail(assets?'Enter a product name, or tap Save draft to finish later.':'Enter a product name.','f-name');
   if(draft&&!v.name&&!v.brand&&!f.photo&&!f.blob)return fail('Add a photo, a brand or a name first, so you can recognise this draft.');
   const free=$('f-free').checked,price=v.price.replace(/,/g,'').replace(/^RM\s*/i,'');
@@ -908,7 +1493,7 @@ const saveForm=async draft=>{
   if(v.qty&&!(f.base.buys?.length?/^\d{1,4}$/:/^[1-9]\d{0,3}$/).test(v.qty))return fail('Enter the quantity as a whole number.','f-qty');
   if(v.pao&&!/^[1-9]\d{0,2}$/.test(v.pao))return fail('Enter “use within” as a number of months, such as 12.','f-pao');
   if(v.opened&&v.opened>today())return fail('The opened date is in the future.','f-opened');
-  saving=true;$('fsave').disabled=$('fdraft').disabled=true;$('fsave').textContent='Saving…';
+  saving=true;$('fsave').disabled=$('fdraft').disabled=true;$('fsave').textContent=tr('Saving…');
   try{
     let photo=f.photo;
     if(f.blob){if(f.sent?.b!==f.blob)f.sent={b:f.blob,id:(await upload(f.blob)).id};photo=f.sent.id}
@@ -919,9 +1504,9 @@ const saveForm=async draft=>{
     const id=f.id||(f.nid=f.nid||db?.collection('items').doc().id);
     await write(id,r=>r.set(d));
     if(f.id&&f.base.photo!==photo)dropPhoto(f.base.photo,f.id);
-    $('edit').close();const mis=dr({...d,id})?missing(d):[];toast(draft?'Draft saved in Products':mis.length?`Saved as a draft, ${pl(mis.length,'detail')} missing`:f.id?'Changes saved':'Product added');
+    $('edit').close();const mis=dr({...d,id})?missing(d):[];toast(draft?'Draft saved in Products':mis.length?tr('Saved as a draft, {0} missing',pl(mis.length,'detail')):f.id?'Changes saved':'Product added');
   }catch(er){fail(er?.code?why(er):'Not saved. Check your connection and try again.')}
-  finally{saving=false;$('fsave').disabled=$('fdraft').disabled=false;$('fsave').textContent='Save product'}
+  finally{saving=false;$('fsave').disabled=$('fdraft').disabled=false;$('fsave').textContent=tr('Save product')}
 };
 
 /* wishlist forms */
@@ -930,24 +1515,24 @@ const WF=['brand','shade','name','type','price','notes'];
 /* types already used for this kind, in products or on the wishlist */
 const wtypes=()=>uniq([...(wf.kind==='makeup'?ownSubs():ownCats('skincare')),...[...items,...wishes].filter(x=>x.kind===wf.kind).map(x=>x.sub||x.category)]);
 const wfk=()=>{seg('wkind',wf.kind,K.slice(1));const a=wtypes(),v=$('w-type').value.trim(),m=a.find(t=>t.toLowerCase()===v.toLowerCase())||v;if(m&&!a.includes(m))a.push(m);
-  $('w-tsel').innerHTML='<option value="">Choose a type</option>'+a.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')+'<option value="+">Other</option>';$('w-tsel').value=$('w-type').value=m;$('w-type').hidden=true};
+  $('w-tsel').innerHTML=opts('Choose a type',a);$('w-tsel').value=$('w-type').value=m;$('w-type').hidden=true};
 $('w-tsel').onchange=()=>{const v=$('w-tsel').value,o=v==='+';$('w-type').hidden=!o;$('w-type').value=o?'':v;wpic();if(o)$('w-type').focus()};
 const wdraw=()=>({kind:wf.kind,sub:$('w-type').value,shade:$('w-shade').value,icon:wf.icon});
-const wpic=()=>{$('wphotolab').hidden=!assets;const s=wf.url||(/^[\w.-]+$/.test(wf.photo||'')?src(wf.photo):'');$('wicon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('wpic').replaceChildren(i)}else $('wpic').innerHTML=draw(wdraw());$('wphotolab').textContent=s?'Edit photo':'Add photo'};
+const wpic=()=>{$('wphotolab').hidden=!assets;const s=wf.url||(/^[\w.-]+$/.test(wf.photo||'')?src(wf.photo):'');$('wicon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('wpic').replaceChildren(i)}else $('wpic').innerHTML=draw(wdraw());$('wphotolab').textContent=tr(s?'Edit photo':'Add photo')};
 const openWish=(x,v)=>{
   wf={id:x?.id||null,kind:v?.kind||x?.kind||'makeup',photo:v?.photo??x?.photo??'',icon:v?.icon??x?.icon??'',blob:null};
   const d=v||{...x,type:x?.sub||x?.category};WF.forEach(k=>$('w-'+k).value=d[k]??'');
-  $('wprw').hidden=!!x;$('wdt').textContent=x?'Edit wishlist product':'Add to wishlist';$('wsave').textContent=x?'Save changes':'Save to wishlist';$('werr').hidden=true;
+  $('wprw').hidden=!!x;$('wdt').textContent=tr(x?'Edit wishlist product':'Add to wishlist');$('wsave').textContent=tr(x?'Save changes':'Save to wishlist');$('werr').hidden=true;
   wfk();wpic();
   if(!$('wishd').open)$('wishd').showModal();$('wishd').scrollTop=0};
 /* a close event can arrive after the dialog was opened again, so check first */
 $('wishd').addEventListener('close',()=>{if($('wishd').open)return;if(wf?.url)URL.revokeObjectURL(wf.url);wf=null});
 $('wkind').onclick=e=>{const v=e.target.dataset.v;if(v&&v!==wf.kind){wf.kind=v;$('w-type').value='';wfk();wpic()}};
 $('w-shade').onchange=()=>wpic();
-const werr=(m,id)=>{$('werr').textContent=m;$('werr').hidden=false;if(id)$(id).focus()};
+const werr=(m,id)=>{$('werr').textContent=tr(m);$('werr').hidden=false;if(id)$(id).focus()};
 $('wphotolab').onclick=()=>{const f=wf;openPhoto(formPhoto(f,'url',()=>wf===f,()=>{if(wf===f){$('werr').hidden=true;wpic()}}))};
 $('wform').onsubmit=async e=>{e.preventDefault();if(wbusy)return;const f=wf,v={};WF.forEach(k=>v[k]=$('w-'+k).value.trim());
-  v.brand=known(v.brand);v.name=bare(v.name,v.brand);const price=money(v.price);
+  v.brand=known(v.brand);v.name=bare(v.name,v.brand);v.type=canon(v.type);const price=money(v.price);
   if(!v.name&&!f.photo&&!f.blob)return werr(assets?'Enter a product name or add a photo.':'Enter a product name.','w-name');
   if(!f.id&&price&&!/^\d+(\.\d+)?$/.test(price))return werr('Enter the price as a number, such as 29.90.','w-price');
   wbusy=true;$('wsave').disabled=true;
@@ -962,10 +1547,10 @@ $('wform').onsubmit=async e=>{e.preventDefault();if(wbusy)return;const f=wf,v={}
 const openPrice=(x,p,v)=>{
   const l=pts(x).pop(),d=v||p||{date:today()};pf={wid:x.id,id:p?.id||''};
   $('p-price').value=d.price??'';$('p-date').value=d.date||'';
-  $('prt').textContent=p?'Edit price':'Record a price';$('prn').textContent=[full(x),x.shade].filter(Boolean).join(', ')+(l&&!p?`. Last price ${rm(l.price)} on ${nice(l.date)}.`:'');$('prdel').hidden=!p;$('prerr').hidden=true;
+  $('prt').textContent=tr(p?'Edit price':'Record a price');$('prn').textContent=[full(x),x.shade].filter(Boolean).join(', ')+(l&&!p?'. '+tr('Last price {0} on {1}.',rm(l.price),nice(l.date)):'');$('prdel').hidden=!p;$('prerr').hidden=true;
   if(!$('prd').open)$('prd').showModal();$('p-price').focus()};
 $('prd').addEventListener('close',()=>{if(!$('prd').open)pf=null});
-$('pform').onsubmit=async e=>{e.preventDefault();if(wbusy)return;const x=wishes.find(w=>w.id===pf.wid),bad=(m,id)=>{$('prerr').textContent=m;$('prerr').hidden=false;if(id)$(id).focus()};if(!x)return bad('This product was deleted.');
+$('pform').onsubmit=async e=>{e.preventDefault();if(wbusy)return;const x=wishes.find(w=>w.id===pf.wid),bad=(m,id)=>{$('prerr').textContent=tr(m);$('prerr').hidden=false;if(id)$(id).focus()};if(!x)return bad('This product was deleted.');
   const price=money($('p-price').value.trim()),date=$('p-date').value;
   if(!/^\d+(\.\d+)?$/.test(price))return bad('Enter the price as a number, such as 29.90.','p-price');
   if(!day(date))return bad('Choose the date you saw this price.','p-date');
@@ -1005,14 +1590,14 @@ $('app').addEventListener('click',e=>{
 
 /* settings */
 const setCfg=async c=>{useCfg(c);settings();cfgBusy++;try{await put('settings/app',r=>r.set({...cfg}))}catch(e){toast(e?.code==='unavailable'?'Saved on this device only for now.':why(e))}finally{cfgBusy--}};
-['look','mode','size','font'].forEach(k=>$('c-'+k).onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v&&v!==cfg[k])setCfg({...cfg,[k]:v})});
+['look','mode','size','font','lang'].forEach(k=>$('c-'+k).onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v&&v!==cfg[k])setCfg({...cfg,[k]:v})});
 $('c-soon').onchange=()=>setCfg({...cfg,soon:+$('c-soon').value});
 $('c-start').onchange=()=>setCfg({...cfg,start:$('c-start').value});
-$('creset').onclick=()=>{const old={...cfg};setCfg(DEF);toast('Settings reset',()=>setCfg(old))};
+$('creset').onclick=()=>{const old={...cfg};setCfg({...DEF,lang:cfg.lang});toast('Settings reset',()=>setCfg(old))};
 
 /* icon chooser: used by the product page, the wishlist page and both forms */
 let icDone=null;
-const openIcon=(x,done)=>{icDone=done;$('icons').innerHTML=[['','Automatic'],...Object.entries(ICONS)].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===(x.icon||'')}">${draw({...x,icon:k})}${l}</button>`).join('');$('icd').showModal();$('icd').scrollTop=0};
+const openIcon=(x,done)=>{icDone=done;$('icons').innerHTML=[['','Automatic'],...Object.entries(ICONS)].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===(x.icon||'')}">${draw({...x,icon:k})}${k?tc(l):tr(l)}</button>`).join('');$('icd').showModal();$('icd').scrollTop=0};
 $('icons').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;$('icd').close();icDone?.(b.dataset.k)};
 $('app').addEventListener('click',e=>{const b=e.target.closest('[data-ic]'),x=b&&any(b.dataset.ic);if(x)openIcon(x,k=>{if(k!==(x.icon||''))change(x,{icon:k},'Icon changed')})});
 $('ficon').onclick=()=>openIcon(fdraw(),k=>{if(form){form.icon=k;fpic()}});
@@ -1020,23 +1605,23 @@ $('wicon').onclick=()=>openIcon(wdraw(),k=>{if(wf){wf.icon=k;wpic()}});
 
 /* add or remove a category */
 const setOwn=async o=>{if(!ownReady)return 'Your categories are still loading. Try again in a moment.';const was=own;own=o;catList();ownBusy++;try{await put('settings/lists',r=>r.set(o));return ''}catch(e){own=was;catList();return why(e)}finally{ownBusy--}};
-const openCat=(c,v,what,pic)=>{const place=what===true,pack=what==='pack';cf={kind:catk,cat:c,place,pack};$('catpicw').hidden=!pack;if(pack){$('catpic').innerHTML='<option value="">Automatic, by product type</option>'+Object.entries(ICONS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');$('catpic').value=pic||''}$('catt').textContent=pack?'Add a packaging type':place?'Add a purchase place':c?`Add a sub-category to ${c}`:`Add a ${catk} category`;$('catl').textContent=pack?'Name of the packaging':place?'Name of the shop':c?'Sub-category name':'Category name';$('catname').value=v||'';$('caterr').hidden=true;if(!$('catd').open)$('catd').showModal();$('catname').focus()};
+const openCat=(c,v,what,pic)=>{const place=what===true,pack=what==='pack';cf={kind:catk,cat:c,place,pack};$('catpicw').hidden=!pack;if(pack){$('catpic').innerHTML=`<option value="">${tr('Automatic, by product type')}</option>`+Object.entries(ICONS).map(([k,l])=>`<option value="${k}">${tc(l)}</option>`).join('');$('catpic').value=pic||''}$('catt').textContent=pack?tr('Add a packaging type'):place?tr('Add a purchase place'):c?tr('Add a sub-category to {0}',tc(c)):tr(`Add a ${catk} category`);$('catl').textContent=tr(pack?'Name of the packaging':place?'Name of the shop':c?'Sub-category name':'Category name');$('catname').value=v||'';$('caterr').hidden=true;if(!$('catd').open)$('catd').showModal();$('catname').focus()};
 $('catd').addEventListener('close',()=>{if(!$('catd').open)cf=null});
 $('catkind').onclick=e=>{const v=e.target.dataset.v;if(v){catk=v;catList()}};
 $('catadd').onclick=()=>openCat('');
 $('placeadd').onclick=()=>openCat('','',true);
 $('packadd').onclick=()=>openCat('','','pack');
-$('packs').onclick=async e=>{const p=e.target.closest('[data-rk]')?.dataset.rk;if(!p)return;const was=own,m=await setOwn({...own,packs:own.packs.filter(z=>low(z.name)!==low(p))});toast(m||`${p} removed`,m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
-$('places').onclick=async e=>{const p=e.target.closest('[data-rp]')?.dataset.rp;if(!p)return;const was=own,m=await setOwn({...own,places:own.places.filter(z=>low(z.name)!==low(p))});toast(m||`${p} removed`,m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
+$('packs').onclick=async e=>{const p=e.target.closest('[data-rk]')?.dataset.rk;if(!p)return;const was=own,m=await setOwn({...own,packs:own.packs.filter(z=>low(z.name)!==low(p))});toast(m||tr('{0} removed',tc(p)),m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
+$('places').onclick=async e=>{const p=e.target.closest('[data-rp]')?.dataset.rp;if(!p)return;const was=own,m=await setOwn({...own,places:own.places.filter(z=>low(z.name)!==low(p))});toast(m||tr('{0} removed',tc(p)),m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
 $('cats').onclick=async e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-rm]');if(a)return openCat(a.dataset.add);if(!d)return;
   const was=own,c=low(d.dataset.rm),s=d.dataset.s,k=catk,m=await setOwn(s?{...own,subs:own.subs.filter(z=>!(low(z.cat)===c&&low(z.name)===low(s)))}:{...own,cats:own.cats.filter(z=>!(z.kind===k&&low(z.name)===c)),subs:k==='makeup'?own.subs.filter(z=>low(z.cat)!==c):own.subs});
-  toast(m||`${s||d.dataset.rm} removed`,m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
-$('catform').onsubmit=async e=>{e.preventDefault();if($('catsave').disabled)return;const f=cf,n=$('catname').value.trim().replace(/\s+/g,' '),bad=m=>{$('caterr').textContent=m;$('caterr').hidden=false;$('catname').focus()};
+  toast(m||tr('{0} removed',tc(s||d.dataset.rm)),m?null:async()=>{const m=await setOwn(was);if(m)toast(m)})};
+$('catform').onsubmit=async e=>{e.preventDefault();if($('catsave').disabled)return;const f=cf,n=canon($('catname').value.trim().replace(/\s+/g,' ')),bad=m=>{$('caterr').textContent=tr(m);$('caterr').hidden=false;$('catname').focus()};
   if(!n)return bad('Enter a name.');
   const kin=items.filter(x=>x.kind===f.kind),there=f.pack?[...Object.values(ICONS),...own.packs.map(p=>p.name)]:f.place?places():f.cat?[...ownSubs(f.cat),...kin.filter(x=>low(x.category)===low(f.cat)).map(x=>x.sub)]:[...ownCats(f.kind),...kin.map(x=>x.category)];
-  if(there.some(v=>low(v)===low(n)))return bad(`${n} is already in this list.`);
+  if(there.some(v=>low(v)===low(n)))return bad(tr('{0} is already in this list.',tc(n)));
   $('catsave').disabled=true;const m=await setOwn(f.pack?{...own,packs:[...own.packs,{name:n,icon:$('catpic').value}]}:f.place?{...own,places:[...own.places,{name:n}]}:f.cat?{...own,subs:[...own.subs,{cat:f.cat,name:n}]}:{...own,cats:[...own.cats,{kind:f.kind,name:n}]});$('catsave').disabled=false;
-  if(m)return bad(m);$('catd').close();toast(`${n} added`)};
+  if(m)return bad(m);$('catd').close();toast(tr('{0} added',tc(n)))};
 
 /* controls */
 $('kind').onclick=e=>{const v=e.target.dataset.v;if(v){fl.kind=v==='all'?'':K.find(k=>k[0]===v)[1];fl.typ='';products()}};
@@ -1066,7 +1651,7 @@ let shownDay=today();const newDay=()=>{if(today()!==shownDay){shownDay=today();r
 setInterval(newDay,20000);for(const e of['focus','pageshow'])addEventListener(e,newDay);
 
 /* start */
-const net=m=>{$('net').hidden=!m;$('netmsg').textContent=m||''};
+const net=m=>{$('net').hidden=!m;$('netmsg').textContent=tr(m||'')};
 let back=null,wback=null,wnote=null;
 const start=h=>{
   if(h?.q)$('q').value=h.q;if(h?.fl)fl=h.fl;if(h?.c){cid=h.c[0];cwas=h.c[1];$('comment').value=h.c[2]}
@@ -1087,7 +1672,7 @@ addEventListener('pagehide',keepForm);document.addEventListener('visibilitychang
 const unfinished=()=>{try{const k=JSON.parse(localStorage.getItem(FORM)||'null');if(!k||Date.now()-k.t>864e5)return null;return k}catch{return null}};
 const begin=h=>{const k=h?.form||h?.w||h?.b?null:unfinished();if(!k)return start(h);
   if(k.h&&k.h!==location.hash)history.replaceState(null,'',k.h);start({...h,...k.s});touched=true;
-  const m='This is what you were filling in before the page closed.'+(k.lost?' Please add the photo again.':'')+' Save it, or close it to throw it away.';
+  const m=['This is what you were filling in before the page closed.',k.lost?'Please add the photo again.':'','Save it, or close it to throw it away.'].filter(Boolean).map(s=>tr(s)).join(' ');
   if(form){form.nid=k.nid;$('ferr').textContent=m;$('ferr').hidden=false}else if(k.s.w){wnote={m,nid:k.nid}}};
 if(!solo)addEventListener('offline',()=>net('You are offline. You can look around, but nothing new can be saved until you are connected.'));
 addEventListener('online',()=>net(''));
@@ -1097,7 +1682,7 @@ hot?.ready?hot.ready(begin):begin(hot?.data);
   const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
   use('assets').then(a=>{assets=a;render();if(form)fpic();if(wf)wpic()});
   db=await use('db');
-  if(!db){clearTimeout(late);$('count').textContent='Your products could not be opened.';return net(solo?'This phone did not let the app open its storage. Close other copies of the app, and do not use a private window.':'Sign in to Claude and open this page again to see your products.')}
+  if(!db){clearTimeout(late);$('count').textContent=tr('Your products could not be opened.');return net(solo?'This phone did not let the app open its storage. Close other copies of the app, and do not use a private window.':'Sign in to Claude and open this page again to see your products.')}
   db.doc('settings/lists').onSnapshot(s=>{ownReady=true;if(ownBusy)return;useOwn(s.exists?s.data():null);if(view==='settings')settings();else if(own.packs.length)render()},()=>{});
   db.doc('settings/app').onSnapshot(s=>{if(!s.exists||cfgBusy)return;const o=JSON.stringify(cfg);useCfg(s.data());if(JSON.stringify(cfg)!==o)render()},()=>{});
   db.collection('wishes').limit(1000).onSnapshot(s=>{
@@ -1116,9 +1701,9 @@ hot?.ready?hot.ready(begin):begin(hot?.data);
 <script>
 {
 const el=i=>document.getElementById(i),K='cosmetics-backup';let got=null;
-const say=m=>{el('bkerr').textContent=m||'';el('bkerr').hidden=!m};
-const last=()=>{let t;try{t=+localStorage.getItem(K)}catch{}const n=t?Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5+.1):-1;el('bklast').textContent=n<0?'No backup saved from this phone yet.':n===0?'Last backup: today':n===1?'Last backup: yesterday':`Last backup: ${n} days ago`};
-last();addEventListener('hashchange',()=>{last();got=null;el('bkask').hidden=el('wpask').hidden=true;say()});document.addEventListener('visibilitychange',last);
+const say=m=>{el('bkerr').textContent=tr(m||'');el('bkerr').hidden=!m};
+const last=()=>{let t;try{t=+localStorage.getItem(K)}catch{}const n=t?Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5+.1):-1;el('bklast').textContent=n<0?tr('No backup saved from this phone yet.'):n===0?tr('Last backup: today'):n===1?tr('Last backup: yesterday'):tr('Last backup: {0} days ago',n)};
+last();addEventListener('hashchange',()=>{last();got=null;el('bkask').hidden=el('wpask').hidden=true;say()});document.addEventListener('visibilitychange',last);addEventListener('language',last);
 el('bksave').onclick=async()=>{say();const b=el('bksave');b.disabled=true;
   try{const d=new Date,f=new File([await backup.make()],`cosmetics-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,{type:'application/json'});
     let shared=false;
@@ -1128,27 +1713,27 @@ el('bksave').onclick=async()=>{say();const b=el('bksave');b.disabled=true;
   }catch{say('The backup file could not be made. Please try again.')}finally{b.disabled=false}};
 el('bkopen').onclick=()=>{say();el('bkfile').value='';el('bkfile').click()};
 el('bkfile').onchange=async()=>{const f=el('bkfile').files[0];if(!f)return;el('bkask').hidden=true;
-  try{got=await backup.read(f);const n=backup.count(),m=got.made?new Date(got.made).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';el('bkmsg').textContent=`This file has ${got.items} products, ${got.wishes} on the wishlist and ${got.p.length} photos${m?', saved on '+m:''}. `+(n?`It will replace the ${n} products on this phone now.`:'Bring them into this phone?');el('bkyes').textContent=n?'Yes, replace':'Yes, bring them in';el('bkask').hidden=false;el('bkask').scrollIntoView({block:'center'})}
+  try{got=await backup.read(f);const n=backup.count(),m=got.made?new Date(got.made).toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'}):'—';el('bkmsg').textContent=tr('This file has {0} products, {1} on the wishlist and {2} photos, saved on {3}.',got.items,got.wishes,got.p.length,m)+' '+(n?tr('It will replace the {0} products on this phone now.',n):tr('Bring them into this phone?'));el('bkyes').textContent=tr(n?'Yes, replace':'Yes, bring them in');el('bkask').hidden=false;el('bkask').scrollIntoView({block:'center'})}
   catch{got=null;say('This is not a backup file from this app. Nothing was changed.')}};
 el('bkno').onclick=()=>{got=null;el('bkask').hidden=true};
 el('bkyes').onclick=async()=>{if(!got)return;el('bkyes').disabled=true;try{await backup.put(got);location.hash='dashboard';location.reload()}catch{say('It could not be brought in, so nothing was changed. The phone may be out of space.')}finally{el('bkyes').disabled=false}};
 const armed=()=>el('wpyes').disabled=!el('wpok').checked;
-el('wpopen').onclick=async()=>{el('wperr').hidden=true;el('wpmsg').textContent=`This deletes all ${backup.count()} products, ${backup.wishes()} on the wishlist, ${await backup.photos()} photos and your settings from this phone. It cannot be undone.`;el('wpok').checked=false;armed();el('wpask').hidden=false;el('wpask').scrollIntoView({block:'center'})};
+el('wpopen').onclick=async()=>{el('wperr').hidden=true;el('wpmsg').textContent=tr('This deletes all {0} products, {1} on the wishlist, {2} photos and your settings from this phone. It cannot be undone.',backup.count(),backup.wishes(),await backup.photos());el('wpok').checked=false;armed();el('wpask').hidden=false;el('wpask').scrollIntoView({block:'center'})};
 el('wpok').onchange=armed;el('wpno').onclick=()=>el('wpask').hidden=true;el('wpbk').onclick=()=>el('bksave').click();
 el('wpyes').onclick=async()=>{if(!el('wpok').checked)return;el('wpyes').disabled=true;try{await backup.wipe();location.hash='dashboard';location.reload()}catch{el('wperr').hidden=false;armed()}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 {
 const el=i=>document.getElementById(i),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-const step=a=>`<ol class="steps">${a.map(s=>`<li>${s}</li>`).join('')}</ol>`,copy='<button class="btn main" id="iccopy" style="width:100%;margin-top:10px">Copy the link</button><p class="soft" id="iclink" style="margin-top:8px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></p>',bk='<a class="btn" href="#settings-backup" style="display:grid;place-items:center;margin-top:10px;text-decoration:none;color:inherit">Open Backup</a>';
+const step=a=>`<ol class="steps">${a.map(s=>`<li>${s}</li>`).join('')}</ol>`,copy=()=>`<button class="btn main" id="iccopy" style="width:100%;margin-top:10px">${tr('Copy the link')}</button><p class="soft" id="iclink" style="margin-top:8px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></p>`,bk=()=>`<a class="btn" href="#settings-backup" style="display:grid;place-items:center;margin-top:10px;text-decoration:none;color:inherit">${tr('Open Backup')}</a>`;
 const draw=()=>{const c=appIcon.cur(),n=appIcon.name();
-  el('icpick').innerHTML=appIcon.names.map((t,i)=>`<button data-i="${i+1}" aria-pressed="${String(i+1)===c}"><img src="icon-${i+1}-180.png" alt="" width="52" height="52">${t}</button>`).join('');
-  el('ichow').innerHTML=ios&&home?`<h2>Put the ${n} icon on your iPhone</h2><p class="soft" style="margin-top:6px">iPhone only sets the icon when an app is added to the home screen, so add it once more. The new icon opens an empty app, so bring your products along with a backup.</p>`+step([`Save a backup file to Files.${bk}`,`Copy this link, open <b>Safari</b> and paste it.${copy}`,'In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.','Open the app from the <b>new</b> icon. Go to Settings, Backup, <b>Bring back a backup file</b>.','Check that your products are there. Only then delete the old icon.'])
-  :ios?`<h2>Put the ${n} icon on your iPhone</h2>`+step(['Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.','Check that the picture is the one you chose, then tap <b>Add</b>.'])+'<p class="soft" style="margin-top:12px">Already have this app on your home screen? Save a backup file there first. The new icon opens an empty app, and the backup brings your products in. Delete the old icon only after that.</p>'
-  :`<h2>Put the ${n} icon on your phone</h2>`+step(['Not on your home screen yet? Open your browser’s menu and tap <b>Add to Home screen</b> or <b>Install app</b>.','Already there? The icon may change by itself after a day or so. If it does not, save a backup file first, then remove the app and add it again.'])+bk;
-  if(el('iccopy')){el('iclink').textContent=appIcon.link();el('iccopy').onclick=async()=>{try{await navigator.clipboard.writeText(appIcon.link());el('iccopy').textContent='Copied. Now open Safari'}catch{el('iccopy').textContent='Press and hold the link below to copy it'}}}};
+  el('icpick').innerHTML=appIcon.names.map((t,i)=>`<button data-i="${i+1}" aria-pressed="${String(i+1)===c}"><img src="icon-${i+1}-180.png" alt="" width="52" height="52">${tr(t+'|icon')}</button>`).join('');
+  el('ichow').innerHTML=ios&&home?`<h2>${tr('Put the {0} icon on your iPhone',n)}</h2><p class="soft" style="margin-top:6px">${tr('iPhone only sets the icon when an app is added to the home screen, so add it once more. The new icon opens an empty app, so bring your products along with a backup.')}</p>`+step([tr('Save a backup file to Files.')+bk(),tr('Copy this link, open <b>Safari</b> and paste it.')+copy(),tr('In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.'),tr('Open the app from the <b>new</b> icon. Go to Settings, Backup, <b>Bring back a backup file</b>.'),tr('Check that your products are there. Only then delete the old icon.')])
+  :ios?`<h2>${tr('Put the {0} icon on your iPhone',n)}</h2>`+step([tr('Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.'),tr('Check that the picture is the one you chose, then tap <b>Add</b>.')])+`<p class="soft" style="margin-top:12px">${tr('Already have this app on your home screen? Save a backup file there first. The new icon opens an empty app, and the backup brings your products in. Delete the old icon only after that.')}</p>`
+  :`<h2>${tr('Put the {0} icon on your phone',n)}</h2>`+step([tr('Not on your home screen yet? Open your browser’s menu and tap <b>Add to Home screen</b> or <b>Install app</b>.'),tr('Already there? The icon may change by itself after a day or so. If it does not, save a backup file first, then remove the app and add it again.')])+bk();
+  if(el('iccopy')){el('iclink').textContent=appIcon.link();el('iccopy').onclick=async()=>{try{await navigator.clipboard.writeText(appIcon.link());el('iccopy').textContent=tr('Copied. Now open Safari')}catch{el('iccopy').textContent=tr('Press and hold the link below to copy it')}}}};
 el('icpick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){appIcon.set(b.dataset.i);draw();el('icpick').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
-draw();addEventListener('hashchange',draw);
+draw();addEventListener('hashchange',draw);addEventListener('language',draw);
 }
 </script>
 </body>
