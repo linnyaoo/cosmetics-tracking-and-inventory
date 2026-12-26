@@ -124,7 +124,7 @@ textarea{min-height:76px;resize:vertical;display:block}
 .stars{display:flex;gap:2px;margin:4px 0 14px -8px}
 .stars button{width:48px;height:48px;display:grid;place-items:center}
 .stars svg{width:34px;height:34px;fill:none;stroke:var(--red);stroke-width:1.5;stroke-linejoin:round}
-.stars .on svg{fill:var(--red)}
+.stars .lit svg{fill:var(--red)}
 .item{display:grid;gap:36px 48px;padding-block:22px}
 @media(min-width:760px){.item{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .pie{display:grid;gap:20px 48px;align-items:center;padding-block:20px 30px}
@@ -620,7 +620,7 @@ const item=()=>{
   setHtml('item',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}${dr(x)?`<div style="margin-top:8px">${drt(x)}${missing(x).length?`<p class="soft" style="font-size:calc(15px*var(--f));margin-top:2px">Still to add: ${missing(x).join(', ')}.</p>`:''}</div>`:''}${on&&raw(x)?'':`<p class="tag ${tone(x)}" style="font-size:calc(17px*var(--f));margin-top:8px">${esc(on?when(x):ended(x))}</p>`}
 <dl>${f.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b||no)}</dd>`).join('')}</dl>${dr(x)?`<div class="acts" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)"><button class="btn main" data-a="edit">Add the details</button>${x.name?'<button class="btn" data-a="done">That’s all I know</button>':''}</div>`:''}<div class="acts">${on?`<button class="btn ${dr(x)?'':'main'}" data-a="finish">${S>1?'Finished one':'Finished'}</button><button class="btn" data-a="discard">${S>1?'Threw all away':'Threw away'}</button><button class="btn" data-a="travel">${mini(x)?'Mark as full size':'Mark as travel size'}</button><label class="btn od">Opened date${x.opened?`<small>${nice(x.opened)}</small>`:''}<input type="date" id="odate" aria-label="Opened date" max="${today()}" value="${esc(x.opened||'')}"></label>`:'<button class="btn main" data-a="restore" style="grid-column:1/-1">Back to shelf</button>'}</div><div class="acts" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn" data-a="edit">Edit</button><button class="btn" data-a="delete">Delete</button></div>`);
   setHtml('buys',`<div class="gh" style="margin-top:0"><h2>Purchases</h2><span>${B.length===1?'Bought once':'Bought '+B.length+' times'}</span></div>${B.map((p,i)=>({p,i})).sort((a,b)=>(b.p.bought||'').localeCompare(a.p.bought||'')||b.i-a.i).map(({p})=>`<button class="buy" data-p="${esc(p.id)}"><span><b>${nice(p.bought)||(p.free?'Free gift':'Date untraceable')}</b><small>${esc([p.place,p.qty>1?p.qty+' pieces':'',nice(p.expiry)?'expires '+nice(p.expiry):'expiry untraceable',B.length>1&&on?(p.left>0?p.left+' left':'finished'):''].filter(Boolean).join(' · '))}</small></span><b>${p.free?'Free':typeof p.price==='number'?rm(p.price):'No price'}</b></button>`).join('')}<button class="btn" data-p="+" style="margin-top:14px">Record another purchase</button>`);
-  setHtml('stars',[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n<=(x.rating||0)?'on':''}" aria-pressed="${n===x.rating}" aria-label="${pl(n,'star')}">${star}</button>`).join(''));
+  setHtml('stars',[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n<=(x.rating||0)?'lit':''}" aria-pressed="${n===x.rating}" aria-label="${pl(n,'star')}">${star}</button>`).join(''));
   const c=x.comment||'';if(cid!==x.id||$('comment').value===cwas){if($('comment').value!==c)$('comment').value=c}cid=x.id;cwas=c;
 };
 
