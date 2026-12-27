@@ -473,7 +473,7 @@ window.backup={
 <div class="w" id="photow"><div class="row"><div class="pic" id="fpic" style="flex:none"></div><button type="button" class="btn" id="photolab">Add photo</button><button type="button" class="btn" id="ficon">Choose icon</button></div></div>
 <p class="w soft" id="fhint" style="font-size:calc(14px*var(--f))">Short of time? Add a photo and tap Save draft. You can fill in the rest later.</p>
 <div class="seg w" id="fkind" style="margin:0"></div>
-<label class="f">Brand<input id="f-brand" autocomplete="off"></label>
+<label class="f">Brand<input id="f-brand" autocomplete="off" autocapitalize="characters"></label>
 <label class="f"><span id="shl">Shade</span><input id="f-shade" autocomplete="off"></label>
 <label class="f w">Product name <small>without the brand</small><input id="f-name" autocomplete="off"></label>
 <div><label class="f">Category<select id="c-category"></select></label><input id="f-category" aria-label="New category" placeholder="Type it here" autocomplete="off" style="margin-top:8px" hidden></div>
@@ -514,7 +514,7 @@ window.backup={
 <div class="body">
 <div class="w" id="wphotow"><div class="row"><div class="pic" id="wpic" style="flex:none"></div><button type="button" class="btn" id="wphotolab">Add photo</button><button type="button" class="btn" id="wicon">Choose icon</button></div></div>
 <div class="seg w" id="wkind" style="margin:0"></div>
-<label class="f">Brand<input id="w-brand" autocomplete="off"></label>
+<label class="f">Brand<input id="w-brand" autocomplete="off" autocapitalize="characters"></label>
 <label class="f">Shade or scent<input id="w-shade" autocomplete="off"></label>
 <label class="f w">Product name <small>without the brand</small><input id="w-name" autocomplete="off"></label>
 <div><label class="f">Product type<select id="w-tsel"></select></label><input id="w-type" aria-label="New product type" placeholder="Type it here" autocomplete="off" style="margin-top:8px" hidden></div>
@@ -1160,6 +1160,7 @@ const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m
 const nice=s=>{const d=day(s);return d?d.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'}):''};
 const addM=(s,n)=>{const d=day(s);if(!d)return'';const t=new Date(d.getFullYear(),d.getMonth()+n,1);t.setDate(Math.min(d.getDate(),new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return iso(t)};
 /* the sheet repeats the brand at the start of the product name; show it once */
+const big=s=>String(s||'').toUpperCase();
 const bare=(n,b)=>{n=String(n||'').trim();b=String(b||'').trim();const k=s=>s.toLowerCase().replace(/[’‘]/g,"'");return b&&k(n).startsWith(k(b)+' ')?n.slice(b.length).trim()||n:n};
 const nm=x=>x.name||tr('Unnamed product');
 const full=x=>[x.brand,nm(x)].filter(Boolean).join(' ');
@@ -1691,7 +1692,9 @@ const combo=k=>{const a=uses(k),v=$('f-'+k).value.trim(),m=a.find(t=>t.toLowerCa
 const fkind=()=>{seg('fkind',form.kind,K.slice(1));$('subw').hidden=form.kind!=='makeup';$('shl').textContent=tr(form.kind==='makeup'?'Shade':'Shade or scent');
   placeBox('c-place','f-place');placeBox('c-pack','f-pack',packs);combo('category');combo('sub');have();fpic()};
 const have=()=>{const t=(form.kind==='makeup'?$('f-sub').value:$('f-category').value).trim().toLowerCase(),a=t?active().filter(x=>x.kind===form.kind&&typ(x).toLowerCase()===t&&x.id!==form.id):[];$('have').hidden=!a.length||!!form.id;$('have').textContent=tr('You already have {0} in use of this type: {1}'+(a.length>3?' and more.':'.'),a.length,a.slice(0,3).map(x=>[full(x),x.shade].filter(Boolean).join(' ')).join(', '))};
-const known=b=>items.find(x=>(x.brand||'').toLowerCase()===b.toLowerCase())?.brand||b;
+/* brands are always in capitals; wait for a Korean, Chinese or Thai keyboard to finish its word first */
+const caps=e=>{const i=e.target,v=big(i.value);if(e.isComposing||v===i.value)return;const a=i.selectionStart,b=i.selectionEnd,l=v.length-i.value.length;i.value=v;i.setSelectionRange(a+l,b+l)};
+for(const i of['f-brand','w-brand'])for(const t of['input','compositionend','change'])$(i).addEventListener(t,caps);
 const twin=()=>{const b=$('f-brand').value.trim().toLowerCase(),n=bare($('f-name').value,b).toLowerCase(),s=$('f-shade').value.trim().toLowerCase();return form&&!form.id&&n?items.find(x=>!x.draft&&(b?x.name.toLowerCase()===n&&(x.brand||'').toLowerCase()===b:full(x).toLowerCase()===n)&&(x.shade||'').toLowerCase()===s):null};
 const same=()=>$('same').hidden=!twin();
 $('f-shade').onchange=()=>fpic();
@@ -1720,7 +1723,7 @@ $('form').onsubmit=e=>{e.preventDefault();saveForm(false)};
 $('fdraft').onclick=()=>saveForm(true);
 const saveForm=async draft=>{
   if(saving)return;const f=form,v={};F.forEach(k=>v[k]=$('f-'+k).value.trim());
-  v.brand=known(v.brand);v.name=bare(v.name,v.brand);for(const k of['category','sub','pack','place'])v[k]=canon(v[k]);
+  v.brand=big(v.brand);v.name=bare(v.name,v.brand);for(const k of['category','sub','pack','place'])v[k]=canon(v[k]);
   if(!draft&&!v.name)return fail(assets?'Enter a product name, or tap Save draft to finish later.':'Enter a product name.','f-name');
   if(draft&&!v.name&&!v.brand&&!f.photo&&!f.blob)return fail('Add a photo, a brand or a name first, so you can recognise this draft.');
   const free=$('f-free').checked,price=v.price.replace(/,/g,'').replace(/^RM\s*/i,'');
@@ -1770,7 +1773,7 @@ $('w-shade').onchange=()=>wpic();
 const werr=(m,id)=>{$('werr').textContent=tr(m);$('werr').hidden=false;if(id)$(id).focus()};
 $('wphotolab').onclick=()=>{const f=wf;openPhoto(formPhoto(f,'url',()=>wf===f,()=>{if(wf===f){$('werr').hidden=true;wpic()}}))};
 $('wform').onsubmit=async e=>{e.preventDefault();if(wbusy)return;const f=wf,v={};WF.forEach(k=>v[k]=$('w-'+k).value.trim());
-  v.brand=known(v.brand);v.name=bare(v.name,v.brand);v.type=canon(v.type);const price=money(v.price);
+  v.brand=big(v.brand);v.name=bare(v.name,v.brand);v.type=canon(v.type);const price=money(v.price);
   if(!v.name&&!f.photo&&!f.blob)return werr(assets?'Enter a product name or add a photo.':'Enter a product name.','w-name');
   if(!f.id&&price&&!/^\d+(\.\d+)?$/.test(price))return werr('Enter the price as a number, such as 29.90.','w-price');
   wbusy=true;$('wsave').disabled=true;
@@ -1925,13 +1928,13 @@ hot?.ready?hot.ready(begin):begin(hot?.data);
   db.doc('settings/app').onSnapshot(s=>{if(!s.exists||cfgBusy)return;const o=JSON.stringify(cfg);useCfg(s.data());if(JSON.stringify(cfg)!==o)render()},()=>{});
   db.collection('wishes').limit(1000).onSnapshot(s=>{
     if(s.metadata.fromCache&&s.empty)return;
-    wishes=s.docs.map(d=>({...d.data(),id:d.id}));wloaded=true;if(view==='wishlist'||view==='wish')render();
+    wishes=s.docs.map(d=>({...d.data(),id:d.id,brand:big(d.data().brand)}));wloaded=true;if(view==='wishlist'||view==='wish')render();
     if(wback){const b=wback,x=wishes.find(w=>w.id===(b.pid||b.id));wback=null;if(b.pid){if(x)openPrice(x,b.id?x.prices.find(p=>p.id===b.id):null,b.v)}else if(x||!b.id){openWish(x||null,b.v);if(wnote){wf.nid=wnote.nid;$('werr').textContent=wnote.m;$('werr').hidden=false;wnote=null}}}
   },()=>net('The connection to your wishlist was lost. Close this page and open it again.'));
   db.collection('items').limit(1000).onSnapshot(s=>{
     if(s.metadata.fromCache&&s.empty)return;
     if(!s.metadata.fromCache){clearTimeout(late);net('')}
-    items=s.docs.map(d=>({...d.data(),id:d.id,name:bare(d.data().name,d.data().brand)}));loaded=true;render();if(back){const b=back,x=items.find(i=>i.id===b.pid);back=null;if(x)openBuy(x,b.id?x.buys?.find(p=>p.id===b.id):null,b.v)}
+    items=s.docs.map(d=>({...d.data(),id:d.id,brand:big(d.data().brand),name:bare(d.data().name,d.data().brand)}));loaded=true;render();if(back){const b=back,x=items.find(i=>i.id===b.pid);back=null;if(x)openBuy(x,b.id?x.buys?.find(p=>p.id===b.id):null,b.v)}
   },()=>{clearTimeout(late);net('The connection to your products was lost. Close this page and open it again.')});
 })();
 }
