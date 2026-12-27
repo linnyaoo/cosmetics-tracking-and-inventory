@@ -247,7 +247,7 @@ summary span{font-weight:400;color:var(--soft)}
 --ib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4.500L7.500 12l7.500 7.500'/%3E%3C/svg%3E");
 --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7'/%3E%3C/svg%3E")}
 body{background:linear-gradient(var(--petal),var(--bg) 320px) no-repeat var(--bg);-webkit-tap-highlight-color:transparent}
-.glass,nav,.back,dialog .x,.icb,#toast{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 1px var(--sheen),inset 0 -1px 1px var(--rim),inset 0 0 0 1px var(--rim),inset 0 0 12px var(--rim),0 8px 26px var(--drop)}
+.glass,nav,.back,dialog .x,.icb,.rnd:not(.tb *),.tb,#toast{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 1px var(--sheen),inset 0 -1px 1px var(--rim),inset 0 0 0 1px var(--rim),inset 0 0 12px var(--rim),0 8px 26px var(--drop)}
 /* bottom bar */
 nav{inset:auto 0 var(--bot);margin-inline:auto;width:min(calc(100% - 24px),480px);border:0;border-radius:33px;padding:4px}
 nav div{position:relative;max-width:none}
@@ -312,10 +312,19 @@ dl{gap:0;padding:0 16px}dt,dd{padding-block:12px;border-bottom:1px solid var(--l
 :is(.langs,.fonts) button:focus-visible,.buy:focus-visible,.leg:focus-visible{outline-offset:-3px}
 .pm{gap:0;background:var(--card);border-radius:24px;overflow:hidden}.pm button{border:0;border-radius:0}.pm button:not([hidden])~button{border-top:1px solid var(--line)}
 .fonts b{flex:none;max-width:60%}.fonts button{padding-right:48px}.fonts button>:last-child{text-align:end}
-/* the picture can be moved around the table: --x is -1 (left) to 1 (right), --y is 0 (front) to 1 (back) */
-.mv{--half:calc(min(50vw,220px)*(.9 - .15*var(--y,.5)));position:relative;flex:none;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:4px;border-radius:8px;transform:translate(calc(var(--x,0)*max(0px,var(--half) - 50%)),calc((.5 - var(--y,.5))*34px))}
-.mv img{-webkit-user-drag:none;pointer-events:none}.mv::after{width:min(132px,120%);transition:opacity .2s}
-.mv.up{cursor:grabbing;z-index:2}.mv>:first-child{transition:translate .16s}.mv.up>:first-child{translate:0 -7px}.mv.up::after{opacity:.55}
+/* the picture can be moved, turned and resized on the table; the script sets where it stands */
+.hero{touch-action:pan-y}
+.mv{position:relative;flex:none;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:4px;border-radius:8px;will-change:transform}
+.mv>:first-child{pointer-events:auto;cursor:grab;touch-action:pan-y;-webkit-user-drag:none;rotate:var(--r,0deg);scale:var(--k,1);translate:0 var(--l,0px)}
+.mv::after{width:var(--sw,132px);transition:opacity .2s}.mv.up{z-index:2}.mv.up>:first-child{cursor:grabbing}.mv.up::after{opacity:.5}
+.rnd{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}.rnd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.rnd.ok{background:var(--red);color:var(--onred)}
+.rnd span{display:none}.under:not(:has(.icb))>[data-orig]{display:flex;align-items:center;gap:6px;width:auto;border-radius:24px;padding:4px 16px 4px 12px;font-weight:600;font-size:13px;line-height:1.15}.under:not(:has(.icb))>[data-orig] svg{flex:none;width:22px;height:22px}.under:not(:has(.icb))>[data-orig] span{display:block}
+.tb{display:none;align-items:center;gap:8px;width:min(calc(100% - 24px),420px);padding:4px;border-radius:30px}
+.turning .tb{display:flex}.turning .under>:not(.tb){display:none}
+.tb label{flex:1;display:grid;justify-items:center;font-weight:700;font-size:13px;line-height:1.1}
+.tb input{-webkit-appearance:none;appearance:none;width:100%;min-height:0;height:30px;margin:0;padding:0;border:0;background:none;touch-action:none;cursor:pointer}
+.tb input::-webkit-slider-runnable-track{height:16px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 45%,transparent) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/24)) 0 50%/100% 10px no-repeat}
+.tb input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.12),0 2px 7px rgb(0 0 0/.32)}
 .mvh{position:absolute;left:70px;right:70px;top:-52px;height:44px;margin:0;display:grid;place-content:center;text-align:center;font-size:calc(14px*min(1.12,var(--f)));line-height:1.3;color:var(--ink);pointer-events:none}
 /* photos without a background stand on the table and the shelf by themselves */
 .on img.cut{border:0;border-radius:0;box-shadow:none;max-height:186px;max-width:min(70vw,280px)}
@@ -341,8 +350,8 @@ dialog .top .x{grid-area:1/1;width:44px;height:44px;border-radius:50%;font-size:
 @media(prefers-reduced-motion:no-preference){
 nav div::before,input[type=checkbox]::before{transition:transform .38s cubic-bezier(.3,1.35,.5,1)}
 #bar{transition:opacity .18s}input[type=checkbox]{transition:background .2s}
-.btn,#add,.back,.x,.plus,.icb,.chips button,.tabs button{transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
-:is(.btn,#add,.back,.x,.plus,.icb,.chips button,.tabs button):active{scale:.94}
+.btn,#add,.back,.x,.plus,.icb,.rnd,.chips button,.tabs button{transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+:is(.btn,#add,.back,.x,.plus,.icb,.rnd,.chips button,.tabs button):active{scale:.94}
 dialog[open]:not(#filt){animation:sheet .34s cubic-bezier(.2,.85,.25,1)}@keyframes sheet{from{transform:translateY(100%)}}}
 /* phones set to "Reduce Transparency" get solid surfaces */
 @media(prefers-reduced-transparency:reduce){:root{--glass:var(--card)}#toast,dialog .top,.small .tools{background:var(--bg)}#bar::before{background:var(--bg)}}
@@ -706,7 +715,12 @@ const TEXT=[
 ["Take a picture","拍照","拍照","사진 찍기","ถ่ายรูป"],
 ["Choose from my phone","从手机中选择","從手機中選擇","휴대폰에서 선택","เลือกจากโทรศัพท์"],
 ["Crop photo","裁剪照片","裁切照片","사진 자르기","ครอบตัดรูป"],
-["Hold the picture and drag it around the table","按住图片，可在桌面上移动","按住圖片，可在桌面上移動","사진을 길게 눌러 테이블 위에서 옮겨 보세요","กดค้างที่รูปแล้วลากไปรอบๆ โต๊ะ"],
+["Hold the picture to move it. Turn it with two fingers.","按住图片可移动，用两指可旋转。","按住圖片可移動，用兩指可旋轉。","길게 눌러 옮기고 두 손가락으로 돌려 보세요.","กดค้างเพื่อย้ายรูป ใช้สองนิ้วเพื่อหมุน"],
+["Turn the picture","旋转图片","旋轉圖片","사진 돌리기","หมุนรูป"],
+["Angle","角度","角度","각도","มุม"],
+["Done","完成","完成","완료","เสร็จ"],
+["Return to original","恢复原样","恢復原狀","원래대로","กลับเป็นแบบเดิม"],
+["The picture is back to how it was","图片已恢复原样","圖片已恢復原狀","사진을 원래대로 되돌렸습니다","รูปกลับเป็นแบบเดิมแล้ว"],
 ["Picture on the table. Arrow keys move it.","桌上的图片，可用方向键移动。","桌上的圖片，可用方向鍵移動。","테이블 위의 사진. 방향키로 옮길 수 있습니다.","รูปบนโต๊ะ ใช้ปุ่มลูกศรเพื่อเลื่อน"],
 ["Remove background","去除背景","去除背景","배경 제거","ลบพื้นหลัง"],
 ["Yes, use it","好，使用","好，使用","네, 사용하기","ใช้รูปนี้เลย"],
@@ -1321,26 +1335,55 @@ const ended=x=>tr(x.status==='finished'?'Finished':'Thrown away')+(x.finishedOn?
 
 /* one product */
 const table='<svg class="table" viewBox="0 0 360 122" preserveAspectRatio="none" aria-hidden="true"><path class="leg" d="M40 50h17l-4 72H43zM303 50h17l-3 72h-10z"/><path class="top" d="M46 0h268l32 40H14z"/><path class="edge" d="M14 40h332v13H14z"/></svg>';
-/* moving the picture around the table. A sideways drag or a short hold picks it up; a quick swipe up or down still scrolls the page */
-let mv=null;const knows=()=>{try{return localStorage.getItem('cosmetics-moved')==='1'}catch{return true}};
-const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),spotOf=x=>{const s=x?.spot||{};return{x:lim(+s.x||0,-1,1),y:lim(typeof s.y==='number'?s.y:.5,0,1)}};
-const setSpot=(e,s)=>{if(!e)return;e.style.setProperty('--x',s.x);e.style.setProperty('--y',s.y)};
-const lay=(id,x)=>{const e=$(id).querySelector('.mv');if(e&&mv?.e!==e&&!spotBusy.has(x.id))setSpot(e,spotOf(x))},spotBusy=new Set;
-const room=(e,y)=>Math.max(0,Math.min(innerWidth/2,220)*(.9-.15*y)-e.offsetWidth/2);
-const keepSpot=async(id,s)=>{const x=any(id);if(!x)return;s={x:Math.round(s.x*1000)/1000,y:Math.round(s.y*1000)/1000};spotBusy.add(id);try{localStorage.setItem('cosmetics-moved','1')}catch{}document.querySelectorAll('.mvh').forEach(h=>h.remove());
-  try{await write(id,r=>r.update({spot:s}));x.spot=s}catch(e){toast(why(e))}finally{spotBusy.delete(id);const e=document.querySelector(`[data-mv="${CSS.escape(id)}"]`);if(e&&any(id))setSpot(e,spotOf(any(id)))}};
-const lift=()=>{if(!mv||mv.on)return;clearTimeout(mv.t);mv.on=true;mv.e.classList.add('up');try{mv.e.setPointerCapture(mv.p)}catch{}};
-const drop=ok=>{const m=mv;if(!m)return;clearTimeout(m.t);mv=null;m.e.classList.remove('up');if(!m.on)return;if(ok&&(m.s.x!==m.o.x||m.s.y!==m.o.y))keepSpot(m.e.dataset.mv,m.s);else if(!ok)setSpot(m.e,m.o)};
-document.addEventListener('pointerdown',e=>{const t=e.target.closest?.('.mv');if(mv){if(e.pointerId!==mv.p)drop(false);return}if(!t||e.button)return;const o=spotOf(any(t.dataset.mv));mv={e:t,p:e.pointerId,X:e.clientX,Y:e.clientY,o,s:{...o},px:o.x*room(t,o.y),on:false};mv.t=setTimeout(lift,220);if(e.pointerType==='mouse')lift()});
-document.addEventListener('pointermove',e=>{const m=mv;if(!m||e.pointerId!==m.p)return;const dx=e.clientX-m.X,dy=e.clientY-m.Y;if(!m.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))lift();else if(Math.abs(dy)>10)return drop(false);else return}
-  const y=lim(m.o.y-dy/34,0,1),w=room(m.e,y);m.s={x:w?lim((m.px+dx)/w,-1,1):0,y};setSpot(m.e,m.s)});
-document.addEventListener('pointerup',e=>{if(mv?.p===e.pointerId)drop(true)});
-document.addEventListener('pointercancel',e=>{if(mv?.p===e.pointerId)drop(false)});
-/* once picked up, the page must not scroll under the finger */
-document.addEventListener('touchmove',e=>{if(mv?.on&&e.cancelable)e.preventDefault()},{passive:false});
+/* the picture on the table. One finger moves it: a sideways drag or a short hold picks it up, a quick swipe up or down still scrolls the page.
+   Two fingers turn and resize it. What is kept: x -1 (left) to 1 (right), y 0 (front) to 1 (back), r the angle, k the size */
+let mv=null;const knows=()=>{try{return localStorage.getItem('cosmetics-moved')==='2'}catch{return true}};
+const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d,ang=a=>{a=((a+180)%360+360)%360-180;return a===-180?180:a};
+const spotOf=x=>{const s=x?.spot||{};return{x:lim(num(s.x,0),-1,1),y:lim(num(s.y,.5),0,1),r:ang(num(s.r,0)),k:lim(num(s.k,1),.4,1.8)}},shifted=s=>s.x!==0||s.y!==.5||s.r!==0||s.k!==1;
+/* the room a turned picture takes, how large it may get, and how far its middle may go from the middle of the table */
+const fits=(e,s)=>{const c=e.firstElementChild,w=e.offsetWidth||1,h=e.offsetHeight||1;let q=[-w/2,-h/2,w/2,h/2];
+  /* a drawing has empty space around it, so its own outline counts */
+  if(c?.getBBox)try{const b=c.getBBox(),v=c.viewBox.baseVal,z=Math.min(w/v.width,h/v.height),X=n=>(n-v.x-v.width/2)*z,Y=n=>(n-v.y-v.height/2)*z;if(b.width)q=[X(b.x),Y(b.y),X(b.x+b.width),Y(b.y+b.height)]}catch{}
+  const a=s.r*Math.PI/180,C=Math.cos(a),S=Math.sin(a),p=[[q[0],q[1]],[q[2],q[1]],[q[0],q[3]],[q[2],q[3]]],xs=p.map(([x,y])=>x*C-y*S),ys=p.map(([x,y])=>x*S+y*C),low=Math.max(...ys),W=Math.max(...xs)-Math.min(...xs),H=low-Math.min(...ys);
+  const half=Math.min((e.closest('.hero').clientWidth||innerWidth)/2,220)*(.9-.15*s.y),k=Math.min(s.k,240/H,Math.max(half*2.1,1)/W);return{k,W:W*k,l:q[3]-low*k,go:Math.max(0,half-W*k/2)}};
+const setSpot=(e,s)=>{if(!e)return;const f=fits(e,s),y=e.style;y.transform=`translate(${s.x*f.go}px,${(.5-s.y)*34}px)`;y.setProperty('--r',s.r+'deg');y.setProperty('--k',f.k);y.setProperty('--l',f.l-(e.classList.contains('up')?7:0)+'px');y.setProperty('--sw',lim(f.W*1.15,40,250)+'px');
+  const o=e.closest('.hero');o.querySelector('.tb input').value=Math.round(s.r);o.querySelector('.tb output').textContent=Math.round(s.r)+'°';for(const b of o.querySelectorAll('[data-orig]'))b.hidden=!shifted(s)};
+const spotBusy=new Set,lay=(id,x)=>{const e=$(id).querySelector('.mv');if(e&&!e.seen){e.seen=true;seen.observe(e)}if(e&&mv?.e!==e&&!spotBusy.has(x.id))setSpot(e,spotOf(x))};
+const relay=()=>document.querySelectorAll('.mv').forEach(e=>{const x=any(e.dataset.mv);if(x&&mv?.e!==e&&!spotBusy.has(x.id))setSpot(e,spotOf(x))});
+addEventListener('resize',relay);const seen=new ResizeObserver(()=>relay());document.addEventListener('load',e=>{if(e.target.closest?.('.mv'))relay()},true);
+const keepSpot=async(id,s)=>{const x=any(id);if(!x)return;const f=n=>Math.round(n*1000)/1000;s={x:f(s.x),y:f(s.y),r:f(s.r),k:f(s.k)};spotBusy.add(id);try{localStorage.setItem('cosmetics-moved','2')}catch{}document.querySelectorAll('.mvh').forEach(h=>h.remove());
+  try{await write(id,r=>r.update({spot:s}));x.spot=s}catch(e){toast(why(e))}finally{spotBusy.delete(id);relay()}};
+const lift=()=>{if(!mv||mv.on)return;clearTimeout(mv.t);mv.on=true;mv.e.classList.add('up');setSpot(mv.e,mv.s)};
+const drop=ok=>{const m=mv;if(!m)return;clearTimeout(m.t);mv=null;m.e.classList.remove('up');if(!m.on)return;setSpot(m.e,ok?m.s:m.o);if(ok&&['x','y','r','k'].some(k=>m.s[k]!==m.o[k]))keepSpot(m.e.dataset.mv,m.s)};
+/* where the fingers are: their middle, distance and angle */
+const span2=m=>{const[a,b]=[...m.f.values()];return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(20,Math.hypot(b.x-a.x,b.y-a.y)),a:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}:{x:a.x,y:a.y,d:1,a:0}};
+/* starts measuring again from here, when a finger is added or lifted */
+const grip=m=>{m.g=span2(m);m.b={...m.s,px:m.s.x*fits(m.e,m.s).go}};
+document.addEventListener('pointerdown',e=>{const t=e.target.closest?.('.mv'),o=e.target.closest?.('.hero');if(mv){if(mv.f.size<2&&o?.contains(mv.e)){mv.f.set(e.pointerId,{x:e.clientX,y:e.clientY});grip(mv);if(mv.f.size===2&&(t||mv.pic))lift()}return}
+  if(!o||e.button||e.target.closest('button,.tb')||!t&&e.pointerType!=='touch')return;const v=t||o.querySelector('.mv'),x=any(v?.dataset.mv);if(!x)return;const s=spotOf(x);mv={e:v,pic:!!t,o:s,s:{...s},on:false,f:new Map([[e.pointerId,{x:e.clientX,y:e.clientY}]])};grip(mv);
+  if(t){if(e.pointerType==='mouse')lift();else mv.t=setTimeout(lift,220)}});
+document.addEventListener('pointermove',e=>{const m=mv;if(!m?.f.has(e.pointerId))return;m.f.set(e.pointerId,{x:e.clientX,y:e.clientY});const g=span2(m),dx=g.x-m.g.x,dy=g.y-m.g.y;
+  if(!m.on){if(m.f.size>1)lift();else if(m.pic&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))lift();else if(Math.hypot(dx,dy)>10)return drop(false);else return}
+  const s={...m.s,y:lim(m.b.y-dy/34,0,1)};if(m.f.size>1){let r=ang(m.b.r+g.a-m.g.a);const n=Math.round(r/90)*90;if(Math.abs(r-n)<4)r=ang(n);s.r=r;s.k=lim(m.b.k*g.d/m.g.d,.4,1.8)}
+  const w=fits(m.e,s).go;s.x=w?lim((m.b.px+dx)/w,-1,1):0;m.s=s;setSpot(m.e,s)});
+const off=(e,ok)=>{const m=mv;if(!m?.f.has(e.pointerId))return;m.f.delete(e.pointerId);if(m.f.size&&m.on){grip(m)}else drop(ok)};
+document.addEventListener('pointerup',e=>off(e,true));document.addEventListener('pointercancel',e=>{if(mv?.f.has(e.pointerId))drop(false)});
+/* once picked up, the page must not scroll or zoom under the fingers */
+document.addEventListener('touchmove',e=>{if((mv?.on||mv&&e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches.length>1&&e.target.closest?.('.hero')&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>{if(e.target.closest?.('.hero'))e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.mv'))e.preventDefault()});
-document.addEventListener('keydown',e=>{const t=e.target.closest?.('.mv'),k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!t||!k)return;e.preventDefault();const x=any(t.dataset.mv),o=spotOf(x);if(x)keepSpot(x.id,{x:lim(o.x+k[0],-1,1),y:lim(o.y+k[1],0,1)})});
-const hero=x=>`<div class="hero">${table}<div class="on"><div class="mv" data-mv="${esc(x.id)}" tabindex="0" role="group" aria-label="${tr('Picture on the table. Arrow keys move it.')}">${pic(x)}</div></div>${x.photo&&!knows()?`<p class="mvh">${tr('Hold the picture and drag it around the table')}</p>`:''}<div class="under">${x.photo?'':`<button class="icb" data-ic="${esc(x.id)}">${tr('Choose icon')}</button>`}${assets?`<button class="plus" data-up="${esc(x.id)}" aria-label="${tr(x.photo?'Edit photo':'Add photo')}">${x.photo?cam:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`:''}</div></div>`;
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('.mv'),k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!t||!k)return;e.preventDefault();const x=any(t.dataset.mv),o=spotOf(x);if(x)keepSpot(x.id,{...o,x:lim(o.x+k[0],-1,1),y:lim(o.y+k[1],0,1)})});
+/* the bar with the angle */
+document.addEventListener('input',e=>{const i=e.target.closest?.('.tb input');if(!i)return;const v=i.closest('.hero').querySelector('.mv'),x=any(v.dataset.mv);if(!x)return;let r=+i.value;const n=Math.round(r/90)*90;if(Math.abs(r-n)<4)r=n;spotBusy.add(x.id);setSpot(v,{...spotOf(x),r})});
+document.addEventListener('change',e=>{const i=e.target.closest?.('.tb input');if(!i)return;const v=i.closest('.hero').querySelector('.mv'),x=any(v.dataset.mv);if(x)keepSpot(x.id,{...spotOf(x),r:parseFloat(v.style.getPropertyValue('--r'))||0})});
+document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-turn],[data-orig]');if(!b)return;const h=b.closest('.hero'),x=any(h.querySelector('.mv').dataset.mv);if(!x)return;
+  if('turn'in b.dataset){const on=h.classList.toggle('turning');(on?h.querySelector('.tb input'):h.querySelector('.under>[data-turn]')).focus({preventScroll:true});return}
+  if(await change(x,{spot:null},'The picture is back to how it was'))relay()});
+addEventListener('hashchange',()=>document.querySelectorAll('.turning').forEach(h=>h.classList.remove('turning')));
+const TURN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4h-4"/></svg>',ORIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11h-4"/></svg>';
+const tools=()=>{const orig=`<button class="rnd" data-orig hidden aria-label="${tr('Return to original')}">${ORIG}<span>${tr('Return to original')}</span></button>`;return`<button class="rnd" data-turn aria-label="${tr('Turn the picture')}">${TURN}</button>${orig}<div class="tb">${orig}<label><output>0°</output><input type="range" min="-180" max="180" step="1" value="0" aria-label="${tr('Angle')}"></label><button class="rnd ok" data-turn aria-label="${tr('Done')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></button></div>`};
+const hero=x=>`<div class="hero">${table}<div class="on"><div class="mv" data-mv="${esc(x.id)}" tabindex="0" role="group" aria-label="${tr('Picture on the table. Arrow keys move it.')}">${pic(x)}</div></div>${x.photo&&!knows()?`<p class="mvh">${tr('Hold the picture to move it. Turn it with two fingers.')}</p>`:''}<div class="under">${x.photo?'':`<button class="icb" data-ic="${esc(x.id)}">${tr('Choose icon')}</button>`}${assets?`<button class="plus" data-up="${esc(x.id)}" aria-label="${tr(x.photo?'Edit photo':'Add photo')}">${x.photo?cam:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`:''}${tools()}</div></div>`;
 const star='<svg viewBox="0 0 24 24"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>';
 let cid=null,cwas='';
 const item=()=>{
