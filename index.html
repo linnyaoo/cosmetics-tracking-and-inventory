@@ -175,13 +175,13 @@ dialog::backdrop{background:rgb(50 42 38/.55)}
 .x{width:46px;height:46px;display:grid;place-items:center;font-size:calc(28px*var(--f));line-height:1}
 .body{padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px))}
 /* the table: products and photos stand on its top, the buttons sit between its legs */
-.hero{position:relative;background:var(--petal);height:304px;overflow:hidden}
+.hero{position:relative;background:var(--petal);height:304px}
 .table{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(100%,440px);height:122px;display:block}
 .table .top{fill:color-mix(in srgb,var(--shelf) 62%,var(--bg))}.table .edge{fill:var(--shelf)}.table .leg{fill:color-mix(in srgb,var(--shelf) 78%,var(--cap))}
-.on{position:absolute;left:0;right:0;bottom:100px;display:flex;justify-content:center;align-items:flex-end}
-.on::after{content:"";position:absolute;bottom:-6px;left:50%;translate:-50% 0;width:132px;height:12px;border-radius:50%;background:rgb(30 22 18/.26);filter:blur(4px)}
-.on>*{position:relative;z-index:1}.on svg{height:170px;width:136px;display:block}
-.on img{display:block;max-height:192px;max-width:min(74%,300px);width:auto;height:auto;border:5px solid #fbf9f6;border-radius:6px;box-shadow:0 0 3px rgb(30 22 18/.3),0 8px 8px -4px rgb(30 22 18/.4)}
+.on{position:absolute;left:0;right:0;bottom:100px;pointer-events:none;display:flex;justify-content:center;align-items:flex-end}
+.mv::after{content:"";position:absolute;bottom:-6px;left:50%;translate:-50% 0;width:132px;height:12px;border-radius:50%;background:rgb(30 22 18/.26);filter:blur(4px)}
+.mv>*{position:relative;z-index:1}.on svg{height:170px;width:136px;display:block}
+.on img{display:block;max-height:192px;max-width:min(74vw,300px);width:auto;height:auto;border:5px solid #fbf9f6;border-radius:6px;box-shadow:0 0 3px rgb(30 22 18/.3),0 8px 8px -4px rgb(30 22 18/.4)}
 .under{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:10px}
 .plus{width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--onred);border:3px solid var(--petal);display:grid;place-items:center}
 .icb{min-height:44px;padding:4px 14px;border-radius:12px;background:var(--bg);font-weight:600;font-size:13px;line-height:1.15;text-align:center}
@@ -312,8 +312,13 @@ dl{gap:0;padding:0 16px}dt,dd{padding-block:12px;border-bottom:1px solid var(--l
 :is(.langs,.fonts) button:focus-visible,.buy:focus-visible,.leg:focus-visible{outline-offset:-3px}
 .pm{gap:0;background:var(--card);border-radius:24px;overflow:hidden}.pm button{border:0;border-radius:0}.pm button:not([hidden])~button{border-top:1px solid var(--line)}
 .fonts b{flex:none;max-width:60%}.fonts button{padding-right:48px}.fonts button>:last-child{text-align:end}
+/* the picture can be moved around the table: --x is -1 (left) to 1 (right), --y is 0 (front) to 1 (back) */
+.mv{--half:calc(min(50vw,220px)*(.9 - .15*var(--y,.5)));position:relative;flex:none;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:4px;border-radius:8px;transform:translate(calc(var(--x,0)*max(0px,var(--half) - 50%)),calc((.5 - var(--y,.5))*34px))}
+.mv img{-webkit-user-drag:none;pointer-events:none}.mv::after{width:min(132px,120%);transition:opacity .2s}
+.mv.up{cursor:grabbing;z-index:2}.mv>:first-child{transition:translate .16s}.mv.up>:first-child{translate:0 -7px}.mv.up::after{opacity:.55}
+.mvh{position:absolute;left:70px;right:70px;top:-52px;height:44px;margin:0;display:grid;place-content:center;text-align:center;font-size:calc(14px*min(1.12,var(--f)));line-height:1.3;color:var(--ink);pointer-events:none}
 /* photos without a background stand on the table and the shelf by themselves */
-.on img.cut{border:0;border-radius:0;box-shadow:none;max-height:186px;max-width:min(70%,280px)}
+.on img.cut{border:0;border-radius:0;box-shadow:none;max-height:186px;max-width:min(70vw,280px)}
 .pic img.cut{position:absolute;inset:0;object-fit:contain;padding:5px}.shelf img.cut{object-fit:contain;object-position:bottom;border-radius:0;height:100px;margin-top:13px}
 #cutv{position:relative;height:min(44dvh,360px);border-radius:24px;background:var(--petal);display:grid;place-items:center;overflow:hidden;margin-bottom:18px}
 #cutv canvas{max-width:84%;max-height:88%;min-height:0;border-radius:12px}#cutv:has(canvas)>*{grid-area:1/1}#cutv.ok canvas{border-radius:0;filter:drop-shadow(0 6px 8px rgb(30 22 18/.28))}
@@ -701,6 +706,8 @@ const TEXT=[
 ["Take a picture","拍照","拍照","사진 찍기","ถ่ายรูป"],
 ["Choose from my phone","从手机中选择","從手機中選擇","휴대폰에서 선택","เลือกจากโทรศัพท์"],
 ["Crop photo","裁剪照片","裁切照片","사진 자르기","ครอบตัดรูป"],
+["Hold the picture and drag it around the table","按住图片，可在桌面上移动","按住圖片，可在桌面上移動","사진을 길게 눌러 테이블 위에서 옮겨 보세요","กดค้างที่รูปแล้วลากไปรอบๆ โต๊ะ"],
+["Picture on the table. Arrow keys move it.","桌上的图片，可用方向键移动。","桌上的圖片，可用方向鍵移動。","테이블 위의 사진. 방향키로 옮길 수 있습니다.","รูปบนโต๊ะ ใช้ปุ่มลูกศรเพื่อเลื่อน"],
 ["Remove background","去除背景","去除背景","배경 제거","ลบพื้นหลัง"],
 ["Yes, use it","好，使用","好，使用","네, 사용하기","ใช้รูปนี้เลย"],
 ["No, keep the whole photo","不用，保留整张照片","不用，保留整張照片","아니요, 전체 사진 유지","ไม่ เก็บทั้งรูปไว้"],
@@ -1314,13 +1321,32 @@ const ended=x=>tr(x.status==='finished'?'Finished':'Thrown away')+(x.finishedOn?
 
 /* one product */
 const table='<svg class="table" viewBox="0 0 360 122" preserveAspectRatio="none" aria-hidden="true"><path class="leg" d="M40 50h17l-4 72H43zM303 50h17l-3 72h-10z"/><path class="top" d="M46 0h268l32 40H14z"/><path class="edge" d="M14 40h332v13H14z"/></svg>';
-const hero=x=>`<div class="hero">${table}<div class="on">${pic(x)}</div><div class="under">${x.photo?'':`<button class="icb" data-ic="${esc(x.id)}">${tr('Choose icon')}</button>`}${assets?`<button class="plus" data-up="${esc(x.id)}" aria-label="${tr(x.photo?'Edit photo':'Add photo')}">${x.photo?cam:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`:''}</div></div>`;
+/* moving the picture around the table. A sideways drag or a short hold picks it up; a quick swipe up or down still scrolls the page */
+let mv=null;const knows=()=>{try{return localStorage.getItem('cosmetics-moved')==='1'}catch{return true}};
+const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),spotOf=x=>{const s=x?.spot||{};return{x:lim(+s.x||0,-1,1),y:lim(typeof s.y==='number'?s.y:.5,0,1)}};
+const setSpot=(e,s)=>{if(!e)return;e.style.setProperty('--x',s.x);e.style.setProperty('--y',s.y)};
+const lay=(id,x)=>{const e=$(id).querySelector('.mv');if(e&&mv?.e!==e&&!spotBusy.has(x.id))setSpot(e,spotOf(x))},spotBusy=new Set;
+const room=(e,y)=>Math.max(0,Math.min(innerWidth/2,220)*(.9-.15*y)-e.offsetWidth/2);
+const keepSpot=async(id,s)=>{const x=any(id);if(!x)return;s={x:Math.round(s.x*1000)/1000,y:Math.round(s.y*1000)/1000};spotBusy.add(id);try{localStorage.setItem('cosmetics-moved','1')}catch{}document.querySelectorAll('.mvh').forEach(h=>h.remove());
+  try{await write(id,r=>r.update({spot:s}));x.spot=s}catch(e){toast(why(e))}finally{spotBusy.delete(id);const e=document.querySelector(`[data-mv="${CSS.escape(id)}"]`);if(e&&any(id))setSpot(e,spotOf(any(id)))}};
+const lift=()=>{if(!mv||mv.on)return;clearTimeout(mv.t);mv.on=true;mv.e.classList.add('up');try{mv.e.setPointerCapture(mv.p)}catch{}};
+const drop=ok=>{const m=mv;if(!m)return;clearTimeout(m.t);mv=null;m.e.classList.remove('up');if(!m.on)return;if(ok&&(m.s.x!==m.o.x||m.s.y!==m.o.y))keepSpot(m.e.dataset.mv,m.s);else if(!ok)setSpot(m.e,m.o)};
+document.addEventListener('pointerdown',e=>{const t=e.target.closest?.('.mv');if(mv){if(e.pointerId!==mv.p)drop(false);return}if(!t||e.button)return;const o=spotOf(any(t.dataset.mv));mv={e:t,p:e.pointerId,X:e.clientX,Y:e.clientY,o,s:{...o},px:o.x*room(t,o.y),on:false};mv.t=setTimeout(lift,220);if(e.pointerType==='mouse')lift()});
+document.addEventListener('pointermove',e=>{const m=mv;if(!m||e.pointerId!==m.p)return;const dx=e.clientX-m.X,dy=e.clientY-m.Y;if(!m.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))lift();else if(Math.abs(dy)>10)return drop(false);else return}
+  const y=lim(m.o.y-dy/34,0,1),w=room(m.e,y);m.s={x:w?lim((m.px+dx)/w,-1,1):0,y};setSpot(m.e,m.s)});
+document.addEventListener('pointerup',e=>{if(mv?.p===e.pointerId)drop(true)});
+document.addEventListener('pointercancel',e=>{if(mv?.p===e.pointerId)drop(false)});
+/* once picked up, the page must not scroll under the finger */
+document.addEventListener('touchmove',e=>{if(mv?.on&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.mv'))e.preventDefault()});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('.mv'),k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!t||!k)return;e.preventDefault();const x=any(t.dataset.mv),o=spotOf(x);if(x)keepSpot(x.id,{x:lim(o.x+k[0],-1,1),y:lim(o.y+k[1],0,1)})});
+const hero=x=>`<div class="hero">${table}<div class="on"><div class="mv" data-mv="${esc(x.id)}" tabindex="0" role="group" aria-label="${tr('Picture on the table. Arrow keys move it.')}">${pic(x)}</div></div>${x.photo&&!knows()?`<p class="mvh">${tr('Hold the picture and drag it around the table')}</p>`:''}<div class="under">${x.photo?'':`<button class="icb" data-ic="${esc(x.id)}">${tr('Choose icon')}</button>`}${assets?`<button class="plus" data-up="${esc(x.id)}" aria-label="${tr(x.photo?'Edit photo':'Add photo')}">${x.photo?cam:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`:''}</div></div>`;
 const star='<svg viewBox="0 0 24 24"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>';
 let cid=null,cwas='';
 const item=()=>{
   if(!loaded)return;const x=items.find(i=>i.id===openId);if(!x){location.replace('#products');return}
   const on=(x.status||'active')==='active',o=x.opened&&x.pao>0?addM(x.opened,+x.pao):'',no='—',B=buys(x),L=last(x),spent=B.reduce((s,p)=>s+(p.free?0:+p.price||0),0),S=stock(x);
-  setHtml('hero',hero(x));
+  setHtml('hero',hero(x));lay('hero',x);
   const f=[['Category',tc(x.category)],...(x.kind==='makeup'?[['Sub-category',tc(x.sub)]]:[]),['Brand',x.brand],[x.kind==='makeup'?'Shade':'Shade or scent',x.shade],...(B.length>1?[['Total spent',rm(spent)],['Packaging type',tc(x.pack)],['Net weight',x.size],['Last bought',nice(L.bought)||tr(UT)],['Purchase place',tc(L.place)],['Next expiry date',nice(live(x).map(p=>p.expiry).filter(day).sort()[0])||tr(UT)]]:[['Price',cost(x)],['Packaging type',tc(x.pack)],['Net weight',x.size],['Purchase date',nice(x.bought)||(x.free?no:tr(UT))],['Purchase place',tc(x.place)],['Expiry date',nice(x.expiry)||tr(UT)]]),['Remarks',x.notes],['Finished',on?tr('No'):ended(x)],['Travel size',mini(x)?tr('Yes'):tr('No')],['In stock',on?stock(x):0],['Opened',nice(x.opened)],['Use within',x.pao?(o?tr('{0}, by {1}',pl(+x.pao,'month'),nice(o)):pl(+x.pao,'month')):'']];
   setHtml('item',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}${dr(x)?`<div style="margin-top:8px">${drt(x)}${missing(x).length?`<p class="soft" style="font-size:calc(15px*var(--f));margin-top:2px">${tr('Still to add: {0}.',missing(x).map(m=>tr(m)).join(', '))}</p>`:''}</div>`:''}${on&&raw(x)?'':`<p class="tag ${tone(x)}" style="font-size:calc(17px*var(--f));margin-top:8px">${esc(on?when(x):ended(x))}</p>`}
 <dl>${f.map(([a,b])=>`<dt>${tr(a)}</dt><dd>${esc(b||no)}</dd>`).join('')}</dl>${dr(x)?`<div class="acts" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)"><button class="btn main" data-a="edit">${tr('Add the details')}</button>${x.name?`<button class="btn" data-a="done">${tr('That’s all I know')}</button>`:''}</div>`:''}<div class="acts">${on?`<button class="btn ${dr(x)?'':'main'}" data-a="finish">${tr(S>1?'Finished one':'Finished')}</button><button class="btn" data-a="discard">${tr(S>1?'Threw all away':'Threw away')}</button><button class="btn" data-a="travel">${tr(mini(x)?'Mark as full size':'Mark as travel size')}</button><label class="btn od">${tr('Opened date')}${x.opened?`<small>${nice(x.opened)}</small>`:''}<input type="date" id="odate" aria-label="${tr('Opened date')}" max="${today()}" value="${esc(x.opened||'')}"></label>`:`<button class="btn main" data-a="restore" style="grid-column:1/-1">${tr('Back to shelf')}</button>`}</div><div class="acts" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn" data-a="edit">${tr('Edit')}</button><button class="btn" data-a="delete">${tr('Delete')}</button></div>`);
@@ -1358,7 +1384,7 @@ const line=(P,mini)=>{
 const wish=()=>{
   if(!wloaded)return;const x=wishes.find(i=>i.id===wid);if(x?.got&&moved)return;if(!x||x.got){location.replace('#wishlist');return}
   const P=pts(x),n=P.length,l=P[n-1],t=trend(x),lo=n&&lowest(P),hi=n&&P.reduce((a,b)=>b.price>=a.price?b:a),at=p=>`${rm(p.price)}, ${nice(p.date)}`;
-  setHtml('whero',hero(x));
+  setHtml('whero',hero(x));lay('whero',x);
   setHtml('wmain',`${x.brand?`<p class="soft">${esc(x.brand)}</p>`:''}<h2>${esc(nm(x))}</h2>${x.shade?`<p style="margin-top:4px">${esc(x.shade)}</p>`:''}
 ${l?`<p class="big" style="font-size:calc(36px*var(--f));margin-top:14px">${rm(l.price)}</p>`:''}<p class="tag nodot ${t[0]}" style="font-size:calc(16px*var(--f));margin-top:4px">${esc(t[1])}</p>
 <dl>${[...(n?[['Lowest price',at(lo)],['Highest price|row',at(hi)]]:[]),['Product type',tc(x.sub||x.category)],['Remarks',x.notes]].map(([a,b])=>`<dt>${tr(a)}</dt><dd>${esc(b||'—')}</dd>`).join('')}</dl>
@@ -1703,7 +1729,7 @@ const gotIt=async x=>{
       const d=(e.status||'active')==='active'?{buys:[...b,p]}:{buys:[...b.map(q=>({...q,left:0})),p],qty:0,status:'active',finishedOn:'',opened:''};
       await write(id,r=>r.update(d))}
     else{if(!db)throw{code:'unavailable'};id=db.collection('items').doc().id;
-      const d={kind:x.kind,name:x.name||'',brand:x.brand||'',shade:x.shade||'',category:x.category||'',sub:x.sub||'',size:x.size||'',notes:x.notes||'',photo:x.photo||'',icon:x.icon||'',...one,status:'active',order:Date.now(),draft:!x.name};
+      const d={kind:x.kind,name:x.name||'',brand:x.brand||'',shade:x.shade||'',category:x.category||'',sub:x.sub||'',size:x.size||'',notes:x.notes||'',photo:x.photo||'',icon:x.icon||'',...(x.spot?{spot:x.spot}:{}),...one,status:'active',order:Date.now(),draft:!x.name};
       await write(id,r=>r.set(d));if(!items.some(i=>i.id===id))items.push({...d,id})}
     try{await write(x.id,r=>r.update({got:today()}))}catch(er){await back().catch(()=>{});throw er}
     fl={status:'In use'};$('q').value='';from='products';view='item';openId=id;pos.products=0;location.hash='item-'+encodeURIComponent(id);
