@@ -1,0 +1,4 @@
+u2netp.onnx: U^2-Net (small), by Xuebin Qin and others, https://github.com/xuebinqin/U-2-Net, Apache License 2.0
+  (ONNX file from https://github.com/danielgatis/rembg, MIT License). https://www.apache.org/licenses/LICENSE-2.0
+ort.wasm.min.js, ort-wasm-simd.wasm: ONNX Runtime Web 1.17.3, Copyright (c) Microsoft Corporation, MIT License.
+  https://github.com/microsoft/onnxruntime/blob/main/LICENSE

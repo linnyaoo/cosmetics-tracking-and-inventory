@@ -10,6 +10,7 @@ It is free and needs no account. It also works without internet after the first 
 
 - **Dashboard:** see what has expired, what expires soon and how many days are left.
 - **Products:** save the brand, shade, price, shop, expiry date, photo, star rating and comments. Search, sort and filter them.
+- **Background removal:** the app can cut the product out of your photo. It works on your own phone and asks before using the result.
 - **Repeat purchases:** record each time you buy the same product again.
 - **Wishlist:** save things you want to buy and follow their prices over time.
 - **Spending:** see your spending by type, brand, year, shop and category. Prices are in Malaysian ringgit (RM).
@@ -38,3 +39,5 @@ It is free and needs no account. It also works without internet after the first 
 ## Using this app
 
 Everyone is welcome to use the app through the link above. Please ask before copying or changing the code.
+
+Background removal uses U²-Net and ONNX Runtime Web. Their licenses are in [cut-1/LICENSES.txt](cut-1/LICENSES.txt).

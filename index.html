@@ -312,6 +312,14 @@ dl{gap:0;padding:0 16px}dt,dd{padding-block:12px;border-bottom:1px solid var(--l
 :is(.langs,.fonts) button:focus-visible,.buy:focus-visible,.leg:focus-visible{outline-offset:-3px}
 .pm{gap:0;background:var(--card);border-radius:24px;overflow:hidden}.pm button{border:0;border-radius:0}.pm button:not([hidden])~button{border-top:1px solid var(--line)}
 .fonts b{flex:none;max-width:60%}.fonts button{padding-right:48px}.fonts button>:last-child{text-align:end}
+/* photos without a background stand on the table and the shelf by themselves */
+.on img.cut{border:0;border-radius:0;box-shadow:none;max-height:186px;max-width:min(70%,280px)}
+.pic img.cut{position:absolute;inset:0;object-fit:contain;padding:5px}.shelf img.cut{object-fit:contain;object-position:bottom;border-radius:0;height:100px;margin-top:13px}
+#cutv{position:relative;height:min(44dvh,360px);border-radius:24px;background:var(--petal);display:grid;place-items:center;overflow:hidden;margin-bottom:18px}
+#cutv canvas{max-width:84%;max-height:88%;min-height:0;border-radius:12px}#cutv:has(canvas)>*{grid-area:1/1}#cutv.ok canvas{border-radius:0;filter:drop-shadow(0 6px 8px rgb(30 22 18/.28))}
+#cutv i{display:none;width:46px;height:46px;border-radius:50%;border:4px solid rgb(255 255 255/.45);border-top-color:#fff;filter:drop-shadow(0 1px 3px rgb(0 0 0/.5))}#cutv.busy i{display:block}#cutv.busy canvas{opacity:.62}
+#cuth{font-size:calc(22px*var(--f))}#cutb{display:grid;gap:10px;margin-top:20px}
+@keyframes turn{to{rotate:1turn}}#cutv.busy i{animation:turn 1s linear infinite}
 /* sheets */
 dialog{border-radius:34px 34px 0 0}dialog::backdrop{background:rgb(40 32 28/.42)}
 dialog .top{padding:12px 14px 10px;border:0;min-height:66px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);display:grid;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr)}
@@ -359,7 +367,7 @@ const doc=p=>({id:p.split('/')[1],path:p,get:async()=>one(p),set:d=>save(p,copy(
   update:async d=>{if(!docs.has(p))throw{code:'invalid_argument'};await save(p,{...docs.get(p),...copy(d)})},
   delete:async()=>{await tx(['docs'],s=>s.delete(p));docs.delete(p);fire(p.split('/')[0])},onSnapshot:f=>watch(p,f)});
 const db={doc,collection:c=>({doc:i=>doc(c+'/'+(i||nid())),limit(){return this},onSnapshot:f=>watch(c,f)})};
-const assets={upload:async b=>{const id='p'+nid();await tx(['photos'],s=>s.put(b,id));urls.set(id,URL.createObjectURL(b));return{id}},
+const assets={upload:async b=>{const id=(b.type==='image/jpeg'?'p':'cut-')+nid();await tx(['photos'],s=>s.put(b,id));urls.set(id,URL.createObjectURL(b));return{id}},
   /* kept until the next start, so Undo can still bring the picture back on screen */
   delete:async id=>{await tx(['photos'],s=>s.delete(id))}};
 window.photoUrl=id=>urls.get(id)||'';
@@ -503,7 +511,7 @@ window.backup={
 <dialog id="icd" aria-labelledby="ict"><div class="top"><h3 id="ict">Choose an icon</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body"><p class="soft" style="margin-bottom:12px">Shown when there is no photo. Automatic picks one from the product type.</p><div class="icons" id="icons"></div></div></dialog>
 <dialog id="catd" aria-labelledby="catt"><form id="catform" novalidate><div class="top"><h3 id="catt">Add a category</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body"><label class="f w"><span id="catl">Category name</span><input id="catname" autocomplete="off" maxlength="40"></label><label class="f w" id="catpicw" hidden>Picture to show<select id="catpic"></select></label><p class="err w" id="caterr" role="alert" hidden></p><button class="btn main w" id="catsave">Save</button></div></form></dialog>
 <dialog id="phd" aria-labelledby="pht"><div class="top"><h3 id="pht">Photo</h3><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="body">
-<div id="phmenu" class="pm"><button type="button" id="phcam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a picture</button><button type="button" id="phlib"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.2"/></svg>Choose from my phone</button><button type="button" id="phcrop"><svg viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15"/></svg>Crop photo</button><button type="button" id="phdel"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete photo</button></div>
+<div id="phmenu" class="pm"><button type="button" id="phcam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a picture</button><button type="button" id="phlib"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.2"/></svg>Choose from my phone</button><button type="button" id="phcut" hidden><svg viewBox="0 0 24 24"><path d="M9 21h6a1.500 1.500 0 0 0 1.500-1.500V12a2.500 2.500 0 0 0-2.500-2.500h-4A2.500 2.500 0 0 0 7.500 12v7.500A1.500 1.500 0 0 0 9 21zM10 9.500V6h4v3.500"/><path stroke-dasharray="2.500 3" d="M3 8V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/></svg>Remove background</button><button type="button" id="phcrop"><svg viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15"/></svg>Crop photo</button><button type="button" id="phdel"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Delete photo</button></div>
 <div id="phsure" hidden><p style="margin-bottom:14px">Delete this photo? You can’t get it back in the app. The product stays, and shows its icon instead.</p><div class="acts"><button type="button" class="btn" id="phkeep">Keep photo</button><button type="button" class="btn main" id="phyes">Delete photo</button></div></div>
 <p id="pherr" class="err" role="alert" hidden></p>
 <input id="camfile" type="file" accept="image/*" capture="environment" hidden aria-label="Take a picture"><input id="libfile" type="file" accept="image/*" hidden aria-label="Choose a photo"></div></dialog>
@@ -513,6 +521,10 @@ window.backup={
 <div class="crt"><button type="button" class="btn" id="crsq" aria-pressed="false">Square</button><button type="button" class="btn" id="crrot">Rotate</button><button type="button" class="btn" id="crall">Whole photo</button></div>
 <p id="crerr" class="err" role="alert" hidden></p>
 <button type="button" class="btn main" id="cruse" style="width:100%;margin-top:12px">Use photo</button></div></dialog>
+<dialog id="cutd" aria-labelledby="cutt"><div class="top"><h3 id="cutt">Remove background</h3><button type="button" class="x" id="cutx" aria-label="Close">×</button></div><div class="body">
+<div id="cutv"><canvas id="cutc" role="img" aria-label="Photo"></canvas><i aria-hidden="true"></i></div>
+<div role="status"><h2 id="cuth"></h2><p class="soft" id="cutm" style="margin-top:6px"></p></div>
+<div id="cutb"><button type="button" class="btn main" id="cuty">Yes, use it</button><button type="button" class="btn" id="cutn">No, keep the whole photo</button></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 /* languages. Each line: English, Simplified Chinese, Traditional Chinese, Korean, Thai. What is stored stays in English or as the person typed it; only what is shown is translated.
@@ -689,6 +701,18 @@ const TEXT=[
 ["Take a picture","拍照","拍照","사진 찍기","ถ่ายรูป"],
 ["Choose from my phone","从手机中选择","從手機中選擇","휴대폰에서 선택","เลือกจากโทรศัพท์"],
 ["Crop photo","裁剪照片","裁切照片","사진 자르기","ครอบตัดรูป"],
+["Remove background","去除背景","去除背景","배경 제거","ลบพื้นหลัง"],
+["Yes, use it","好，使用","好，使用","네, 사용하기","ใช้รูปนี้เลย"],
+["No, keep the whole photo","不用，保留整张照片","不用，保留整張照片","아니요, 전체 사진 유지","ไม่ เก็บทั้งรูปไว้"],
+["Finding your product…","正在识别产品…","正在辨識產品…","제품을 찾는 중…","กำลังค้นหาสินค้าในรูป…"],
+["Your photo stays on this phone.","照片只留在这部手机上。","照片只會留在這支手機上。","사진은 이 휴대폰에만 남습니다.","รูปของคุณอยู่ในโทรศัพท์เครื่องนี้เท่านั้น"],
+["The first time takes longer, because the app downloads a tool of about 15 MB. After that it also works offline. Your photo stays on this phone.","第一次会比较久，因为应用需要下载约 15 MB 的工具，之后离线也能用。照片只留在这部手机上。","第一次會比較久，因為應用程式需要下載約 15 MB 的工具，之後離線也能用。照片只會留在這支手機上。","처음에는 약 15MB의 도구를 다운로드하므로 시간이 더 걸립니다. 그다음부터는 오프라인에서도 사용할 수 있습니다. 사진은 이 휴대폰에만 남습니다.","ครั้งแรกจะใช้เวลานานกว่าปกติ เพราะแอปต้องดาวน์โหลดเครื่องมือประมาณ 15 MB หลังจากนั้นใช้แบบออฟไลน์ได้ รูปของคุณอยู่ในโทรศัพท์เครื่องนี้เท่านั้น"],
+["No clear product found","没有找到清晰的产品","沒有找到清楚的產品","제품을 뚜렷하게 찾지 못했습니다","ไม่พบสินค้าที่ชัดเจนในรูป"],
+["You can keep the whole photo, or take a new one with a plain background and good light.","你可以保留整张照片，或在光线充足、背景简单的地方重新拍一张。","你可以保留整張照片，或在光線充足、背景簡單的地方重新拍一張。","전체 사진을 그대로 쓰거나, 밝은 곳에서 단순한 배경으로 다시 찍어 보세요.","เก็บทั้งรูปไว้ก็ได้ หรือถ่ายใหม่ในที่สว่างและพื้นหลังเรียบๆ"],
+["Use only the product?","只使用产品部分吗？","只使用產品部分嗎？","제품만 사용할까요?","ใช้เฉพาะตัวสินค้าไหม"],
+["The background is removed. Check the edges first. If a part is missing, keep the whole photo.","背景已去除。请先检查边缘，如果缺了一部分，请保留整张照片。","背景已去除。請先檢查邊緣，如果缺了一部分，請保留整張照片。","배경을 제거했습니다. 먼저 가장자리를 확인하고, 잘린 부분이 있으면 전체 사진을 유지하세요.","ลบพื้นหลังแล้ว ตรวจดูขอบก่อน หากมีส่วนใดขาดหาย ให้เก็บทั้งรูปไว้"],
+["The background could not be removed","无法去除背景","無法去除背景","배경을 제거하지 못했습니다","ลบพื้นหลังไม่ได้"],
+["Check your connection, or keep the whole photo.","请检查网络，或保留整张照片。","請檢查網路，或保留整張照片。","연결을 확인하거나 전체 사진을 유지하세요.","ตรวจสอบการเชื่อมต่อ หรือเก็บทั้งรูปไว้"],
 ["Delete photo","删除照片","刪除照片","사진 삭제","ลบรูปถ่าย"],
 ["Delete this photo? You can’t get it back in the app. The product stays, and shows its icon instead.","删除这张照片？删除后无法在应用中恢复。产品会保留，并改为显示图标。","刪除這張照片？刪除後無法在應用程式中復原。產品會保留，並改為顯示圖示。","이 사진을 삭제할까요? 앱에서 되돌릴 수 없습니다. 제품은 그대로 남고 아이콘으로 표시됩니다.","ลบรูปนี้ไหม เมื่อลบแล้วจะกู้คืนในแอปไม่ได้ สินค้าจะยังอยู่และแสดงไอคอนแทน"],
 ["Keep photo","保留照片","保留照片","사진 유지","เก็บรูปไว้"],
@@ -1157,7 +1181,9 @@ palette:`<path d="M6 10h52v31H6z" fill="${cap}"/><path d="M11 15h42v21H11z" fill
 compact:`<circle cx="32" cy="24" r="21" fill="${cap}"/><circle cx="32" cy="24" r="17" fill="#eaf1f3"/><path d="M20 36L42 11l5 5-22 23z" fill="#fff"/><ellipse cx="32" cy="63" rx="27" ry="16" fill="${cap}"/><ellipse cx="32" cy="60" rx="25" ry="13" fill="${pale}"/><ellipse cx="32" cy="60" rx="20" ry="9.500" fill="${c}"/><path d="M32 50.500a20 9.500 0 0 1 0 19q9-9 0-19z" ${sh}/>`,
 sachet:`<path d="M12 10h40v69H12z" fill="${c}"/><path d="M41 10h11v69H41z" ${sh}/><path d="M12 10h40v7H12z" fill="${cap}"/><path d="M19 28h26v32q-13 9-26 0z" fill="${pale}"/><path d="M24 38h6v3h-6zM34 38h6v3h-6zM28 51h8v3h-8z" fill="${c}"/>`};
 return`<svg viewBox="0 0 64 80" aria-hidden="true">${p[shape(x)]}</svg>`};
-const pic=x=>/^[\w.-]+$/.test(x.photo||'')?`<img src="${src(x.photo)}" alt="" loading="lazy">`:draw(x);
+/* a photo without its background has an id that starts with cut- */
+const cutId=i=>/^cut-/.test(i||'');
+const pic=x=>/^[\w.-]+$/.test(x.photo||'')?`<img${cutId(x.photo)?' class="cut"':''} src="${src(x.photo)}" alt="" loading="lazy">`:draw(x);
 
 /* lists */
 const link=x=>(isW(x.id)?'#wish-':'#item-')+encodeURIComponent(x.id);
@@ -1492,22 +1518,26 @@ const PID=/^[\w.-]+$/;
 const pherr=m=>{$('pherr').textContent=tr(m||'');$('pherr').hidden=!m};
 const openPhoto=t=>{if(!assets)return toast('Photos can’t be changed here right now.');ph=t;const has=!!(t.url||PID.test(t.photo||''));
   $('pht').textContent=tr(has?'Edit photo':'Add a photo');$('phlib').lastChild.data=tr(has?'Choose another from my phone':'Choose from my phone');$('phcam').lastChild.data=tr(has?'Take a new picture':'Take a picture');
-  $('phcrop').hidden=$('phdel').hidden=!has;$('phmenu').hidden=false;$('phsure').hidden=true;pherr();$('phd').showModal()};
+  $('phcrop').hidden=$('phdel').hidden=!has;$('phcut').hidden=!has||!window.cutOut||!!(t.cut?.()??cutId(t.photo));$('phmenu').hidden=false;$('phsure').hidden=true;pherr();$('phd').showModal()};
 /* a product or wish that is already saved: changes are stored at once */
 const savedPhoto=x=>({photo:x.photo,sure:true,live:()=>!!any(x.id),
   set:async b=>{const old=any(x.id)?.photo,id=(await upload(b)).id;try{await write(x.id,r=>r.update({photo:id}))}catch(e){dropPhoto(id);throw e}toast('Photo saved');if(old!==id)dropPhoto(old,x.id)},
   del:async()=>{const old=any(x.id)?.photo;await write(x.id,r=>r.update({photo:''}));dropPhoto(old,x.id);toast('Photo deleted')}});
 /* a form that is still open: changes are stored when it is saved */
-const formPhoto=(f,k,live,show)=>({photo:f.photo,url:f[k],live,
+const formPhoto=(f,k,live,show)=>({photo:f.photo,url:f[k],live,cut:()=>f.blob?f.blob.type!=='image/jpeg':cutId(f.photo),
   set:async b=>{if(f[k])URL.revokeObjectURL(f[k]);f.blob=b;f[k]=URL.createObjectURL(b);show()},
   del:async()=>{if(f[k])URL.revokeObjectURL(f[k]);f.photo='';f.blob=f[k]=null;show()}});
 /* draws a picture upright on a canvas; throws when it cannot be read */
-const paint=async b=>{const s0=typeof b==='string',u=s0?b:URL.createObjectURL(b);try{const i=new Image;i.src=u;await i.decode();const s=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*s));c.height=Math.max(1,Math.round(i.naturalHeight*s));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);if(s0)g.getImageData(0,0,1,1);return c}finally{if(!s0)URL.revokeObjectURL(u)}};
+const paint=async(b,keep)=>{const s0=typeof b==='string',u=s0?b:URL.createObjectURL(b);try{const i=new Image;i.src=u;await i.decode();const s=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*s));c.height=Math.max(1,Math.round(i.naturalHeight*s));const g=c.getContext('2d');c.alpha=!s0&&keep&&b.type!=='image/jpeg';if(!c.alpha){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(i,0,0,c.width,c.height);if(s0)g.getImageData(0,0,1,1);return c}finally{if(!s0)URL.revokeObjectURL(u)}};
+/* a cut-out keeps its see-through background (WebP, or PNG where the phone cannot make WebP) */
+const toFile=async(c,see)=>{const b=await new Promise(f=>c.toBlob(f,see?'image/webp':'image/jpeg',see?.9:.85));if(!b)throw 0;return b};
+/* the phone app can remove the background (cut.js); it asks before the result is used */
+const offerCut=(c,t,keep)=>{$('phd').close();cutOut({canvas:c,keep,use:async f=>{try{if(!t.live())throw 0;await t.set(await toFile(f,true));return''}catch(e){return e?.code?why(e):'Not saved. Check your connection and try again.'}}})};
 const openCrop=(c,t,fresh)=>{cr={c,t,fresh,sq:false,edited:false};$('crt').textContent=tr(fresh?'Crop or use as it is':'Crop photo');$('cruse').textContent=tr(fresh?'Use photo':'Save crop');$('cruse').disabled=false;$('crerr').hidden=true;$('crsq').setAttribute('aria-pressed',false);$('phd').close();$('crd').showModal();whole();$('crd').scrollTop=0};
 const whole=()=>{cr.r={x:0,y:0,w:cr.c.width,h:cr.c.height};fit()};
 const fit=()=>{if(!cr)return;const {c}=cr,W=$('stage').parentElement.clientWidth-56,H=Math.max(180,innerHeight*.94-330);cr.k=Math.min(W/c.width,H/c.height);
   const v=$('crcan'),d=Math.min(2,devicePixelRatio||1);v.width=Math.round(c.width*cr.k*d);v.height=Math.round(c.height*cr.k*d);v.style.width=c.width*cr.k+'px';v.style.height=c.height*cr.k+'px';frame()};
-const frame=()=>{const {c,r,k}=cr,v=$('crcan'),g=v.getContext('2d'),s=v.width/c.width;g.drawImage(c,0,0,v.width,v.height);g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.rect(0,0,v.width,v.height);g.rect(r.x*s,r.y*s,r.w*s,r.h*s);g.fill('evenodd');
+const frame=()=>{const {c,r,k}=cr,v=$('crcan'),g=v.getContext('2d'),s=v.width/c.width;g.clearRect(0,0,v.width,v.height);g.drawImage(c,0,0,v.width,v.height);g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.rect(0,0,v.width,v.height);g.rect(r.x*s,r.y*s,r.w*s,r.h*s);g.fill('evenodd');
   Object.assign($('crbox').style,{left:r.x*k+'px',top:r.y*k+'px',width:r.w*k+'px',height:r.h*k+'px'})};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* h: the corner being dragged, or '' to move the frame; dx, dy in picture pixels from where o was */
@@ -1523,20 +1553,21 @@ $('crbox').onpointerup=$('crbox').onpointercancel=$('crbox').onlostpointercaptur
 $('crbox').onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m||!cr)return;e.preventDefault();const n=10/cr.k;drag({...cr.r},e.target.dataset.h||'',m[0]*n,m[1]*n)};
 $('crsq').onclick=()=>{cr.sq=!cr.sq;$('crsq').setAttribute('aria-pressed',cr.sq);if(cr.sq){const o=cr.r,s=Math.min(o.w,o.h);cr.r={x:o.x+(o.w-s)/2,y:o.y+(o.h-s)/2,w:s,h:s};cr.edited=true}frame()};
 $('crall').onclick=()=>{cr.sq=false;$('crsq').setAttribute('aria-pressed',false);whole()};
-$('crrot').onclick=()=>{const o=cr.c,n=document.createElement('canvas'),q=cr.r;n.width=o.height;n.height=o.width;const g=n.getContext('2d');g.translate(n.width,0);g.rotate(Math.PI/2);g.drawImage(o,0,0);cr.c=n;cr.turned=((cr.turned||0)+1)%4;cr.r={x:o.height-q.y-q.h,y:q.x,w:q.h,h:q.w};fit()};
+$('crrot').onclick=()=>{const o=cr.c,n=document.createElement('canvas'),q=cr.r;n.width=o.height;n.height=o.width;n.alpha=o.alpha;const g=n.getContext('2d');g.translate(n.width,0);g.rotate(Math.PI/2);g.drawImage(o,0,0);cr.c=n;cr.turned=((cr.turned||0)+1)%4;cr.r={x:o.height-q.y-q.h,y:q.x,w:q.h,h:q.w};fit()};
 addEventListener('resize',()=>{if($('crd').open)fit()});
 $('crd').addEventListener('close',()=>{if(!$('crd').open&&!cr?.busy)cr=null});
 $('cruse').onclick=async()=>{const s=cr;if(!s||s.busy)return;const {c,r,t}=s,all=r.w>=c.width-1&&r.h>=c.height-1;
   if(!s.fresh&&all&&!s.turned)return $('crd').close();
   s.busy=true;$('cruse').disabled=true;$('cruse').textContent=tr('Saving…');$('crerr').hidden=true;
   try{const z=Math.min(1,1200/Math.max(r.w,r.h)),n=document.createElement('canvas');n.width=Math.max(1,Math.round(r.w*z));n.height=Math.max(1,Math.round(r.h*z));n.getContext('2d').drawImage(c,r.x,r.y,r.w,r.h,0,0,n.width,n.height);
-    const b=await new Promise(f=>n.toBlob(f,'image/jpeg',.85));if(!b)throw 0;if(!t.live())throw 0;await t.set(b);if(cr===s){$('crd').close();cr=null}}
+    const b=await toFile(n,c.alpha);if(!t.live())throw 0;await t.set(b);if(cr===s){$('crd').close();cr=null}}
   catch(e){const m=e?.code?why(e):'Not saved. Check your connection and try again.';if($('crd').open&&cr===s){$('crerr').textContent=tr(m);$('crerr').hidden=false;$('cruse').disabled=false;$('cruse').textContent=tr(s.fresh?'Use photo':'Save crop')}else toast(m)}
   finally{s.busy=false}};
 $('phcam').onclick=()=>{$('camfile').value='';$('camfile').click()};
 $('phlib').onclick=()=>{$('libfile').value='';$('libfile').click()};
-$('camfile').onchange=$('libfile').onchange=async e=>{const file=e.target.files[0],t=ph;if(!file||!t)return;pherr();try{const c=await paint(file);if(ph===t&&$('phd').open)openCrop(c,t,true)}catch{pherr('That photo could not be opened. Try another one, saved as JPEG or PNG.')}};
-$('phcrop').onclick=async()=>{const t=ph;pherr();$('phcrop').disabled=true;try{const u=t.url||src(t.photo);let c;try{const q=await fetch(u);if(!q.ok)throw 0;c=await paint(await q.blob())}catch{c=await paint(u)}if(ph===t&&$('phd').open)openCrop(c,t,false)}catch{pherr('This photo could not be opened for cropping. Check your connection, or choose the photo again and crop it then.')}finally{$('phcrop').disabled=false}};
+$('camfile').onchange=$('libfile').onchange=async e=>{const file=e.target.files[0],t=ph;if(!file||!t)return;pherr();try{const c=await paint(file);if(ph===t&&$('phd').open){if(window.cutOut)offerCut(c,t,()=>openCrop(c,t,true));else openCrop(c,t,true)}}catch{pherr('That photo could not be opened. Try another one, saved as JPEG or PNG.')}};
+$('phcrop').onclick=async()=>{const t=ph;pherr();$('phcrop').disabled=true;try{const u=t.url||src(t.photo);let c;try{const q=await fetch(u);if(!q.ok)throw 0;c=await paint(await q.blob(),true)}catch{c=await paint(u)}if(ph===t&&$('phd').open)openCrop(c,t,false)}catch{pherr('This photo could not be opened for cropping. Check your connection, or choose the photo again and crop it then.')}finally{$('phcrop').disabled=false}};
+$('phcut').onclick=async()=>{const t=ph;pherr();$('phcut').disabled=true;try{const q=await fetch(t.url||src(t.photo));if(!q.ok)throw 0;const c=await paint(await q.blob());if(ph===t&&$('phd').open)offerCut(c,t,()=>{})}catch{pherr('That photo could not be opened. Try another one, saved as JPEG or PNG.')}finally{$('phcut').disabled=false}};
 const delPhoto=async()=>{const t=ph;$('phyes').disabled=true;pherr();try{await t.del();$('phd').close()}catch(e){pherr(why(e))}finally{$('phyes').disabled=false}};
 $('phdel').onclick=()=>{pherr();if(!ph.sure)return delPhoto();$('phmenu').hidden=true;$('phsure').hidden=false;$('phkeep').focus()};
 $('phkeep').onclick=()=>{$('phmenu').hidden=false;$('phsure').hidden=true};
@@ -1564,7 +1595,7 @@ $('f-name').oninput=$('f-shade').oninput=$('f-brand').oninput=same;
 $('f-name').onchange=()=>{const n=$('f-name').value.trim();if(!$('f-brand').value.trim()){const b=[...new Set(items.map(x=>x.brand).filter(Boolean))].sort((a,b)=>b.length-a.length).find(b=>bare(n,b)!==n);if(b)$('f-brand').value=b}$('f-name').value=bare(n,$('f-brand').value);same()};
 $('sameb').onclick=()=>{const x=twin();if(!x)return;$('edit').close();location.hash='item-'+encodeURIComponent(x.id);openBuy(x)};
 const fdraw=()=>({kind:form.kind,category:$('f-category').value,sub:form.kind==='makeup'?$('f-sub').value:'',shade:$('f-shade').value,color:form.base.color||'',pack:$('f-pack').value,icon:form.icon});
-const fpic=()=>{$('photolab').hidden=!assets;if(!assets)$('fhint').hidden=true;const s=form.photoUrl||(/^[\w.-]+$/.test(form.photo||'')?src(form.photo):'');$('ficon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('fpic').replaceChildren(i)}else $('fpic').innerHTML=draw(fdraw());$('photolab').textContent=tr(s?'Edit photo':'Add photo')};
+const fpic=()=>{$('photolab').hidden=!assets;if(!assets)$('fhint').hidden=true;const s=form.photoUrl||(/^[\w.-]+$/.test(form.photo||'')?src(form.photo):'');$('ficon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';i.className=(form.blob?form.blob.type!=='image/jpeg':cutId(form.photo))?'cut':'';$('fpic').replaceChildren(i)}else $('fpic').innerHTML=draw(fdraw());$('photolab').textContent=tr(s?'Edit photo':'Add photo')};
 const openForm=(x,vals)=>{
   form={id:x?.id||null,kind:x?.kind||(fl.kind==='Skincare'?'skincare':'makeup'),photo:x?.photo||'',icon:x?.icon||'',base:x?strip(x):{},blob:null};
   F.forEach(k=>$('f-'+k).value=x?.[k]??(k==='qty'?1:''));$('f-free').checked=!!x?.free;$('f-price').disabled=!!x?.free;
@@ -1618,7 +1649,7 @@ const wfk=()=>{seg('wkind',wf.kind,K.slice(1));const a=wtypes(),v=$('w-type').va
   $('w-tsel').innerHTML=opts('Choose a type',a);$('w-tsel').value=$('w-type').value=m;$('w-type').hidden=true};
 $('w-tsel').onchange=()=>{const v=$('w-tsel').value,o=v==='+';$('w-type').hidden=!o;$('w-type').value=o?'':v;wpic();if(o)$('w-type').focus()};
 const wdraw=()=>({kind:wf.kind,sub:$('w-type').value,shade:$('w-shade').value,icon:wf.icon});
-const wpic=()=>{$('wphotolab').hidden=!assets;const s=wf.url||(/^[\w.-]+$/.test(wf.photo||'')?src(wf.photo):'');$('wicon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';$('wpic').replaceChildren(i)}else $('wpic').innerHTML=draw(wdraw());$('wphotolab').textContent=tr(s?'Edit photo':'Add photo')};
+const wpic=()=>{$('wphotolab').hidden=!assets;const s=wf.url||(/^[\w.-]+$/.test(wf.photo||'')?src(wf.photo):'');$('wicon').hidden=!!s;if(s){const i=new Image;i.src=s;i.alt='';i.className=(wf.blob?wf.blob.type!=='image/jpeg':cutId(wf.photo))?'cut':'';$('wpic').replaceChildren(i)}else $('wpic').innerHTML=draw(wdraw());$('wphotolab').textContent=tr(s?'Edit photo':'Add photo')};
 const openWish=(x,v)=>{
   wf={id:x?.id||null,kind:v?.kind||x?.kind||'makeup',photo:v?.photo??x?.photo??'',icon:v?.icon??x?.icon??'',blob:null};
   const d=v||{...x,type:x?.sub||x?.category};WF.forEach(k=>$('w-'+k).value=d[k]??'');
@@ -1834,6 +1865,45 @@ const draw=()=>{const c=appIcon.cur(),n=appIcon.name();
   if(el('iccopy')){el('iclink').textContent=appIcon.link();el('iccopy').onclick=async()=>{try{await navigator.clipboard.writeText(appIcon.link());el('iccopy').textContent=tr('Copied. Now open Safari')}catch{el('iccopy').textContent=tr('Press and hold the link below to copy it')}}}};
 el('icpick').onclick=e=>{const b=e.target.closest('[data-i]');if(b){appIcon.set(b.dataset.i);draw();el('icpick').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 draw();addEventListener('hashchange',draw);addEventListener('language',draw);
+}
+/* Cuts the product out of a photo and asks before using it. Everything happens on this phone. */
+{
+const el=i=>document.getElementById(i),N=320;let wk,sleep,n=0,job=null;const wait={};
+const stop=()=>{clearTimeout(sleep);wk?.terminate();wk=null;for(const k in wait){wait[k].no(Error('stopped'));delete wait[k]}};
+const ask=(d,move)=>new Promise((ok,no)=>{clearTimeout(sleep);sleep=setTimeout(stop,120000);
+  if(!wk){wk=new Worker('cut-1/worker.js');wk.onmessage=e=>{const w=wait[e.data.id];delete wait[e.data.id];if(w)e.data.bad?w.no(Error(e.data.bad)):w.ok(e.data)};wk.onerror=e=>{e.preventDefault?.();stop()}}
+  wait[++n]={ok,no};wk.postMessage({id:n,...d},move)});
+const part=(c,r,w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(c,r.x,r.y,r.w,r.h,0,0,w,h);return{k,g,px:g.getImageData(0,0,w,h)}};
+const find=(c,r)=>{const{px}=part(c,r,N,N);return ask({job:'find',px:px.data},[px.data.buffer])};
+/* drops small loose pieces; gives the box around the rest, from 0 to 1 */
+const tidy=m=>{const id=new Int32Array(N*N),size=[0];let k=0;for(let i=0;i<m.length;i++)if(m[i]>.5&&!id[i]){const q=[i];id[i]=++k;size[k]=0;while(q.length){const j=q.pop(),x=j%N;size[k]++;for(const t of[x?j-1:-1,x<N-1?j+1:-1,j-N,j+N])if(t>=0&&t<m.length&&m[t]>.5&&!id[t]){id[t]=k;q.push(t)}}}
+  const big=Math.max(...size);let a=N,b=N,c=-1,d=-1,area=0;const far=new Uint8Array(N*N);
+  for(let i=0;i<m.length;i++)if(id[i]){if(size[id[i]]<big*.08)far[i]=1;else{const x=i%N,y=i/N|0;area++;a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}}
+  for(let i=0;i<m.length;i++)if(far[i])m[i]=0;return{area:area/N/N,x:a/N,y:b/N,w:(c-a+1)/N,h:(d-b+1)/N}};
+const at=(m,x,y)=>{x=Math.max(0,Math.min(N-1.001,x*N-.5));y=Math.max(0,Math.min(N-1.001,y*N-.5));const i=x|0,j=y|0,u=x-i,v=y-j,k=j*N+i;return(m[k]*(1-u)+m[k+1]*u)*(1-v)+(m[k+N]*(1-u)+m[k+N+1]*u)*v};
+const cut=async c=>{const all={x:0,y:0,w:c.width,h:c.height},one=await find(c,all),b=tidy(one.m);if(one.hi<.5||b.area<.004)return null;
+  /* look again, closer, for a finer outline */
+  const pad=.1*Math.max(b.w*c.width,b.h*c.height),x0=Math.max(0,b.x*c.width-pad),y0=Math.max(0,b.y*c.height-pad),r={x:x0,y:y0,w:Math.min(c.width,(b.x+b.w)*c.width+pad)-x0,h:Math.min(c.height,(b.y+b.h)*c.height+pad)-y0};
+  const first=(u,v)=>at(one.m,(r.x+u*r.w)/c.width,(r.y+v*r.h)/c.height);let get=first;
+  if(r.w*r.h<.85*c.width*c.height){const two=await find(c,r);tidy(two.m);let i=0,o=0;for(let y=.5;y<80;y++)for(let x=.5;x<80;x++){const p=first(x/80,y/80)>.5,q=at(two.m,x/80,y/80)>.5;i+=p&&q;o+=p||q}if(two.hi>.5&&i/o>.6)get=(u,v)=>at(two.m,u,v)}
+  const z=Math.min(1,800/Math.max(r.w,r.h)),w=Math.max(8,Math.round(r.w*z)),h=Math.max(8,Math.round(r.h*z)),{k,g,px}=part(c,r,w,h),p=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)p[y*w+x]=get((x+.5)/w,(y+.5)/h);
+  const{o}=await ask({job:'edge',px:px.data.slice(),p,w,h},[p.buffer]);let l=w,t=h,R=-1,B=-1;for(let i=0;i<o.length;i++){px.data[i*4+3]=o[i];if(o[i]>40){const x=i%w,y=i/w|0;l=Math.min(l,x);R=Math.max(R,x);t=Math.min(t,y);B=Math.max(B,y)}}
+  if(R-l<8||B-t<8)return null;g.putImageData(px,0,0);const f=document.createElement('canvas');f.width=R-l+1;f.height=B-t+1;f.getContext('2d').drawImage(k,-l,-t);f.alpha=true;return f};
+const show=(c,done)=>{const v=el('cutc'),s=Math.min(1,900/Math.max(c.width,c.height));v.width=Math.round(c.width*s);v.height=Math.round(c.height*s);v.getContext('2d').drawImage(c,0,0,v.width,v.height);el('cutv').className=done?'ok':''};
+const say=(h,m)=>{el('cuth').textContent=tr(h);el('cutm').textContent=tr(m)};
+const busy=b=>el('cutv').classList.toggle('busy',b);
+/* j: {canvas, keep(), use(canvas) which gives back an error text or ''} */
+window.cutOut=async j=>{job=j;el('cuty').hidden=true;el('cuty').disabled=el('cutn').disabled=false;show(j.canvas);busy(true);el('cutd').showModal();el('cutd').scrollTop=0;
+  let had=false;try{had=localStorage.getItem('cosmetics-cut')==='1'}catch{}
+  say('Finding your product…',had?'Your photo stays on this phone.':'The first time takes longer, because the app downloads a tool of about 15 MB. After that it also works offline. Your photo stays on this phone.');
+  try{const f=await cut(j.canvas);try{localStorage.setItem('cosmetics-cut','1')}catch{}if(job!==j)return;busy(false);
+    if(!f)return say('No clear product found','You can keep the whole photo, or take a new one with a plain background and good light.');
+    j.f=f;show(f,true);say('Use only the product?','The background is removed. Check the edges first. If a part is missing, keep the whole photo.');el('cuty').hidden=false}
+  catch(e){if(job!==j)return;busy(false);say('The background could not be removed','Check your connection, or keep the whole photo.')}};
+const shut=()=>{job=null;el('cutd').close()};
+el('cutx').onclick=shut;el('cutd').addEventListener('close',()=>{if(!el('cutd').open)job=null});
+el('cutn').onclick=()=>{const j=job;if(!j)return;shut();j.keep()};
+el('cuty').onclick=async()=>{const j=job;if(!j?.f)return;el('cuty').disabled=el('cutn').disabled=true;const bad=await j.use(j.f);if(job!==j)return;if(!bad)return shut();el('cuty').disabled=el('cutn').disabled=false;el('cutm').textContent=tr(bad)};
 }
 </script>
 </body>
