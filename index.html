@@ -990,6 +990,8 @@ const TEXT=[
 ["Opened date removed","已移除开封日期","已移除開封日期","개봉일을 삭제했습니다","ลบวันที่เปิดใช้แล้ว"],
 ["Mark finished","标记用完","標記用完","다 씀으로 표시","ทำเครื่องหมายว่าหมด"],
 ["Which one is finished?","哪一件用完了？","哪一件用完了？","어느 것을 다 쓰셨나요?","ชิ้นไหนใช้หมดแล้ว"],
+["Which one do you still have?","哪一件还在用？","哪一件還在用？","아직 남아 있는 것은 어느 것인가요?","ชิ้นไหนที่ยังเหลืออยู่"],
+["The others stay as they are.","其余的保持不变。","其餘的保持不變。","나머지는 그대로 유지됩니다.","ชิ้นอื่นจะคงเดิม"],
 ["The others stay on your list.","其余的会保留在列表中。","其餘的會保留在清單中。","나머지는 목록에 그대로 남습니다.","ชิ้นอื่นจะยังอยู่ในรายการ"],
 ["{0} finished, {1} left","已用完 {0} 件，剩余 {1} 件","已用完 {0} 件，剩餘 {1} 件","{0}개 다 씀, {1}개 남음","หมดแล้ว {0} ชิ้น เหลือ {1} ชิ้น"],
 ["bought {0}","{0} 购买","{0} 購買","{0} 구매","ซื้อเมื่อ {0}"],
@@ -1549,7 +1551,7 @@ $('item').addEventListener('click',e=>{
   if(a==='travel')return change(x,{travel:!mini(x)},mini(x)?'Marked as full size':'Added to Can travel in Manage');
   if(a==='finish'){const l=live(x);l.length>1?which(x):useOne(x,l[0].id)}
   if(a==='discard')change(x,{status:'discarded',finishedOn:today()},'Moved to Manage');
-  if(a==='restore')change(x,stock(x)>0?{status:'active',finishedOn:''}:back1(x,lastEnd(x)),'Back on your shelf');
+  if(a==='restore')buys(x).length>1?which(x,true):change(x,stock(x)>0?{status:'active',finishedOn:''}:back1(x,lastEnd(x)),'Back on your shelf');
   if(a==='delete'){const old=strip(x);write(x.id,r=>r.delete()).then(()=>toast('Deleted',()=>write(x.id,r=>r.set(old)).catch(er=>toast(why(er)))),er=>toast(why(er)))}
 });
 $('item').addEventListener('click',e=>{if(e.target.id==='odate')try{e.target.showPicker()}catch{}});
@@ -1557,14 +1559,15 @@ $('item').addEventListener('change',e=>{if(e.target.id!=='odate')return;const x=
   if(v>today()){e.target.value=x.opened||'';return toast('The opened date is in the future.')}
   change(x,{opened:v},v?'Opened date saved':'Opened date removed')});
 /* one piece of one purchase is used up; the next one starts unopened. The last piece finishes the product */
-const useOne=(x,id)=>{const n=stock(x)-1,p=buys(x).find(p=>p.id===id);if(!p)return;if(n<1)return change(x,{status:'finished',finishedOn:today()},'Moved to Manage');
+let usedAt=0;
+const useOne=(x,id)=>{if(Date.now()-usedAt<900)return;usedAt=Date.now();const n=stock(x)-1,p=buys(x).find(p=>p.id===id);if(!p)return;if(n<1)return change(x,{status:'finished',finishedOn:today()},'Moved to Manage');
   return change(x,{...setLeft(x,id,p.left-1),ends:mark(endsOf(x),id,1,today()),opened:''},tr('One finished, {0} left',n))};
 const lastEnd=x=>endsOf(x).slice().sort((a,b)=>(b.on||'').localeCompare(a.on||''))[0]?.p??'';
 /* several purchases still in use: ask which one, the one that expires first on top */
-const which=x=>{$('whichd').dataset.x=x.id;$('whichl').innerHTML=`<p class="w soft">${esc([full(x),x.shade].filter(Boolean).join(', '))}<br>${tr('The others stay on your list.')}</p>`+live(x).sort((a,b)=>(a.expiry||'9').localeCompare(b.expiry||'9')).map(p=>`<button type="button" class="buy w" data-fin="${esc(p.id)}"><span>${about(x,p)}</span><b>${paidFor(p)}</b></button>`).join('');if(!$('whichd').open)$('whichd').showModal();$('whichd').scrollTop=0};
-$('whichl').onclick=e=>{const b=e.target.closest('[data-fin]'),x=items.find(i=>i.id===$('whichd').dataset.x);if(!b)return;$('whichd').close();if(x)useOne(x,b.dataset.fin)};
+const which=(x,back)=>{const w=$('whichd');w.dataset.x=x.id;w.dataset.back=back?1:'';$('whicht').textContent=tr(back?'Which one do you still have?':'Which one is finished?');$('whichl').innerHTML=`<p class="w soft">${esc([full(x),x.shade].filter(Boolean).join(', '))}<br>${tr(back?'The others stay as they are.':'The others stay on your list.')}</p>`+(back?buys(x):live(x)).sort((a,b)=>(a.expiry||'9').localeCompare(b.expiry||'9')).map(p=>`<button type="button" class="buy w" data-fin="${esc(p.id)}"><span>${about(x,p)}</span><b>${paidFor(p)}</b></button>`).join('');if(!$('whichd').open)$('whichd').showModal();$('whichd').scrollTop=0};
+$('whichl').onclick=e=>{const b=e.target.closest('[data-fin]'),x=items.find(i=>i.id===$('whichd').dataset.x);if(!b)return;$('whichd').close();if(x)$('whichd').dataset.back?change(x,back1(x,b.dataset.fin),'Back on your shelf'):useOne(x,b.dataset.fin)};
 $('buys').onclick=e=>{const b=e.target.closest('[data-p]'),x=items.find(i=>i.id===openId),t=e.target.closest('.bf');if(!x)return;
-  if(t){if('fin'in t.dataset)useOne(x,t.dataset.fin);else change(x,back1(x,t.dataset.back),'Back on your shelf');return}if(!b)return;const k=b.dataset.p;k==='+'?openBuy(x):k?openBuy(x,x.buys.find(p=>p.id===k)):openForm(x)};
+  if(t){if('fin'in t.dataset)useOne(x,t.dataset.fin);else change(x,back1(x,t.dataset.back),'Back on your shelf');return}if(!b)return;const k=b.dataset.p;if(k==='+')return openBuy(x);if(k)return openBuy(x,x.buys.find(p=>p.id===k));openForm(x);form.first=true};
 
 /* purchase form */
 let buy=null;
@@ -1732,12 +1735,14 @@ const saveForm=async draft=>{
     const cur=f.id?items.find(i=>i.id===f.id):null;
     const d={...(cur?strip(cur):f.base),...v,kind:f.kind,sub:f.kind==='makeup'?v.sub:'',price:free||!price?null:+price,free,qty:v.qty===''?1:+v.qty,pao:+v.pao||null,color:(cur||f.base).color||'',photo,icon:f.icon,draft};if(draft)d.done=false;
     d.travel=$('f-travel').checked?true:mini({...f.base,name:f.base.name||''})?false:null;
-    const was=(d.status||'active')!=='active',fin=$('f-fin').checked;if(fin!==was){d.status=fin?'finished':'active';d.finishedOn=fin?today():''}d.status=d.status||'active';
+    const was=(d.status||'active')!=='active',fin=$('f-fin').checked;const some=!!f.id&&fin&&!was&&stock(d)>1;if(fin!==was&&!some){d.status=fin?'finished':'active';d.finishedOn=fin?today():''}d.status=d.status||'active';
     if(cur?.buys?.length&&d.qty!==(cur.qty??1))d.ends=remark(endsOf(cur),'',(cur.qty??1)-d.qty);if(was&&!fin&&stock(d)<1)Object.assign(d,back1(d,lastEnd(d)));if(!f.id||d.order==null)d.order=Date.now();
     const id=f.id||(f.nid=f.nid||db?.collection('items').doc().id);
     await write(id,r=>r.set(d));
     if(f.id&&f.base.photo!==photo)dropPhoto(f.base.photo,f.id);
     $('edit').close();const mis=dr({...d,id})?missing(d):[];toast(draft?'Draft saved in Products':mis.length?tr('Saved as a draft, {0} missing',pl(mis.length,'detail')):f.id?'Changes saved':'Product added');
+    /* several pieces: only one is finished, so take that one, or ask which */
+    if(some){const y={...d,id},l=live(y);if(f.first&&d.qty>0)await useOne(y,'');else if(l.length>1)which(y);else await useOne(y,l[0].id)}
   }catch(er){fail(er?.code?why(er):'Not saved. Check your connection and try again.')}
   finally{saving=false;$('fsave').disabled=$('fdraft').disabled=false;$('fsave').textContent=tr('Save product')}
 };
